@@ -1,7 +1,5 @@
 = Connecting to services =
-==Connection to ...==
-
-===LDAP directories===
+==LDAP directories==
 
 For anonymous connections, simply <code>load()</code> the URI and that's it.
 
