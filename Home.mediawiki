@@ -1,0 +1,6 @@
+= Home =
+==ESXX wiki==
+
+This is the ESXX wiki pages, the place for ESXX tips and tricks and other things that are not yet in the main documentation.
+
+* [[Connecting to ...]]
