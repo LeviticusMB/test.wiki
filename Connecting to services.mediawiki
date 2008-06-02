@@ -1,0 +1,14 @@
+= Connecting to services =
+==Connection to ...==
+
+===LDAP directories===
+
+For anonymous connections, simply <code>load()</code> the URI and that's it.
+
+If you wish to provide credentials, create an object in the <code>URI.prototype.auth</code> array (also accessible as the <code>auth</code> member of the actual URI object) that matches the LDAP uri and make sure it contains <code>username</code>, <code>password</code>. It may also contain a <code>mechanism</code> element. In this example, we replace the inherited array and supply our own, with only one element:
+
+<pre>
+var ldap = new URI("ldap://...");
+ldap.auth = [{ username: "user1", password: "secret" }];
+var matches = ldap.load();
+</pre>
