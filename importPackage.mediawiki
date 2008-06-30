@@ -1,0 +1,2 @@
+= importPackage =
+From Rhino: Will "import" all the classes of the package by searching for unqualified names as classes qualified by the given package.
