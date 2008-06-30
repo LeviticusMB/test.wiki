@@ -1,0 +1,2 @@
+= esxx =
+Once instance of [[ESXX|ESXX]] is always instantiated in every application's global scope as ''esxx''.
