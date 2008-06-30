@@ -1,0 +1,2 @@
+= java, javax, org, com, edu, net =
+Rhino-created aliases for a few common Java packages.
