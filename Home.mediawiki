@@ -1,7 +1,7 @@
 = Home =
 ==ESXX wiki==
 
-This is the ESXX wiki pages, the place for ESXX tips and tricks and other things that are not yet in the main documentation. Since there currently is no main documentation, this is where ESXX is documented.
+This is the ESXX wiki pages, the place for ESXX tips and tricks and other things that are not yet in the main documentation. Since there currently is no main documentation, well ... this is where ESXX is documented.
 
 * [[The runtime|The runtime]]
 * [[Connecting to services|Connecting to services]]
