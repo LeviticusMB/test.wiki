@@ -3,4 +3,4 @@
 
 This is the ESXX wiki pages, the place for ESXX tips and tricks and other things that are not yet in the main documentation.
 
-* [[Connecting to services]]
+* [[Connecting to services|Connecting to services]]
