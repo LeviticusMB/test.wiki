@@ -15,3 +15,4 @@ ESXX programs run in a Core JavaScript 1.7 environment, with a few additions.
 * [[importClass|importClass]]
 * [[importPackage|importPackage]]
 * [[java, javax, org, com, edu, net|java, javax, org, com, edu, net]]
+* [[Packages|Packages]]
