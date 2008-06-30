@@ -4,7 +4,6 @@ ESXX programs run in a Core JavaScript 1.7 environment, with a few additions.
 ==Global classes==
 
 * [[ESXX|ESXX]]
-* [[Global|Global]]
 * [[Logger|Logger]]
 * [[Response|Response]]
 * [[Request|Request]]
