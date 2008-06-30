@@ -1,0 +1,2 @@
+= Packages =
+Rhino-provided object that gives access to Java packages.
