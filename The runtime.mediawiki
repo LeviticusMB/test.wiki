@@ -1,15 +1,22 @@
 = The runtime =
-ESXX programs run in a Core JavaScript 1.7 environment, with a few additions.
+ESXX programs run in a Core JavaScript 1.7 environment (with E4X), with a few additions.
 
-==Global classes==
+==Core JavaScript==
 
-* [[ESXX|ESXX]]
-* [[Logger|Logger]]
-* [[Response|Response]]
-* [[Request|Request]]
-* [[URI|URI]]
+* [http://developer.mozilla.org/en/docs/Core_JavaScript_1.5_Reference Core JavaScript 1.5 Reference at MDC]
+* New in JavaScript [http://developer.mozilla.org/en/docs/New_in_JavaScript_1.6 1.6], [http://developer.mozilla.org/en/docs/New_in_JavaScript_1.7 1.7], [http://developer.mozilla.org/en/docs/New_in_JavaScript_1.8 1.8]
+* [http://developer.mozilla.org/en/docs/Core_JavaScript_1.5_Guide Core JavaScript 1.5 Guide at MDC]
+* [http://developer.mozilla.org/en/docs/JavaScript All JavaScript resources at MDC]
 
-==Global objects==
+==ESXX global classes==
+
+* <tt>[[ESXX|ESXX]]</tt>
+* <tt>[[Logger|Logger]]</tt>
+* <tt>[[Response|Response]]</tt>
+* <tt>[[Request|Request]]</tt>
+* <tt>[[URI|URI]]</tt>
+
+==ESXX global objects==
 
 * [[esxx|esxx]]
 * [[importClass|importClass]]
