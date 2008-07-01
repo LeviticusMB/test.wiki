@@ -9,18 +9,18 @@ ESXX programs run in a multithreaded Core JavaScript 1.7 environment (with E4X),
 * [http://developer.mozilla.org/en/docs/Core_JavaScript_1.5_Guide Core JavaScript 1.5 Guide at MDC]
 * [http://developer.mozilla.org/en/docs/JavaScript All JavaScript resources at MDC]
 
-==ESXX global classes==
-
-* <tt>[[ESXX|ESXX]]</tt>
-* <tt>[[Logger|Logger]]</tt>
-* <tt>[[Response|Response]]</tt>
-* <tt>[[Request|Request]]</tt>
-* <tt>[[URI|URI]]</tt>
-
-==ESXX global objects==
+==ESXX Global Properties==
 
 * [[esxx|esxx]]
-* [[importClass|importClass]]
-* [[importPackage|importPackage]]
 * [[java, javax, org, com, edu, net|java, javax, org, com, edu, net]]
 * [[Packages|Packages]]
+
+==ESXX Global Functions==
+
+* [[ESXX|ESXX]]
+* [[importClass|importClass]]
+* [[importPackage|importPackage]]
+* [[Logger|Logger]]
+* [[Response|Response]]
+* [[Request|Request]]
+* [[URI|URI]]
