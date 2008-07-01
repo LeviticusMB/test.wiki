@@ -13,7 +13,7 @@ None.
 
 == Description ==
 
-In order to keep the global namespace as pollution free as possible, all ESXX-provided utility functions are provided in one single object, [[esxx]], which is an instance of this class.
+In order to keep the global namespace as pollution free as possible, all ESXX-provided utility functions are provided in one single object, [[esxx|esxx]], which is an instance of this class.
 
 == Properties ==
 
