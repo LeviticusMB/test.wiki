@@ -5,3 +5,9 @@ This is the ESXX wiki pages, the place for ESXX tips and tricks and other things
 
 * [[The runtime|The runtime]]
 * [[Connecting to services|Connecting to services]]
+
+==Notes to self==
+
+Developers checklists etc.
+
+* [[Release checklist|Release checklist]]
