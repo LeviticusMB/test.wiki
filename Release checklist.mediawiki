@@ -10,3 +10,4 @@
 # FTP files to ftp://ftp.berlios.de/incoming
 # At BerliOS, create a new release of the "esxx" package. All files should have "Any" as processor arch, even the Win32 installer.
 # Add a news item at BerliOS and a blog entry at Blogspot.
+# Create a release at freshmeat.net and upload.com.
