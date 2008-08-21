@@ -1,0 +1,12 @@
+= Release checklist =
+# Update CMakeLists.txt to reflect the new version/release number.
+# Make sure CHANGES.txt is up-to-date.
+# Create a tag: <code>svn cp svn+ssh://leviticus@svn.berlios.de/svnroot/repos/esxx/trunk svn+ssh://leviticus@svn.berlios.de/svnroot/repos/esxx/tags/0.9.2008xxxx</code>.
+# Export tag and create a build directory.
+# In Win32, open a VC++ command line console.
+# From the build directory, execute run_cmake.sh or run_cmake.bat.
+# In OSX, make sure JAVA_HOME is correctly set.
+# Execute "make package" or "nmake package".
+# FTP files to ftp://ftp.berlios.de/incoming
+# At BerliOS, create a new release of the "esxx" package. All files should have "Any" as processor arch, even the Win32 installer.
+# Add a news item at BerliOS and a blog entry at Blogspot.
