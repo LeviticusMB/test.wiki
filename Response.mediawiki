@@ -40,9 +40,6 @@ The ''result'' constructor parameter and the ''data'' property may be of a wide 
 * InputStream (application/octet-stream)
 * RenderedImage (image/png)
 
-
-
-
 == Properties ==
 
 None.
@@ -50,7 +47,6 @@ None.
 == Methods ==
 
 None.
-
 
 = <code>Response</code> instances =
 
@@ -70,7 +66,6 @@ None.
 
 ; status
 : The numeric HTTP status. This property may be modified.
-
 
 == Methods ==
 
