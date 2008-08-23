@@ -17,6 +17,17 @@ An object of this class is sent as parameter to the request and error handlers, 
 
 == Properties ==
 
+None.
+
+== Methods ==
+
+None.
+
+
+= <code>Request</code> instances =
+
+== Properties ==
+
 ; accept
 : All HTTP <code>Accept</code> and <code>Accept-*</code> variables are decoded by ESXX and stored in this object. The <code>Accept</code> header are decoded to <code>accept.media</code> and any <code>Accept-XXX</code> headers are decoded to <code>accept.xxx</code>. Each media type, charset, language etc. will be stored in an array, sorted by precedence. Thus, <code>accept.language[0]</code> will contain the user's preferred language. Each value is an object containing ''value'' (the value) and ''q'' (the quality parameter). Additionally, a ''valueOf'' function is defined such that for example <code>accept.language[0]</code> evaluates to <code>accept.language[0].value</code>, if used in an expression.
 
