@@ -1,0 +1,77 @@
+= Response =
+== Summary ==
+
+The <code>Response</code> class is used to return a response to an HTTP request.
+
+== Syntax ==
+
+<code>new Response(status[, headers[, result[, content-type]]])</code>
+
+== Parameters ==
+
+; status
+: The numeric HTTP status, like 200 for OK or 500 for internal server error.
+
+; headers
+: A JavaScript object containing HTTP response headers.
+
+; result
+: The result, which may be of several types, including strings and E4X objects.
+
+; content-type
+: The content type to return the response as. If not present, the content type will be deduced from the <code>result</code> parameter.
+
+== Description ==
+
+A request handler is supposed to return an object of this type, which will be serialized and sent to the client as response to an HTTP request.
+
+Additionally, a request handler may return an object of any other type, in which case the object will be wrapped in a response object as if it hand been created with <code>new Response(200, {}, result)</code>.
+
+The ''result'' constructor parameter and the ''data'' property may be of a wide number of data types, including those listed below. The value in parenthesis is the default ''Content-Type'' header value, if unspecified.
+
+* JavaScript string (text/plain)
+* JavaScript object or array (application/json)
+* E4X XML node (application/xml)
+* W3C DOM Node (application/xml)
+* Reader (text/plain)
+* byte[] array (application/octet-stream)
+* ByteArrayOutputStream (application/octet-stream)
+* ByteBuffer (application/octet-stream)
+* InputStream (application/octet-stream)
+* RenderedImage (image/png)
+
+
+
+
+== Properties ==
+
+None.
+
+== Methods ==
+
+None.
+
+
+= <code>Response</code> instances =
+
+== Properties ==
+
+; buffered
+: A boolean value which indicates whether the response should be completely buffered in-memory before being sent to the client. The benefit of a buffered response is that the ''Content-Length'' HTTP header can be calculated and added to the response. The drawback, obviously, is that the response must be serialized to memory before being sent to the client. This property may be modified. 
+
+; contentType
+: The ''Content-Type'' HTTP header value to send. This property may be modified. 
+
+; data
+: The object to be sent as result. This property may be modified.
+
+; headers
+: A JavaScript object containing HTTP headers to be returned as part of the response. This property may be modified. 
+
+; status
+: The numeric HTTP status. This property may be modified.
+
+
+== Methods ==
+
+No methods.
