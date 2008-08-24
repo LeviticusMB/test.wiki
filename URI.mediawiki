@@ -33,13 +33,16 @@ Common operations can then be performed on the resource, such as read, write, ap
 
 == Properties ==
 
-; auth
+; [[URI.auth|auth]]
 : Holds credentials for resources.
-; headers
+
+; [[URI.headers|headers]]
 : Resource-specific parameters used when using a resource.
-; jars
+
+; [[URI.jars|jars]]
 : "Cookie jars", which holds state between (HTTP) requests.
-; params
+
+; [[URI.params|params]]
 : Resource-specific parameters used when connecting to a resource.
 
 == Methods ==
@@ -54,17 +57,17 @@ Individual instances may override the class-level ''auth'', ''headers'', ''jars'
 
 == Methods ==
 
-; append(''data''[, ''content-type''])
+; [[URI.append|append]](''data''[, ''content-type''])
 : Serializes and appends <code>data</code> to the resource. <code>content-type</code> is used to override how the data is serialized.
 
-; load([''content-type''])
+; [[URI.load|load]]([''content-type''])
 : Loads the contents of the resource and feeds it into a parser specified by the <code>content-type</code> argument. If unspecified, the default parser will be used, which varies depending on the resource.
 
-; query(...)
+; [[URI.query|query]](...)
 : A resource-specific method used to query the resource.
 
-; remove()
+; [[URI.remove|remove]]()
 : Removes the resource.
 
-; save(''data''[, ''content-type''])
+; [[URI.save|save]](''data''[, ''content-type''])
 : Serializes and writes <code>data</code> to the resource. <code>content-type</code> is used to override how the data is serialized.
