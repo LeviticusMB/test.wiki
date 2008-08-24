@@ -54,11 +54,11 @@ Individual instances may override the class-level ''auth'', ''headers'', ''jars'
 
 == Methods ==
 
-; load([''content-type''])
-: Loads the contents of the resource and feeds it into a parser specified by the <code>content-type</code> argument. If unspecified, the default parser will be used, which varies depending on the resource.
-
 ; append(''data''[, ''content-type''])
 : Serializes and appends <code>data</code> to the resource. <code>content-type</code> is used to override how the data is serialized.
+
+; load([''content-type''])
+: Loads the contents of the resource and feeds it into a parser specified by the <code>content-type</code> argument. If unspecified, the default parser will be used, which varies depending on the resource.
 
 ; query(...)
 : A resource-specific method used to query the resource.
