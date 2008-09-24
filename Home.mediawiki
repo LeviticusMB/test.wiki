@@ -5,6 +5,7 @@ This is the ESXX wiki pages, the place for ESXX tips and tricks and other things
 
 * [[The runtime|The runtime]]
 * [[Connecting to services|Connecting to services]]
+* [[Security advantages|Security advantages]]
 
 ==Notes to self==
 
