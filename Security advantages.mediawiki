@@ -1,0 +1,34 @@
+= Security advantages =
+==Security on the web==
+
+The web of today is a dangerous place. Numerous bots crawl the net, looking for security holes on web sites or in web applications every day. When writing web apps, the developer must be aware of these threats and take care when writing the code.
+
+==How does ESXX help me writing safer web apps?==
+
+ESXX is designed to be easy to use in general, but also to make it easier to write safe coder than unsafe code. Below are a few common attacks and an explanation of how ESXX helps you avoid them.
+
+As always, it's important to be aware of that no web app can be guaranteed to be 100% safe. But that doesn't mean one shouldn't aim for at least 99.9999% ...
+
+===Buffer overflows===
+
+With ESXX, your programs are implemented in JavaScript and (optionally) Java, and execute inside the the highly secure JVM (Java Virtual Machine). Security-related bugs in the JVM
+are extremely uncommon.
+
+===SQL Injections===
+
+By using ESXX's easy-to-use JDBC URI class, and by taking advantage of the Statement Cache by using {...} to refer to named parameters in the SQL statements, all values are properly handled using <code>PreparedStatement</code> objects.
+
+===Cross-Site Scripting===
+
+Since ESXX work with XML as a real datatype and not with strings, and because the final step of a web request often goes via an XSLT stylesheet, you can be sure that all XML or
+HTML output is properly encoded, preventing XSS attacks.
+
+===Cross-Site Request Forgery===
+
+When you define handlers in your .esxx file, you always specify what HTTP verb you accept. It's therefore much less likely that you'll forget to require a non-GET action for requests that have side effects. Combined with the XSS protection, this will prevent most, if not all, CSRF attacks.
+
+==Gotchas==
+
+===SQL statements===
+
+The <code>ORDER BY</code>, <code>OFFSET</code> and <code>LIMIT</code> commands are a common source of SQL injection vulnerabilities, since these parameters cannot be sent using the <code>setXXX</code> methods in <code>PreparedStatement</code>. Make sure you use a <code>switch</code> statement to  manually handle all <code>ORDER BY</code> values, and that <code>OFFSET</code> and <code>LIMIT</code> parameters are numbers, not strings.
