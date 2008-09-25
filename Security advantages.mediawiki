@@ -3,7 +3,7 @@
 
 The web of today is a dangerous place. Numerous bots crawl the net, looking for security holes on web sites or in web applications every day. When writing web apps, the developer must be aware of these threats and take care when writing the code.
 
-==How does ESXX help me writing safer web apps?==
+==How does ESXX help me write safer web apps?==
 
 ESXX is designed to be easy to use in general, but also to make it easier to write safe coder than unsafe code. Below are a few common attacks and an explanation of how ESXX helps you avoid them.
 
