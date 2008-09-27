@@ -8,6 +8,6 @@
 # In OSX, make sure JAVA_HOME is correctly set.
 # Execute "make package" or "nmake package".
 # FTP files to ftp://ftp.berlios.de/incoming
-# At BerliOS, create a new release of the "esxx" package. All files should have "Any" as processor arch, even the Win32 installer.
+# At BerliOS, create a [https://developer.berlios.de/project/admin/newrelease.php?package_id=4769&group_id=9645 new release] of the "esxx" package. All files should have "Any" as processor arch, even the Win32 installer.
 # Add a news item at BerliOS and a blog entry at Blogspot.
 # Create a release at freshmeat.net and upload.com.
