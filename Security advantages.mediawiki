@@ -25,10 +25,14 @@ HTML output is properly encoded, preventing XSS attacks.
 
 ===Cross-Site Request Forgery (CSRF/XSRF) ===
 
-When you define handlers in your .esxx file, you always specify what HTTP verb you accept. It's therefore much less likely that you'll forget to require a non-GET action for requests that have side effects. <em>But that's not enough!</em> To prevent CSRF attacks, you must store a random value in both a cookie and the form, and making sure they match when you validate the request. Combined with the XSS protection in ESXX, this <em>should</em> be enough to prevent all CSRF attacks. (Knock on wood.)
+When you define handlers in your .esxx file, you always specify what HTTP verb you accept. It's therefore much less likely that you'll forget to require a non-GET action for requests that have side effects. <em>But that's not enough!</em> To prevent CSRF attacks, you must also store a random value in both a cookie and the form, and making sure they match when you validate the request. Combined with the XSS protection in ESXX, this <em>should</em> be enough to prevent all CSRF attacks. (Knock on wood.)
 
 ==Gotchas==
 
 ===SQL statements===
 
 The <code>ORDER BY</code>, <code>OFFSET</code> and <code>LIMIT</code> commands are a common source of SQL injection vulnerabilities, since these parameters cannot be sent using the <code>setXXX</code> methods in <code>PreparedStatement</code>. Make sure you use a <code>switch</code> statement to  manually handle all <code>ORDER BY</code> values, and that <code>OFFSET</code> and <code>LIMIT</code> parameters are numbers, not strings.
+
+===Cross-site POST requests===
+
+It's easy to forge POST requests from a foreign site (CSRF), and that's why you <em>must</em> include a non-guessable token in all forms that are login protected.
