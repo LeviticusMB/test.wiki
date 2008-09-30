@@ -18,14 +18,14 @@ are extremely uncommon.
 
 By using ESXX's easy-to-use JDBC URI class, and by taking advantage of the Statement Cache by using {...} to refer to named parameters in the SQL statements, all values are properly handled using <code>PreparedStatement</code> objects.
 
-===Cross-Site Scripting===
+===Cross-Site Scripting (XSS)===
 
 Since ESXX work with XML as a real datatype and not with strings, and because the final step of a web request often goes via an XSLT stylesheet, you can be sure that all XML or
 HTML output is properly encoded, preventing XSS attacks.
 
-===Cross-Site Request Forgery===
+===Cross-Site Request Forgery (CSRF/XSRF) ===
 
-When you define handlers in your .esxx file, you always specify what HTTP verb you accept. It's therefore much less likely that you'll forget to require a non-GET action for requests that have side effects. <em>But that's not enough!</em> To fully prevent CSRF attacks, you must store a random value in both a cookie and the form, and making sure they match when you validate the request.
+When you define handlers in your .esxx file, you always specify what HTTP verb you accept. It's therefore much less likely that you'll forget to require a non-GET action for requests that have side effects. <em>But that's not enough!</em> To prevent CSRF attacks, you must store a random value in both a cookie and the form, and making sure they match when you validate the request. Combined with the XSS protection in ESXX, this <em>should</em> be enough to prevent all CSRF attacks. (Knock on wood.)
 
 ==Gotchas==
 
