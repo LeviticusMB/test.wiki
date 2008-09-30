@@ -25,7 +25,7 @@ HTML output is properly encoded, preventing XSS attacks.
 
 ===Cross-Site Request Forgery===
 
-When you define handlers in your .esxx file, you always specify what HTTP verb you accept. It's therefore much less likely that you'll forget to require a non-GET action for requests that have side effects. Combined with the XSS protection, this will prevent most, if not all, CSRF attacks.
+When you define handlers in your .esxx file, you always specify what HTTP verb you accept. It's therefore much less likely that you'll forget to require a non-GET action for requests that have side effects. <em>But that's not enough!</em> To fully prevent CSRF attacks, you must store a random value in both a cookie and the form, and making sure they match when you validate the request.
 
 ==Gotchas==
 
