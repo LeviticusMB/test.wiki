@@ -2,9 +2,9 @@
 <code>JavaImporter</code> is the preferred way to import Java classes and packages. Here's an example of how it may be used:
 
 <pre>
-with (new JavaImporter(javax.swing,
-                       java.awt.BorderLayout,
-                       java.awt.GridLayout)) {
+with (JavaImporter(javax.swing,
+                   java.awt.BorderLayout,
+                   java.awt.GridLayout)) {
   function GUI() {
     var panel = new JPanel(new GridLayout(2, 2));
 
