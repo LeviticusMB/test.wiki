@@ -46,7 +46,7 @@ While ESXX does have a web server built-in, it's primary an externalFastCGI serv
 
 Apache needs <code>mod_fastcgi</code> loaded and enabled. Note: <code>mod_fcgid</code> does <em>not</em> support external FastCGI, which means it cannot be used with ESXX!
 
-The recommended configuration associates the <code>.esxx</code> file extension with ESXX and allows ESXX to access the HTTP Authorization environment variable:
+The recommended configuration associates the <code>.esxx</code> file extension with ESXX and allows ESXX to access the HTTP <code>Authorization</code> environment variable:
 
 <pre>
 LoadModule fastcgi_module modules/mod_fastcgi.so
