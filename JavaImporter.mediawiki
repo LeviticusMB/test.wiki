@@ -1,0 +1,4 @@
+= JavaImporter =
+<code>JavaImporter</code> is the preferred way to import Java classes and packages.
+
+See [http://www.mozilla.org/rhino/ScriptingJava.html#JavaImporter Scripting Java] at MDC for more information.
