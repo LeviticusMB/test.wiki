@@ -39,3 +39,21 @@ A colon (or semi-colon in Windows) separated list of directories that will be se
 The <code>OPTIONS</code> specifies command line switches that will be used when ESXX is started by the init script. It defaults to <code>--bind 7654 --user apache</code> or <code>--bind 7654 --user www-data</code>, which means that ESXX should listen for FastCGI requests on port 7654 and run as user <code>apache</code> or <code>www-data</code>. 
 
 Type <code>esxx --help</code> from the command line to find out what switches are available.
+
+==Apache configuration==
+
+While ESXX does have a web server built-in, it's primary an externalFastCGI server and thus requires a standalone web server for proper operation.
+
+Apache needs <code>mod_fastcgi</code> loaded and enabled. Note: <code>mod_fcgid</code> does <em>not</em> support external FastCGI, which means it cannot be used with ESXX!
+
+The recommended configuration associates the <code>.esxx</code> file extension with ESXX and allows ESXX to access the HTTP Authorization environment variable:
+
+<pre>
+LoadModule fastcgi_module modules/mod_fastcgi.so
+FastCGIExternalServer /usr/sbin/esxx -host localhost:7654 -pass-header Authorization
+
+AddType         text/x-esxx     .esxx
+Action          text/x-esxx     /cgi-bin/esxx
+ScriptAlias     /cgi-bin/esxx   /usr/sbin/esxx
+
+</pre>
