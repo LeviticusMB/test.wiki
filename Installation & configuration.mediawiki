@@ -1,0 +1,41 @@
+= Installation & configuration =
+==Installation==
+
+The recommended way to install ESXX is to use one of the available packages on RedHat/Fedora or Ubuntu Linux.
+
+==ESXX configuration==
+
+The supplied init script (<code>/etc/init.d/esxx</code>) will start ESXX in the background, listening for FastCGI requests on port 7654.
+
+Start-up arguments can be modified by modifying environment variables in the configuration file (<code>/etc/default/esxx</code>, <code>/etc/defaults/esxx</code> or <code>/etc/sysconfig/esxx</code>, depending on the operating system/distribution used).
+
+===<code>JAVA</code>===
+
+Defaults to <code>java</code>, or, if <code>JAVA_HOME</code> is set, <code>${JAVA_HOME}/bin/java</code>. Override to specify the exact location of the <code>java</code> binary.
+
+===<code>JAVA_HOME</code>===
+
+Used by the Java runtime.
+
+===<code>JVMARGS</code>===
+
+Arguments that will be sent to the JVM. Can be used as follows to override the stylesheet location and to enable remote JMX:
+
+<pre>
+JVMARGS="-Desxx.resource-uri=http://example.com/esxx/
+         -Dcom.sun.management.jmxremote 
+         -Dcom.sun.management.jmxremote.port=4567
+         -Dcom.sun.management.jmxremote.authenticate=false
+         -Dcom.sun.management.jmxremote.ssl=false"
+</pre>
+
+
+===<code>ESXX_PATH</code>===
+
+A colon (or semi-colon in Windows) separated list of directories that will be searched by the <code>esxx.include()</code> method.
+
+===<code>OPTIONS</code>===
+
+The <code>OPTIONS</code> specifies command line switches that will be used when ESXX is started by the init script. It defaults to <code>--bind 7654 --user apache</code> or <code>--bind 7654 --user www-data</code>, which means that ESXX should listen for FastCGI requests on port 7654 and run as user <code>apache</code> or <code>www-data</code>. 
+
+Type <code>esxx --help</code> from the command line to find out what switches are available.
