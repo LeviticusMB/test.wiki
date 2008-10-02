@@ -42,7 +42,7 @@ Type <code>esxx --help</code> from the command line to find out what switches ar
 
 ==Apache configuration==
 
-While ESXX does have a web server built-in, it's primary an externalFastCGI server and thus requires a standalone web server for proper operation.
+While ESXX does have a web server built-in, it's primary an external FastCGI server and thus requires a standalone web server for proper operation.
 
 Apache needs <code>mod_fastcgi</code> loaded and enabled. Note: <code>mod_fcgid</code> does <em>not</em> support external FastCGI, which means it cannot be used with ESXX!
 
