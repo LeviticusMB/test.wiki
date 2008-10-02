@@ -18,22 +18,22 @@ In order to keep the global namespace as pollution free as possible, all ESXX-pr
 == Properties ==
 
 ; document
-: The main XML document as an E4X object.
+: The main XML document as an E4X object. This property may be modified.
 
 ; location
-: The location of the current source file as a [[URI|URI]] object. This property is only available while an application is initializing and will be <code>null</code> when accessed from code started by a request handler or the main() function.
+: The location of the current source file as a (file) [[URI|URI]] object. This property is only available while an application is initializing and will be <code>null</code> when accessed from code started by a request handler or the main() function.
 
 ; log
 : The per-application [[Logger|Logger]] instance.
 
 ; paths
-: An array of [[URI|URI]] objects that defines what locations will be searched by the [[ESXX.include|include]]() method. This property may be modified.
+: An array of (file) [[URI|URI]] objects that defines what locations will be searched by the [[ESXX.include|include]]() method. This property may be modified.
 
 ; uri
-: The location of the main XML document as a [[URI|URI]] object.
+: The location of the main XML document as a (file) [[URI|URI]] object.
 
 ; wd
-: The current working directory as a [[URI|URI]] object. This affects how relative URIs are resolved. This property may be modified.
+: The current working directory as a (file) [[URI|URI]] object. This affects how relative URIs are resolved. This property may be modified.
 
 == Methods ==
 
