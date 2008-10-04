@@ -29,6 +29,13 @@ db.query("SELECT id FROM Students WHERE name = {username}", {
 Since ESXX work with XML as a real datatype and not with strings, and because the final step of a web request often goes via an XSLT stylesheet, you can be sure that all XML or
 HTML output is properly encoded, preventing XSS attacks.
 
+<pre>
+var scary_input = "<script>alert('pwn3d');</script>";
+var body = <body>
+             <p>Hello, {scary_input}</p>
+           </body>;
+</pre>
+
 ===URI encoding attacks===
 
 Just like an attacker can try to inject code in SQL queries and the HTML markup, dynamically created file or HTTP URIs can be vulnerable as well, something that will be even more common as the programmable web moves more and more to REST (imagine a compromised <code>DELETE</code> request inside your data center!). 
