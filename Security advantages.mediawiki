@@ -16,12 +16,32 @@ are extremely uncommon.
 
 ===SQL Injections===
 
-By using ESXX's easy-to-use JDBC URI class, and by taking advantage of the Statement Cache by using {...} to refer to named parameters in the SQL statements, all values are properly handled using <code>PreparedStatement</code> objects.
+By using ESXX's easy-to-use JDBC URI class, and by taking advantage of the Statement Cache by using <code>{...}</code> to refer to named parameters in the SQL statements, all values are properly handled using <code>PreparedStatement</code> objects:
+
+<pre>
+var scary_input = "Robert'); DROP TABLE Students; --";
+db.query("SELECT id FROM Students WHERE name = {username}", {
+         username: scary_input });
+</pre>
 
 ===Cross-Site Scripting (XSS)===
 
 Since ESXX work with XML as a real datatype and not with strings, and because the final step of a web request often goes via an XSLT stylesheet, you can be sure that all XML or
 HTML output is properly encoded, preventing XSS attacks.
+
+===URI encoding attacks===
+
+Just like an attacker can try to inject code in SQL queries and the HTML markup, dynamically created file or HTTP URIs can be vulnerable as well, something that will be even more common as the programmable web moves more and more to REST (imagine a compromised <code>DELETE</code> request inside your data center!). 
+
+ESXX's URI class can be instantiated using the same notation as when specifying SQL queries, and each parameter will be automatically encoded as if <code>encodeURIComponent</code> had been used:
+
+<pre>
+var http_uri = new URI("http://esxx.org/?param={p1}", 
+                       {p1: "encoded & ready to use/abuse"});
+var file_uri = new URI("pages/{page_name}", 
+                       {page_name: "../../../"});
+</pre>
+
 
 ===Cross-Site Request Forgery (CSRF/XSRF) ===
 
