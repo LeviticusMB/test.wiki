@@ -33,7 +33,7 @@ HTML output is properly encoded, preventing XSS attacks.
 
 Just like an attacker can try to inject code in SQL queries and the HTML markup, dynamically created file or HTTP URIs can be vulnerable as well, something that will be even more common as the programmable web moves more and more to REST (imagine a compromised <code>DELETE</code> request inside your data center!). 
 
-ESXX's URI class can be instantiated using the same notation as when specifying SQL queries, and each parameter will be automatically encoded as if <code>encodeURIComponent</code> had been used:
+ESXX's URI class can be instantiated using the same notation as when specifying SQL queries, and each parameter will be automatically encoded as if <code>encodeURIComponent()</code> had been used:
 
 <pre>
 var scary_params = {
