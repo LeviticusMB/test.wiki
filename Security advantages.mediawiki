@@ -5,7 +5,7 @@ The web of today is a dangerous place. Numerous bots crawl the net, looking for 
 
 ==How does ESXX help me write safer web apps?==
 
-ESXX is designed to be easy to use in general, but also to make it easier to write safe coder than unsafe code. Below are a few common attacks and an explanation of how ESXX helps you avoid them.
+ESXX is designed to be easy to use in general, but also to <em>make it easier to write safe code than to write unsafe code</em>. Below are a few common attacks and an explanation of how ESXX helps you avoid them.
 
 As always, it's important to be aware of that no web app can be guaranteed to be 100% safe. But that doesn't mean one shouldn't aim for at least 99.9999% ...
 
