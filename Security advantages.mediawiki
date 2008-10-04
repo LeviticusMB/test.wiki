@@ -36,10 +36,13 @@ Just like an attacker can try to inject code in SQL queries and the HTML markup,
 ESXX's URI class can be instantiated using the same notation as when specifying SQL queries, and each parameter will be automatically encoded as if <code>encodeURIComponent</code> had been used:
 
 <pre>
-var http_uri = new URI("http://esxx.org/?param={p1}", 
-                       {p1: "encoded & ready to use/abuse"});
-var file_uri = new URI("pages/{page_name}", 
-                       {page_name: "../../../"});
+var scary_params = {
+  srv:       "../admin",
+  p1:        "no-op&shutdown=now",
+  page_name: "../../../etc/passwd"
+};
+var http_uri = new URI("http://example.com/services/{srv}?param={p1}", scary_params);
+var file_uri = new URI("pages/{page_name}", scary_params);
 </pre>
 
 
