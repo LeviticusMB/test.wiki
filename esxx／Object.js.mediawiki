@@ -30,7 +30,7 @@ java.lang.Class.forName("org.mozilla.javascript.ScriptableObject")
 	  new java.lang.Integer(org.mozilla.javascript.ScriptableObject.DONTENUM));
 
 </pre>
-Naturally, the function is tagged as un-enumerable in order not to break existing JavaScript code that iterates over Object or Array properties. The function can be used as follows (notice how the ActionListener is added):
+Naturally, the function is tagged as un-enumerable in order not to break existing JavaScript code that iterates over Object or Array properties. The function can be used as follows (notice how the ActionListener is added, and how it references the ''this'' variable):
 <pre>
 #!/usr/bin/env esxx-js
 
