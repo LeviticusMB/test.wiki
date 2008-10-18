@@ -37,7 +37,7 @@ ESXX programs run in a multithreaded Core JavaScript 1.7 environment (with E4X),
 * [[url|jar]]
 * [[jdbc|jdbc]]
 * [[ldap|ldap]]
-* [[mail|mail]]
+* [[mailto|mailto]]
 
 ==Parsers and Serializers==
 
