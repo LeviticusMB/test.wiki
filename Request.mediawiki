@@ -46,8 +46,20 @@ None.
 ; log
 : The per-request [[Logger|Logger]] instance.
 
+; pathInfo
+: Everything after the ''.esxx'' part in the request URI, normalized. Always begins with a forward slash. Example: Given the URI <code>http://www.example.com/apps///main.esxx/documents///33</code>, <code>pathInfo</code> will be <code>/documents/33</code>.
+
 ; query
 : This JavaScript object contains a decoded version of the web server-provided CGI variable <code>QUERY_STRING</code>.
+
+; requestURI
+: An [[URI|URI]] object that contains the full, absolute and normalized URI used to create this Request object. Example: Given the URI <code>http://www.example.com/apps///main.esxx/documents///33</code>, <code>requestURI</code> will be <code>http://www.example.com/apps/main.esxx/documents/33</code>.
+
+; scriptName
+: A string that contains the relative path to the ''.esxx'' file that handles this request. Always ends with a forward slash. Example: Given the URI <code>http://www.example.com/apps///main.esxx/documents///33</code>, <code>scriptName</code> will be <code>/apps/main.esxx/</code>.
+
+; scriptURI
+: An [[URI|URI]] object that contains the full, absolute and normalized URI pointing to the ''.esxx'' file that handles this request. Always ends with a forward slash. Should be used to create HTTP redirects and links. Example: Given the URI <code>http://www.example.com/apps///main.esxx/documents///33</code>, <code>scriptURI</code> will be <code>http://www.example.com/apps/main.esxx/</code>.
 
 
 == Methods ==
