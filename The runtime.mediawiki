@@ -27,6 +27,18 @@ ESXX programs run in a multithreaded Core JavaScript 1.7 environment (with E4X),
 * [[Request|Request]]
 * [[URI|URI]]
 
+==URI protocols==
+
+* [[data|data]]
+* [[file|file]]
+* [[url|jar]]
+* [[http|http]]
+* [[http|https]]
+* [[url|jar]]
+* [[jdbc|jdbc]]
+* [[ldap|ldap]]
+* [[mail|mail]]
+
 ==Parsers and Serializers==
 
 * [[application／json|application/json]]
