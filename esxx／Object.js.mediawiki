@@ -48,6 +48,7 @@ with (JavaImporter(java.awt,
     this.btn.addActionListener(this._(function(ev) {
                                         esxx.log.info("'" + this.btn.label
                                         + "' got event " + ev.getClass().getName());
+                                        esxx.notify(this);
                                       }));
 
     this.frame.pack();
@@ -62,7 +63,7 @@ with (JavaImporter(java.awt,
       esxx.log.info(i);
     }
 
-    esxx.wait(this);
+    esxx.wait(frame);
     return 0;
   }
 }
