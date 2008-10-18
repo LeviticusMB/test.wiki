@@ -5,19 +5,22 @@ The <tt>URI</tt> class is used for communicating with external data sources.
 
 == Syntax ==
 
-<code>new URI(base-uri[, rel-resource])</code><br/>
-<code>new URI(uri-string)</code>
+<code>new URI(base-uri[, rel-resource[, params]])</code><br/>
+<code>new URI(uri-string[, params])</code>
 
 == Parameters ==
 
 ; base-uri
 : An existing <code>URI</code> object.
+
 ; rel-resource
-: A string which will be relsolved against ''base-uri''.
+: A string which will be relsolved against ''base-uri''. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
 
 ; uri-string
-: An absolute or relative URI string which will be parsed and resolved.
+: An absolute or relative URI string which will be parsed and resolved. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
 
+; params
+: An Object from where named parameters in <code>rel-resource</code> or <code>uri-string</code> will be resolved.
 
 == Description ==
 
