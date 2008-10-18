@@ -1,0 +1,43 @@
+= application／xml =
+==Parser==
+
+The ''application/xml'' parser reads a character string in XML format and creates an E4X XML object, respecting the ''charset'' parameter if specified.
+
+===Example===
+<pre>
+function main() {
+  var xml = "<xml>"
+	    + "<child>a</child>"
+	    + "<child>"
+	      + "<b>c</b>"
+	    + "</child>"
+          + "</xml>";
+  var obj = new URI("data:application/xml,{body}", { body: xml }).load();
+
+  if (obj.child[1].b == "c") {
+    esxx.log.info("OK");
+  }
+
+  return 0;
+}
+</pre>
+
+==Serializer==
+
+The ''application/xml'' serializer is actually the Saxon XSLT stylesheet processor, which E4X XML object or a W3C DOM Node and creates an XML, HTML, XHTML or plain text string.
+
+===Example===
+<pre>
+function requestHandler(req) {
+  var result = <xml>
+                 <name>Example JSON result</name>
+                 <value>
+                   <child>1</child>
+                   <child>2</child>
+                   <child>3</child>
+                 </value>
+               </xml>;
+
+  return new Response(200, {}, result, "application/xml");
+}
+</pre>
