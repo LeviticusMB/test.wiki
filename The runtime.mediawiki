@@ -31,7 +31,7 @@ ESXX programs run in a multithreaded Core JavaScript 1.7 environment (with E4X),
 
 * [[data|data]]
 * [[file|file]]
-* [[url|jar]]
+* [[url|ftp]]
 * [[http|http]]
 * [[http|https]]
 * [[url|jar]]
