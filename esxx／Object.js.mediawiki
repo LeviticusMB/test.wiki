@@ -7,15 +7,15 @@ The ''esxx/Object.js'' file contains extensions to the JavaScript <code>Object</
 
 == Methods ==
 
-; _(''func'')
-: The _() method, which is inherited by ''all'' JavaScript objects once ''esxx/Object.js'' has been included, returns a new function that invokes the ''func'' argument as if it had been a real member on the object. 
+; $(''func'')
+: The <code>$()</code> method, which is inherited by ''all'' JavaScript objects once ''esxx/Object.js'' has been included, returns a new function that invokes the ''func'' argument as if it had been a real member on the object. 
 
-===<code>_(func)</code>===
+===<code>$(func)</code>===
 
-The implementation of <code>Object.prototype._(func)</code> is rather short and the implementation itself is probably the best documentation of what it does.
+The implementation of <code>Object.prototype.$(func)</code> is rather short and the implementation itself is probably the best documentation of what it does.
 
 <pre>
-function Object.prototype._(func) {
+function Object.prototype.$(func) {
   let self = this;
 
   return function() {
@@ -26,7 +26,7 @@ function Object.prototype._(func) {
 // Never enumerate extra properties in Object.prototype!
 java.lang.Class.forName("org.mozilla.javascript.ScriptableObject")
   .getMethod("setAttributes", java.lang.String, java.lang.Integer.TYPE)
-  .invoke(Object.prototype, "_",
+  .invoke(Object.prototype, "$",
 	  new java.lang.Integer(org.mozilla.javascript.ScriptableObject.DONTENUM));
 
 </pre>
@@ -45,7 +45,7 @@ with (JavaImporter(java.awt,
     this.frame.add(this.btn, BorderLayout.CENTER);
     this.frame.locationRelativeTo = null;
 
-    this.btn.addActionListener(this._(function(ev) {
+    this.btn.addActionListener(this.$(function(ev) {
                                         esxx.log.info("'" + this.btn.label
                                         + "' got event " + ev.getClass().getName());
                                         esxx.notify(this);
