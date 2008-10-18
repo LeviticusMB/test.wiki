@@ -34,6 +34,8 @@ Naturally, the function is tagged as un-enumerable in order not to break existin
 <pre>
 #!/usr/bin/env esxx-js
 
+esxx.include("esxx/Object.js");
+
 with (JavaImporter(java.awt,
                    javax.swing)) {
   function MyFrame() {
