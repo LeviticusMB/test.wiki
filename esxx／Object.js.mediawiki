@@ -12,7 +12,11 @@ The ''esxx/Object.js'' file contains extensions to the JavaScript <code>Object</
 
 ===<code>$(func)</code>===
 
-The implementation of <code>Object.prototype.$(func)</code> is rather short and the implementation itself is probably the best documentation of what it does.
+<code>$()</code> is used when using closures or object member functions as callbacks. The problem with JavaScript functions as callbacks is that the ''this'' variable with not refer to the same object as the ''this'' variable in the containing function, which can be really confusing. 
+
+A common workaround is to assign a second variable, often named ''self'' or ''that'', and use that new variable inside the callback functions. Or, you can use <code>$()</code> and keep using ''this''.
+
+The implementation of <code>$()</code> is rather short and the implementation itself is probably the best documentation of what it does.
 
 <pre>
 function Object.prototype.$(func) {
@@ -68,3 +72,6 @@ with (JavaImporter(java.awt,
   }
 }
 </pre>
+
+If instead you wanted to use a MyFrame member function called <code>myActionHandler</code> as the ActionListener, you would have written 
+<pre>this.btn.addActionListener(this.$(this.myActionHandler));</pre>.
