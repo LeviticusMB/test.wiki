@@ -40,7 +40,6 @@ ESXX programs run in a multithreaded Core JavaScript 1.7 environment (with E4X),
 * [[text／plain|text/plain]]
 * [[application／xml|text/xml]]
 
-
 ==Optional Extensions==
 
 * [[esxx／Object.js|esxx/Object.js]]
