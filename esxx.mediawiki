@@ -37,8 +37,17 @@ In order to keep the global namespace as pollution free as possible, all ESXX-pr
 
 == Methods ==
 
-; [[ESXX.sync|sync]](''function'')
-: Returns a new function that syncronizes on <code>this</code> and then calls ''function''.
+; [[ESXX.checkTimeout|checkTimeout]]()
+: Throws an exception if the global request timeout has been reached.
+
+; [[ESXX.condWait|condWait]](''object'', ''timeout'', ''function'')
+: Synchronizes and waits on ''object'' as long as ''function'' returns false or, if ''timeout'' is not 0, ''timeout'' ms has passed. Returns false if the method exited because of a timeout.
+
+; [[ESXX.include|include]](''location'')
+: Includes and executes another JavaScript file. Relative URIs are first resolved against the ''wd'' property, then each of the URIs in ''paths'' until the file is found.
+
+; [[ESXX.map|map]](''workload'', ''function''[, ''timeout''[, ''limit'']])
+: Executes ''function'' in parallel, once for each member of the ''workload'' array. Will wait until all functions have returned or until ''timeout'' ms has passed. No more than ''limit'' functions will execute at the same time.
 
 ; [[ESXX.notify|notify]](''object'')
 : Synchronizes on ''object'' and the wakes up one waiting thread.
@@ -46,17 +55,11 @@ In order to keep the global namespace as pollution free as possible, all ESXX-pr
 ; [[ESXX.notifyAll|notifyAll]](''object'')
 : Synchronizes on ''object'' and wakes up all waiting threads.
 
-; [[ESXX.wait|wait]](''object''[, ''timeout''])
-: Synchronizes on ''object'' and then waits forever or for ''timeout'' ms.
-
-; [[ESXX.include|include]](''location'')
-: Includes and executes another JavaScript file. Relative URIs are first resolved against the ''wd'' property, then each of the URIs in ''paths'' until the file is found.
-
-; [[ESXX.checkTimeout|checkTimeout]]()
-: Throws an exception if the global request timeout has been reached.
-
 ; [[ESXX.parallel|parallel]](''functions''[, ''args''[, ''timeout''[, ''limit'']]])
 : Executes all functions in the array ''functions'' in parallel, optionally sending the objects in the ''args'' array as parameters. Will wait until all functions have returned or until ''timeout'' ms has passed. No more than ''limit'' functions will execute at the same time.
 
-; [[ESXX.map|map]](''workload'', ''function''[, ''timeout''[, ''limit'']])
-: Executes ''function'' in parallel, once for each member of the ''workload'' array. Will wait until all functions have returned or until ''timeout'' ms has passed. No more than ''limit'' functions will execute at the same time.
+; [[ESXX.sync|sync]](''function'')
+: Returns a new function that syncronizes on <code>this</code> and then calls ''function''.
+
+; [[ESXX.wait|wait]](''object''[, ''timeout''])
+: Synchronizes on ''object'' and then waits forever or for ''timeout'' ms.
