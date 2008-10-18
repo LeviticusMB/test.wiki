@@ -23,7 +23,6 @@ None.
 
 None.
 
-
 = <code>Request</code> instances =
 
 == Properties ==
@@ -33,6 +32,9 @@ None.
 
 ; args
 : When a request URI is matched against the declared request handlers, the match pattern may include both named and unnamed regular expression groups. These groups are available in this object, as string or number properties.
+
+; contentType
+: Contains the base part (without the parameters) of the ''Content-Type'' HTTP header. Example: Given <code>Content-Type: application/xml; charset=UTF-8</code>, <code>Content-Type</code> will be set to <code>application/xml</code>.
 
 ; cookies
 : This JavaScript object contains HTTP request cookies, decoded from the web server-provided CGI variable <code>HTTP_COOKIE</code>.
@@ -45,6 +47,9 @@ None.
 
 ; log
 : The per-request [[Logger|Logger]] instance.
+
+; message
+: Contains the parsed request entity. Any content-type supported by the [[URI|URI]] object method <code>load()</code> will also be supported here.
 
 ; pathInfo
 : Everything after the ''.esxx'' part in the request URI, normalized. Always begins with a forward slash. Example: Given the URI <code>http://www.example.com/apps///main.esxx/documents///33</code>, <code>pathInfo</code> will be <code>/documents/33</code>.
@@ -61,6 +66,8 @@ None.
 ; scriptURI
 : An [[URI|URI]] object that contains the full, absolute and normalized URI pointing to the ''.esxx'' file that handles this request. Always ends with a forward slash. Should be used to create HTTP redirects and links. Example: Given the URI <code>http://www.example.com/apps///main.esxx/documents///33</code>, <code>scriptURI</code> will be <code>http://www.example.com/apps/main.esxx/</code>.
 
+; soapAction
+: A shortcut to the ''SOAPAction'' HTTP header.
 
 == Methods ==
 
