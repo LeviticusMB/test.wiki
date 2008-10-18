@@ -26,3 +26,7 @@ ESXX programs run in a multithreaded Core JavaScript 1.7 environment (with E4X),
 * [[Response|Response]]
 * [[Request|Request]]
 * [[URI|URI]]
+
+==ESXX Extensions==
+
+* [[esxx／Object.js|esxx/Object.js]]
