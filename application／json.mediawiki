@@ -1,0 +1,34 @@
+= application／json =
+==Parser==
+
+The ''application/json'' parser reads a character string in [http://www.json.org JSON] format and creates a plain JavaScript Object or Array, respecting the ''charset'' parameter if specified.
+
+===Example===
+<pre>
+function main() {
+  var json = new String('["a", {"b": "c"}]');
+  var obj  = new URI("data:application/json,{body}", { body: json }).load();
+
+  if (obj[1].b == "c") {
+    esxx.log.info("OK");
+  }
+
+  return 0;
+}
+</pre>
+
+==Serializer==
+
+The ''application/json'' serializer takes a plain JavaScript Object or Array and creates a JSON string, respecting the ''charset'' parameter if specified.
+
+===Example===
+<pre>
+function requestHandler(req) {
+  var result = {
+    name: "Example JSON result",
+    value: [1, 2, 3]
+  };
+
+  return new Response(200, {}, result, "application/json");
+}
+</pre>
