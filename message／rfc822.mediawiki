@@ -33,23 +33,24 @@ function main() {
 
 ==Serializer==
 
-The ''message/rfc822'' serializer takes an E4X XML object, assumed to be in one of the suppored MIME XML mappings, and creates a MIME e-mail message from it.
+The ''message/rfc822'' serializer takes an E4X or DOM node, assumed to be in one of the suppored MIME XML mappings, and creates a MIME e-mail message from it.
 
-''NOTE:'' The serializer is actually selected based on ''object type'', not MIME type. Only when an object type can be serialized into more than one format is the MIME type considered. 
+''NOTE:'' The serializer is actually selected based on ''object type'', not MIME type. Only when an object type can be serialized into more than one format is the MIME type considered. E4X and DOM nodes can be serialized as ''application/xml'' (and variants), which is the default, or ''message/rfc822''.
 
 ===Example===
 <pre>
 function requestHandler(req) {
-  var result = {
-    name: "Example JSON result",
-    value: [1, 2, 3]
-  };
+  var result = <Message>
+      <Subject>Hello</Subject>
+      <Content-Type>text/plain</Content-Type>
+      <Body>Hello there!</Body>
+    </Message>;
 
   // Simulate save() to an external JSON resource
-  var json = new URI("data:,");
-  json.save(result, "application/json");
+  var mail = new URI("data:,");
+  mail.save(result, "message/rfc822");
 
   // Return JSON result from request handler
-  return new Response(200, {}, result, "application/json");
+  return new Response(200, {}, result, "message/rfc822");
 }
 </pre>
