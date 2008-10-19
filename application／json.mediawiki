@@ -6,8 +6,10 @@ The ''application/json'' parser reads a character string in [http://www.json.org
 ===Example===
 <pre>
 function main() {
-  var json = new String('["a", {"b": "c"}]');
-  var obj  = new URI("data:application/json,{body}", { body: json }).load();
+  // Simulate load() from an external JSON resource
+  var json = '["a", {"b": "c"}]';
+  var uri  = new URI("data:application/json,{body}", { body: json });
+  var obj  = uri.load();
 
   if (obj[1].b == "c") {
     esxx.log.info("OK");
