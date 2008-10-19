@@ -1,0 +1,51 @@
+= jdbc =
+== Summary ==
+
+The <tt>jdbc</tt> URI protocol is used to communicate with SQL databases.
+
+== Syntax ==
+
+<code>new URI(jdbc-uri-string[, params])</code>
+
+== Parameters ==
+
+; jdbc-uri-string
+: A [http://java.sun.com/javase/6/docs/technotes/guides/jdbc/getstart/connection.html#997649 jdbc URI] string which will be parsed. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
+
+; params
+: An Object from where named parameters in <code>jdbc-uri-string</code> will be resolved.
+
+== Description ==
+
+This URI protocol provides a high-performance and secure, yet easy-to-use abstraction to SQL databases. 
+
+== Properties ==
+
+None.
+
+== Methods ==
+
+None.
+
+= jdbc URI instances =
+
+== Properties ==
+
+None.
+
+== Methods ==
+
+; append(''data''[, ''content-type''])
+: Not suppored.
+
+; load([''content-type''])
+: Not suppored.
+
+; query(''query''[, ''params''])
+: Executes the SQL quert ''query'' and returns the result as an E4X node. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
+
+; remove()
+: Not suppored.
+
+; save(''data''[, ''content-type''])
+: Not suppored.
