@@ -1,0 +1,40 @@
+= image／* =
+==Parser==
+
+The ''image/*'' parser reads a picture in one of the supported formats and creates a Java <code>java.awt.image.BufferedImage</code> object. For formats that support multiple sub-images, the ''x-index'' parameters may contain the index of the image to load.
+
+Supported formats are whatever Java supports, but include at least ''image/gif'', ''image/jpeg'' and ''image/png''.
+
+===Example===
+<pre>
+function main() {
+  // load() a picture from the web
+  var uri = new URI("http://imgs.xkcd.com/comics/random_number.png");
+  var obj = uri.load();
+
+  javax.swing.JOptionPane.showMessageDialog(null, new javax.swing.ImageIcon(obj));
+
+  return 0;
+}
+</pre>
+
+==Serializer==
+
+The ''image/*'' serializer takes a Java RenderedImage and creates a picture.
+
+''NOTE:'' The serializer is actually selected based on ''object type'', not MIME type. Only when an object type can be serialized into more than one format is the MIME type considered. RenderedImage objects can be serialzied at (at least) ''image/gif'', ''image/jpeg'' and ''image/png''.
+
+
+===Example===
+<pre>
+function requestHandler(req) {
+  var result = new URI("http://imgs.xkcd.com/comics/random_number.png").load();
+
+  // Simulate save() to an external image resource
+  var img = new URI("data:,");
+  img.save(result, "image/jpeg");
+
+  // Return image result from request handler
+  return new Response(200, {}, result, "image/jpeg");
+}
+</pre>
