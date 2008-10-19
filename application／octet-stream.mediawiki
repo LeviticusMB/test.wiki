@@ -1,0 +1,41 @@
+= application／octet-stream =
+==Parser==
+
+The ''application/octet-stream'' parser reads a secuence of octets and creates a Java <code>java.nio.ByteBuffer</code> object. This parser is the default if a resource with an unknown MIME type is loaded. 
+
+===Example===
+<pre>
+function main() {
+  // Simulate load() from an external binary resource resource
+  var bin = '\x01\x02\x03'; // Assume ASCII-compatible encoding, such as UTF-8
+  var uri = new URI("data:application/octet-stream,{body}", { body: bin });
+  var obj = uri.load();
+
+  if (obj.get(1) == 2) {
+    esxx.log.info("OK");
+  }
+
+  return 0;
+}
+</pre>
+
+==Serializer==
+
+The ''application/octet-stream'' serializer takes a Java byte[] array, a Java ByteBuffer, a Java ByteArrayOutputStream or a Java InputStream and outputs them as-is, octet-for-octet.
+
+''NOTE:'' The serializer is actually selected based on ''object type'', not MIME type. Only when an object type can be serialized into more than one format is the MIME type considered. The mentioned objects can only be serialized as-is, octet-for-octet.
+
+
+===Example===
+<pre>
+function requestHandler(req) {
+  var result = "\x01\x02\x03"; // Assume ASCII-compatible encoding, such as UTF-8
+
+  // Simulate save() to an external binary resource
+  var bin = new URI("data:,");
+  bin.save(result, "application/octet-stream");
+
+  // Return binary result from request handler
+  return new Response(200, {}, result, "application/octet-stream");
+}
+</pre>
