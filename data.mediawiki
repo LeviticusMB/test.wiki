@@ -21,17 +21,7 @@ This URI protocol, which can be written and read from, stores the data encoded i
 
 == Properties ==
 
-; [[URI.auth|auth]]
-: Not used.
-
-; [[URI.headers|headers]]
-: Not used.
-
-; [[URI.jars|jars]]
-: Not used.
-
-; [[URI.params|params]]
-: Not used.
+None.
 
 == Methods ==
 
