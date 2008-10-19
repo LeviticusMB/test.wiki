@@ -36,16 +36,16 @@ None.
 == Methods ==
 
 ; append(''data''[, ''content-type''])
-: Not suppored by the data URI protocol.
+: Not suppored.
 
 ; load([''content-type''])
 : Loads the contents from the URI and feeds it into a parser specified by the <code>content-type</code> argument. If unspecified, the default parser (''text/plain;charset=US-ASCII'') will be used.
 
 ; query(...)
-: Not suppored by the data URI protocol.
+: Not suppored.
 
 ; remove()
-: Removes the resource.
+: Not suppored.
 
 ; save(''data''[, ''content-type''])
 : Serializes and writes <code>data</code> to the resource. <code>content-type</code> is used to override how the data is serialized.
