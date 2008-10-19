@@ -27,7 +27,7 @@ None.
 
 None.
 
-= <code>URI</code> instances =
+= <code>data URI</code> instances =
 
 == Properties ==
 
