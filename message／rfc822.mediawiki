@@ -46,11 +46,11 @@ function requestHandler(req) {
       <Body>Hello there!</Body>
     </Message>;
 
-  // Simulate save() to an external JSON resource
+  // Simulate save() to an external e-mail resource
   var mail = new URI("data:,");
   mail.save(result, "message/rfc822");
 
-  // Return JSON result from request handler
+  // Return e-mail result from request handler
   return new Response(200, {}, result, "message/rfc822");
 }
 </pre>
