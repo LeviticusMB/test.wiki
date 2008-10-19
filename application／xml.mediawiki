@@ -23,6 +23,8 @@ function main() {
 
 The ''application/xml'' serializer is actually the Saxon XSLT stylesheet processor, which E4X XML object or a W3C DOM Node and creates an XML, HTML, XHTML or plain text string.
 
+''NOTE:'' The serializer is actually selected based on ''object type'', not MIME type. Only when an object type can be serialized into more than one format is the MIME type considered. The only possible serialization method for E4X and DOM nodes is to output an XML document.
+
 ===Example===
 <pre>
 function requestHandler(req) {
