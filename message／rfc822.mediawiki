@@ -1,7 +1,7 @@
 = message／rfc822 =
 ==Parser==
 
-The ''message/rfc'' parser reads an RFC 822 or MIME e-mail message and creates an E4X XML document from the message. Two parameters are recognized, ''x-format'' which may be one of ''esxx'', ''xmtp'' or ''xios'' and specifies the XML format to convert to, and ''x-process-html'' (''true'' or ''false''), which specifies if any HTML parts should be parsed and sanitized (using [http://htmlcleaner.sourceforge.net/ HtmlCleaner]). 
+The ''message/rfc822'' parser reads an RFC 822 or MIME e-mail message and creates an E4X XML document from the message. Two parameters are recognized, ''x-format'' which may be one of ''esxx'', ''xmtp'' or ''xios'' and specifies the XML format to convert to, and ''x-process-html'' (''true'' or ''false''), which specifies if any HTML parts should be parsed and sanitized (using [http://htmlcleaner.sourceforge.net/ HtmlCleaner]). 
 
 The default value for ''x-process-html'' depends on ''x-format'': for ''esxx'' and ''xios'', the default is ''true''.
 
@@ -33,10 +33,9 @@ function main() {
 
 ==Serializer==
 
-The ''application/json'' serializer takes a plain JavaScript Object or Array and creates a JSON string, respecting the ''charset'' parameter if specified.
+The ''message/rfc822'' serializer takes an E4X XML object, assumed to be in one of the suppored MIME XML mappings, and creates a MIME e-mail message from it.
 
-''NOTE:'' The serializer is actually selected based on ''object type'', not MIME type. Only when an object type can be serialized into more than one format is the MIME type considered. JavaScript objects and arrays can be serialized as ''application/json'', which is the default, or ''application/x-www-form-urlencoded''.
-
+''NOTE:'' The serializer is actually selected based on ''object type'', not MIME type. Only when an object type can be serialized into more than one format is the MIME type considered. 
 
 ===Example===
 <pre>
