@@ -19,9 +19,60 @@ The <tt>jdbc</tt> URI protocol is used to communicate with SQL databases.
 
 This URI protocol provides a high-performance and secure, yet easy-to-use abstraction to SQL databases. Connections to databases are automatically pooled and all queries are handled as prepared statements, which are individually cached and reused when possible.
 
-Parameters to SQL queries should always be specified using the ESXX named parameter syntax, <code>{name}</code>. There are two reasons for this: first and foremost, it ensures that parameters are correctly encoded in order to avoid SQL injections. Second, since every query is cached, the number of statements kept in memory are drastically reduced compared to if a new query would be created for each new combination of parameter values.
+Parameters to SQL queries should always be specified using the ESXX named parameter syntax (like <code>{name}</code>). There are two reasons for this: first and foremost, it ensures that parameters are correctly encoded in order to avoid SQL injections. Second, since every query is cached, the number of statements kept in memory are drastically reduced compared to if a new query would be created for each new combination of parameter values.
 
-The resultset will be returned as an E4X XML variable.
+The result set will be returned as an E4X XML variable. By default, each row will be enclosed by a <code><entry></code> element with an attribute named <code>resultSet</code> used to identify multiple result sets, and the rows will be enclosed in a <code><result></code>. (These element names may be overridden by setting the the parameters <code>$entry</code> and <code>$result</code>.) Inside each <code><entry></code> element, elements with the same name as the column label will contain the values produced by the query.
+
+SQL <code>INSERT</code> and <code>UPDATE</code> statements also returns an XML result, which contains the values in any columns that were automatically created, such as identity or auto-increment columns. Additionally, the <code><entry></code> will contain an attribute named <code>updateCount</code> which is set to the number of rows affected by the query.
+
+=== Example ===
+
+The following example demonstrates who the jdbc URI protocol can be used.
+
+<pre>
+var out = java.lang.System.out;
+
+function main(prg, name) {
+  if (arguments.length != 2) {
+    out.println("Usage: " + prg + " <name>");
+    return 10;
+  }
+
+  let db = new URI("jdbc:h2:mem:test");
+
+  db.query("create table t(id identity, name varchar)");
+
+  db.query("insert into t(name) values('rocket')");
+  db.query("insert into t(name) values('car')");
+  db.query("insert into t(name) values('bicycle')");
+
+  out.println("Inserting 'feet' -> "
+              + db.query("insert into t(name) values('feet')"));
+  out.println("Searching for '" + name + "' -> "
+              + db.query("select id as identifier, name from t where name = {n}", {
+                           n: name
+                         }));
+
+  return 0;
+}
+</pre>
+
+Below is a screen dump of how it might look when executed:
+
+<pre>
+[martin@elsa ~]$ ./test.js car
+Inserting 'feet' -> <result>
+  <entry resultSet="1" updateCount="1">
+    <identity>4</identity>
+  </entry>
+</result>
+Searching for 'car' -> <result>
+  <entry resultSet="1">
+    <identifier>2</identifier>
+    <name>car</name>
+  </entry>
+</result>
+</pre>
 
 == Properties ==
 
