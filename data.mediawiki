@@ -13,7 +13,7 @@ The <tt>data</tt> URI protocol implement the URL scheme described in RFC 2397. I
 : A data URI string which will be parsed. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
 
 ; params
-: An Object from where named parameters in <code>rel-resource</code> or <code>uri-string</code> will be resolved.
+: An Object from where named parameters in <code>data-uri-string</code> will be resolved.
 
 == Description ==
 
