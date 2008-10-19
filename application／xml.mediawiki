@@ -35,6 +35,10 @@ function requestHandler(req) {
                  </value>
                </xml>;
 
+  // Simulate save() to an external XML resource
+  var xml = new URI("data:,");
+  xml.save(result, "application/XML");
+
   return new Response(200, {}, result, "application/xml");
 }
 </pre>
