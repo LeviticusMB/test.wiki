@@ -6,8 +6,10 @@ The ''text/html'' parser reads a character string of possibly invalid HTML, sani
 ===Example===
 <pre>
 function main() {
+  // Simulate load() from an external HTML resource
   var html = "<body><title>Title<p>Paragraph</body>";
-  var obj  = new URI("data:text/html,{body}", { body: html }).load();
+  var uri  = new URI("data:text/html,{body}", { body: html });
+  var obj  = uri.load();
 
   if (obj.head.title == "Title" && obj.body.p[0] == "Paragraph") {
     esxx.log.info("OK");
