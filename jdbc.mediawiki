@@ -17,7 +17,11 @@ The <tt>jdbc</tt> URI protocol is used to communicate with SQL databases.
 
 == Description ==
 
-This URI protocol provides a high-performance and secure, yet easy-to-use abstraction to SQL databases. 
+This URI protocol provides a high-performance and secure, yet easy-to-use abstraction to SQL databases. Connections to databases are automatically pooled and all queries are handled as prepared statements, which are individually cached and reused when possible.
+
+Parameters to SQL queries should always be specified using the ESXX named parameter syntax, <code>{name}</code>. There are two reasons for this: first and foremost, it ensures that parameters are correctly encoded in order to avoid SQL injections. Second, since every query is cached, the number of statements kept in memory are drastically reduced compared to if a new query would be created for each new combination of parameter values.
+
+The resultset will be returned as an E4X XML variable.
 
 == Properties ==
 
