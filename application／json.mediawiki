@@ -31,6 +31,11 @@ function requestHandler(req) {
     value: [1, 2, 3]
   };
 
+  // Simulate save() to an external JSON resource
+  var json = new URI("data:,");
+  json.save(result, "application/json");
+
+  // Return JSON result from request handler
   return new Response(200, {}, result, "application/json");
 }
 </pre>
