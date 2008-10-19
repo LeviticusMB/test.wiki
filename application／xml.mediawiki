@@ -6,13 +6,10 @@ The ''application/xml'' parser reads a character string in XML format and create
 ===Example===
 <pre>
 function main() {
-  var xml = "<xml>"
-	    + "<child>a</child>"
-	    + "<child>"
-	      + "<b>c</b>"
-	    + "</child>"
-          + "</xml>";
-  var obj = new URI("data:application/xml,{body}", { body: xml }).load();
+  // Simulate load() from an external XML resource
+  var xml = "<xml><child>a</child><child><b>c</b></child></xml>";
+  var uri = new URI("data:application/xml,{body}", { body: xml });
+  var obj = uri.load();
 
   if (obj.child[1].b == "c") {
     esxx.log.info("OK");
