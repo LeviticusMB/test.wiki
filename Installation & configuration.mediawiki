@@ -34,9 +34,9 @@ JVMARGS="-Desxx.resource-uri=http://example.com/esxx/
          -Dcom.sun.management.jmxremote.ssl=false"
 </pre>
 
-===<code>OPTIONS</code>===
+===<code>ESXX_OPTIONS</code>===
 
-The <code>OPTIONS</code> specifies command line switches that will be used when ESXX is started by the init script. It defaults to <code>--bind 7654 --user apache</code> or <code>--bind 7654 --user www-data</code>, which means that ESXX should listen for FastCGI requests on port 7654 and run as user <code>apache</code> or <code>www-data</code>. 
+The <code>ESXX_OPTIONS</code> specifies command line switches that will be used when ESXX is started by the init script. It defaults to <code>--bind 7654 --user apache</code> or <code>--bind 7654 --user www-data</code>, which means that ESXX should listen for FastCGI requests on port 7654 and run as user <code>apache</code> or <code>www-data</code>. 
 
 Type <code>esxx --help</code> from the command line to find out what switches are available.
 
@@ -73,8 +73,8 @@ Create a new file in <code>/etc/init.d/</code>, for example <code>/etc/init.d/es
 # Description: 
 ### END INIT INFO
 
-INSTANCE="-http"
-OPTIONS="--http 7777"
+ESXX_INSTANCE="-http"
+ESXX_OPTIONS="--http 7777"
 . $(dirname $0)/esxx
 </pre>
 
