@@ -14,15 +14,16 @@ Standalone/command line scripts read their configuration from <code>/etc/default
 ===<code>ESXX_PATH</code>===
 
 A colon (or semi-colon in Windows) separated list of directories that will be searched by the <code>esxx.include()</code> JavaScript method.
-===<code>JAVA</code>===
-
-Defaults to <code>java</code>, or, if <code>JAVA_HOME</code> is set, <code>${JAVA_HOME}/bin/java</code>. Override to specify the exact location of the <code>java</code> binary.
 
 ===<code>ESXX_OPTIONS</code>===
 
 The <code>ESXX_OPTIONS</code> specifies command line switches that will be used when ESXX is started by the init script. It defaults to <code>--bind 7654 --user apache</code> or <code>--bind 7654 --user www-data</code>, which means that ESXX should listen for FastCGI requests on port 7654 and run as user <code>apache</code> or <code>www-data</code>. 
 
 Type <code>esxx --help</code> from the command line to find out what switches are available.
+
+===<code>JAVA</code>===
+
+Defaults to <code>java</code>, or, if <code>JAVA_HOME</code> is set, <code>${JAVA_HOME}/bin/java</code>. Override to specify the exact location of the <code>java</code> binary.
 
 ===<code>JAVA_HOME</code>===
 
