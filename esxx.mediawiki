@@ -40,9 +40,6 @@ In order to keep the global namespace as pollution free as possible, all ESXX-pr
 ; [[ESXX.checkTimeout|checkTimeout]]()
 : Throws an exception if the global request timeout has been reached.
 
-; [[ESXX.condWait|condWait]](''object'', ''timeout'', ''function'')
-: Synchronizes and waits on ''object'' as long as ''function'' returns false or, if ''timeout'' is not 0, ''timeout'' ms has passed. Returns false if the method exited because of a timeout.
-
 ; [[ESXX.include|include]](''location'')
 : Includes and executes another JavaScript file. Relative URIs are first resolved against the ''wd'' property, then each of the URIs in ''paths'' until the file is found.
 
@@ -61,5 +58,5 @@ In order to keep the global namespace as pollution free as possible, all ESXX-pr
 ; [[ESXX.sync|sync]](''function'')
 : Returns a new function that syncronizes on <code>this</code> and then calls ''function''.
 
-; [[ESXX.wait|wait]](''object''[, ''timeout''])
-: Synchronizes on ''object'' and then waits forever or for ''timeout'' ms.
+; [[ESXX.wait|wait]](''object''[, ''timeout''[, ''function']])
+: Synchronizes on ''object'' and then waits forever or for ''timeout'' ms. If ''function'' is also supplied, wait until ''function'' returns true. Returns false if the method exited because of a timeout.
