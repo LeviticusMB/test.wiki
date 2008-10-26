@@ -5,7 +5,7 @@ The <tt>Logger</tt> class is used for logging.
 
 == Syntax ==
 
-<code>new Logger(old_logger)</code>
+<code>new ESXX.Logger(old_logger)</code>
 
 
 == Parameters ==
