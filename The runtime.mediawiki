@@ -18,13 +18,13 @@ ESXX programs run in a multithreaded Core JavaScript 1.7 environment (with E4X),
 ==ESXX Global Functions==
 
 * [[ESXX|ESXX]]
+* [[Logger|ESXX.Logger]]
+* [[Response|ESXX.Response]]
+* [[Request|ESXX.Request]]
 * [[importClass|importClass]]
 * [[importPackage|importPackage]]
 * [[JavaAdapter|JavaAdapter]]
 * [[JavaImporter|JavaImporter]]
-* [[Logger|Logger]]
-* [[Response|Response]]
-* [[Request|Request]]
 * [[URI|URI]]
 
 ==URI protocols==
