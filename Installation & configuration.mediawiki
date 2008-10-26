@@ -81,7 +81,7 @@ ESXX_OPTIONS="--http 7777"
 
 ===Instance configuration===
 
-Startup parameters can be configured in <code>/etc/sysconfig/esxx${INSTANCE}</code>, in this case <code>/etc/sysconfig/esxx-http</code>.
+Extra startup parameters can be configured in <code>/etc/sysconfig/esxx${INSTANCE}</code>, in this case <code>/etc/sysconfig/esxx-http</code>. (If you have a per-instance config file, you don't need to set <code>ESXX_OPTIONS</code> in the new init script.)
 
 ==Web server configuration==
 
