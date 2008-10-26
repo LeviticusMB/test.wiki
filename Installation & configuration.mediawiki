@@ -9,6 +9,8 @@ The supplied init script (<code>/etc/init.d/esxx</code>) will start ESXX in the 
 
 Start-up arguments can be modified by modifying environment variables in the configuration file (<code>/etc/default/esxx</code>, <code>/etc/defaults/esxx</code> or <code>/etc/sysconfig/esxx</code>, depending on the operating system/distribution used).
 
+Standalone/command line scripts read their configuration from <code>/etc/default/esxx-js</code>, <code>/etc/defaults/esxx-js</code> or <code>/etc/sysconfig/esxx-js</code> in order to avoid port conflicts if a running server is configured with remote JMX enabled.
+
 ===<code>ESXX_PATH</code>===
 
 A colon (or semi-colon in Windows) separated list of directories that will be searched by the <code>esxx.include()</code> JavaScript method.
@@ -37,6 +39,48 @@ JVMARGS="-Desxx.resource-uri=http://example.com/esxx/
 The <code>OPTIONS</code> specifies command line switches that will be used when ESXX is started by the init script. It defaults to <code>--bind 7654 --user apache</code> or <code>--bind 7654 --user www-data</code>, which means that ESXX should listen for FastCGI requests on port 7654 and run as user <code>apache</code> or <code>www-data</code>. 
 
 Type <code>esxx --help</code> from the command line to find out what switches are available.
+
+==Extra instances==
+
+You can easily run multiple instances of ESXX at the same time, for example because you'd like to give different scripts different access permissions, or if you would like to run one FastCGI server and one HTTP server at the same time.
+
+===Instance init script===
+
+Create a new file in <code>/etc/init.d/</code>, for example <code>/etc/init.d/esxx-http</code> with the following content (substitute <code>sysconfig</code> with <code>default</code> if you're running a Debian-based system):
+
+<pre>
+#!/bin/bash
+#
+# esxx-http This shell script takes care of starting and stopping \
+#   esxx-http ().
+#
+# chkconfig: 2345 66 34
+# description: 
+#
+# processname: esxx
+# config:      /etc/sysconfig/esxx-http
+# pidfile:     /var/run/esxx-http.pid
+
+### BEGIN INIT INFO
+# Provides: esxx-http
+# Required-Start: $network $local_fs $remote_fs
+# Required-Stop: $network $local_fs $remote_fs
+# Should-Start: $syslog $named $time
+# Should-Stop: $syslog $named $time
+# Default-Start: 2 3 4 5
+# Default-Stop: 0 1 6
+# Short-Description: start and stop esxx
+# Description: 
+### END INIT INFO
+
+INSTANCE="-http"
+OPTIONS="--http 7777"
+. $(dirname $0)/esxx
+</pre>
+
+===Instance configuration===
+
+Startup parameters can be configured in <code>/etc/sysconfig/esxx${INSTANCE}</code>, in this case <code>/etc/sysconfig/esxx-http</code>.
 
 ==Apache configuration==
 
