@@ -46,7 +46,7 @@ You can easily run multiple instances of ESXX at the same time, for example beca
 
 ===Instance init script===
 
-Create a new file in <code>/etc/init.d/</code>, for example <code>/etc/init.d/esxx-http</code> with the following content (substitute <code>sysconfig</code> with <code>default</code> if you're running a Debian-based system):
+Create a new file in <code>/etc/init.d/</code>, for example <code>/etc/init.d/esxx-http</code>, with the following content (substitute <code>sysconfig</code> with <code>default</code> if you're running a Debian-based system):
 
 <pre>
 #!/bin/bash
