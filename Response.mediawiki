@@ -5,7 +5,7 @@ The <code>Response</code> class is used to return a response to an HTTP request.
 
 == Syntax ==
 
-<code>new Response(status[, headers[, result[, content-type]]])</code>
+<code>new ESXX.Response(status[, headers[, result[, content-type]]])</code>
 
 == Parameters ==
 
