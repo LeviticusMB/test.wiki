@@ -17,7 +17,7 @@ A colon (or semi-colon in Windows) separated list of directories that will be se
 
 ===<code>ESXX_OPTIONS</code>===
 
-The <code>ESXX_OPTIONS</code> specifies command line switches that will be used when ESXX is started by the init script. It defaults to <code>--bind 7654 --user apache</code> or <code>--bind 7654 --user www-data</code>, which means that ESXX should listen for FastCGI requests on port 7654 and run as user <code>apache</code> or <code>www-data</code>. 
+The <code>ESXX_OPTIONS</code> variable specifies command line switches that will be used when ESXX is started by the init script. It defaults to <code>--bind 7654 --user apache</code> or <code>--bind 7654 --user www-data</code>, which means that ESXX should listen for FastCGI requests on port 7654 and run as user <code>apache</code> or <code>www-data</code>. 
 
 Type <code>esxx --help</code> from the command line to find out what switches are available.
 
