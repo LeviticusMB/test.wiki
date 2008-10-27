@@ -19,6 +19,7 @@ ESXX programs run in a multithreaded Core JavaScript 1.7 environment (with E4X),
 
 * [[ESXX|ESXX]]
 * [[Logger|ESXX.Logger]]
+* [[LRUCache|ESXX.LRUCache]]
 * [[Response|ESXX.Response]]
 * [[Request|ESXX.Request]]
 * [[importClass|importClass]]
