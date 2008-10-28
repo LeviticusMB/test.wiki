@@ -30,10 +30,10 @@ In order to keep the global namespace as pollution free as possible, all ESXX-pr
 : An array of (file) [[URI|URI]] objects that defines what locations will be searched by the [[ESXX.include|include]]() method. This property may be modified.
 
 ; pls
-: A [[LRUCache|ESXX.LRUCache]] object that can be used as ''process-local storage'' in a thread-safe manner without having to worry about using <code>esxx.sync()</code>. When the application is terminated or restarted, the <code>LRUCache</code> object will be deleted (automatically invoking all its destructor).
+: An [[LRUCache|ESXX.LRUCache]] object that can be used as ''process-local storage'' in a thread-safe manner without having to worry about using <code>esxx.sync()</code>. When the application is terminated or restarted, the <code>LRUCache</code> object will be deleted (automatically invoking all its destructor).
 
 ; tls
-: A [[LRUCache|ESXX.LRUCache]] object that can be used as ''thread-local storage''. Each thread will get its own version of the <code>LRUCache</code> object and when a thread (or rather, Rhino Context) is terminated, the <code>LRUCache</code> object will be deleted (automatically invoking all its destructor).
+: An [[LRUCache|ESXX.LRUCache]] object that can be used as ''thread-local storage''. Each thread will get its own version of the <code>LRUCache</code> object and when a thread (or rather, Rhino Context) is terminated, the <code>LRUCache</code> object will be deleted (automatically invoking all its destructor).
 
 ; uri
 : The location of the main XML document as a (file) [[URI|URI]] object.
