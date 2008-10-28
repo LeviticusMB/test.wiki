@@ -30,7 +30,7 @@ In order to keep the global namespace as pollution free as possible, all ESXX-pr
 : An array of (file) [[URI|URI]] objects that defines what locations will be searched by the [[ESXX.include|include]]() method. This property may be modified.
 
 ; pls
-: An [[LRUCache|ESXX.LRUCache]] object that can be used as ''process-local storage'' in a thread-safe manner without having to worry about using <code>esxx.sync()</code>. When the application is terminated or restarted, the <code>LRUCache</code> object will be deleted (automatically invoking all its destructor).
+: An [[LRUCache|ESXX.LRUCache]] object that can be used as ''process-local storage'' in a thread-safe manner, without having to worry about using <code>esxx.sync()</code>. When the application is terminated or restarted, the <code>LRUCache</code> object will be deleted (automatically invoking all its destructor).
 
 ; tls
 : An [[LRUCache|ESXX.LRUCache]] object that can be used as ''thread-local storage''. Each thread will get its own version of the <code>LRUCache</code> object and when a thread (or rather, Rhino Context) is terminated, the <code>LRUCache</code> object will be deleted (automatically invoking all its destructor).
@@ -64,5 +64,5 @@ In order to keep the global namespace as pollution free as possible, all ESXX-pr
 ; [[ESXX.sync|sync]](''function'')
 : Returns a new function that syncronizes on <code>this</code> and then calls ''function''.
 
-; [[ESXX.wait|wait]](''object''[, ''timeout''[, ''function']])
+; [[ESXX.wait|wait]](''object''[, ''timeout''[, ''function'']])
 : Synchronizes on ''object'' and then waits forever or for ''timeout'' ms. If ''function'' is also supplied, wait until ''function'' returns true. Returns false if the method exited because of a timeout.
