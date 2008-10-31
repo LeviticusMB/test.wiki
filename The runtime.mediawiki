@@ -49,6 +49,7 @@ ESXX programs run in a multithreaded Core JavaScript 1.7 environment (with E4X),
 * [[application／xml|application/*+xml]]
 * [[message／rfc822|message/rfc822]]
 * [[image／*|image/*]]
+* [[multipart／form-data|multipart/form-data]]
 * [[text／html|text/html]]
 * [[text／plain|text/plain]]
 * [[application／xml|text/xml]]
