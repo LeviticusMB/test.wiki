@@ -13,4 +13,4 @@ This is the ESXX wiki pages, the place for ESXX tips and tricks and other things
 Developers checklists etc.
 
 * [[Release checklist|Release checklist]]
-* [[Special:Export|Wiki export form]]
+* [[Special:Export|Wiki export form]] (Add pages from category ESXX to make a backup)
