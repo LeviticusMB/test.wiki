@@ -1,5 +1,5 @@
 = The runtime =
-ESXX programs run in a multithreaded Core JavaScript 1.7 environment (with E4X), with a few additions. Each request is handled by a separate worker thread, and new threads can be created by using utility methods in the <tt>[[ESXX|ESXX]]</tt> class or (not recommended) Java's <tt>java.lang.Thread</tt> class.
+ESXX programs run in a multithreaded Core JavaScript 1.7 environment (with E4X), with a few additions. Each request is handled by a separate worker thread, and new threads can be created by using utility methods in the <tt>[[ESXX|ESXX]]</tt> class or (not recommended) Java's <tt>java.lang.Thread</tt> class. Periodic background jobs are best scheduled using a ''timer handler''.
 
 
 ==Core JavaScript==
