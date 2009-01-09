@@ -46,8 +46,8 @@ In order to keep the global namespace as pollution free as possible, all ESXX-pr
 ; [[ESXX.checkTimeout|checkTimeout]]()
 : Throws an exception if the global request timeout has been reached.
 
-; [[ESXX.include|include]](''location'')
-: Includes and executes another JavaScript file. Relative URIs are first resolved against the ''wd'' property, then each of the URIs in ''paths'' until the file is found.
+; [[ESXX.include|include]](''location''[, ''scope''])
+: Includes and executes another JavaScript file. Relative URIs are first resolved against the ''wd'' property, then each of the URIs in ''paths'' until the file is found. If ''scope'' is specified, the definitions will be put into that scope instead of the default scope (which is usually the global scope).
 
 ; [[ESXX.map|map]](''workload'', ''function''[, ''timeout''[, ''limit'']])
 : Executes ''function'' in parallel, once for each member of the ''workload'' array. Will wait until all functions have returned or until ''timeout'' seconds has passed. No more than ''limit'' functions will execute at the same time.
