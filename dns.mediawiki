@@ -46,7 +46,7 @@ function main() {
 
 Below is a screen dump of how it might look when executed:
 
-<pre>[martin@elsa ~]$ java -jar source/esxx/dist/esxx.jar --script test.js
+<pre>[martin@elsa ~]$ ./test.js
 esxx.org is 192.168.1.2
 Top-level domains according to C.ROOT-SERVERS.NET.: <result>
   <entry uri="dns://C.ROOT-SERVERS.NET./??base">
