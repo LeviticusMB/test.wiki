@@ -1,0 +1,95 @@
+= dns =
+== Summary ==
+
+The dns URI protocol is used to query the Domain Name System. 
+
+== Syntax ==
+
+<code>new URI(dns-uri-string[, params])</code><br/>
+
+== Parameters ==
+
+; dns-uri-string
+: An absolute [http://java.sun.com/javase/6/docs/technotes/guides/jndi/jndi-dns.html#URL DNS URI] string, optionally specifying an authority, which will be parsed and resolved. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied. As an ESXX extension, the URI may contain an [http://rfc.sunsite.dk/rfc/rfc4516.html LDAP-like] query part.
+
+; params
+: An Object from where named parameters in <code>rel-resource</code> or <code>uri-string</code> will be resolved.
+
+== Description ==
+
+This URI protocol is used to query DNS records. The URI takes the form <code>dns:[//authority][/domain]?attribs?scope</code> (where the ''authority'' part may include a port number using the <code>host:port</code> syntax), ''domain'' is the domain or host of interest, and the ESXX-specific ''attribs'' is a comma-separated list of attributes to fetch (classes are also acceped; see [http://java.sun.com/javase/6/docs/technotes/guides/jndi/jndi-dns.html#TYPE Attribute Identifiers]) and scope is one of <code>base</code> (the default), <code>one</code> or <code>sub</code>.
+
+The query part or ''attribs'' may be empty, in which case all available attributes are fetched. If ''scope'' is empty, it defaults to <code>base</code>.
+
+If ''scope'' is <code>one</code>, a zone transfer is used to find out what sub-domains are present. <code>sub</code> indicates that these sub-domains should be followed as well. Zone transfers are not always available and generally always very slow. Despite the LDAP-like syntax, this is not just a quick search operation!
+
+The result set will be returned as an E4X XML variable. Each row will be enclosed by a <code><entry></code> element with an ''uri'' attribute identifying the entry, and the rows will be enclosed in a <code><result></code>. Inside each <code><entry></code> element, elements with the same name as the DNS record will contain the values.
+
+=== Example ===
+
+The following example demonstrates who the jdbc URI protocol can be used.
+
+<pre>#!/usr/bin/env esxx-js
+
+var out = java.lang.System.out;
+
+function main() {
+  out.println("esxx.org is " + new URI("dns:/esxx.org?a").load().entry.a[0]);
+
+  let root_ns = new URI("dns:/").load().entry.ns[0];
+
+  out.println("Top-level domains according to " + root_ns
+	      + ": " + new URI("dns://{ns}/?ns?one", { ns: root_ns }).load());
+  return 0;
+}
+</pre>
+
+Below is a screen dump of how it might look when executed:
+
+<pre>[martin@elsa ~]$ java -jar source/esxx/dist/esxx.jar --script test.js
+esxx.org is 192.168.1.2
+Top-level domains according to C.ROOT-SERVERS.NET.: <result>
+  <entry uri="dns://C.ROOT-SERVERS.NET./??base">
+    ...
+  </entry>
+  <entry uri="dns://C.ROOT-SERVERS.NET./LB.??base"/>
+  <entry uri="dns://C.ROOT-SERVERS.NET./LA.??base"/>
+  <entry uri="dns://C.ROOT-SERVERS.NET./KZ.??base"/>
+  <entry uri="dns://C.ROOT-SERVERS.NET./KY.??base"/>
+  <entry uri="dns://C.ROOT-SERVERS.NET./KW.??base"/>
+  ...
+  <entry uri="dns://C.ROOT-SERVERS.NET./ORG.??base"/>
+  <entry uri="dns://C.ROOT-SERVERS.NET./LC.??base"/>
+</result>
+</pre>
+
+== Properties ==
+
+None.
+
+== Methods ==
+
+None.
+
+= "URL" URI instances =
+
+== Properties ==
+
+None.
+
+== Methods ==
+
+; append(''data''[, ''content-type''])
+: Not suppored.
+
+; load([''content-type''])
+: Loads the contents from the resource, that is, queries the DNS according to the URI. The <code>content-type</code> argument must be ''text/xml'' or left unspecified.
+
+; query(...)
+: Not suppored.
+
+; remove()
+: Not suppored.
+
+; save(''data''[, ''content-type''])
+: Not suppored.
