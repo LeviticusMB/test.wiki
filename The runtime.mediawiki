@@ -31,6 +31,7 @@ ESXX programs run in a multithreaded Core JavaScript 1.7 environment (with E4X),
 ==URI protocols==
 
 * [[data|data]]
+* [[dns|dns]]
 * [[file|file]]
 * [[url|ftp]]
 * [[http|http]]
@@ -56,4 +57,6 @@ ESXX programs run in a multithreaded Core JavaScript 1.7 environment (with E4X),
 
 ==Optional Extensions==
 
+* [[esxx／Assert.js|esxx/Assert.js]]
 * [[esxx／Object.js|esxx/Object.js]]
+* [[esxx／Test.js|esxx/Test.js]]
