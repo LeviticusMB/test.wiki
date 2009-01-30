@@ -57,7 +57,7 @@ None.
 == Properties ==
 
 ; javaURI
-: The underlying <code>java.net.URI</code> object. May be used to extracts individual URI components, such as the hostname or path.
+: The underlying <code>java.net.URI</code> object. May be used to extract individual URI components, such as the hostname or path.
 
 Individual instances may also override the class-prototype ''auth'', ''headers'', ''jars'' and ''params'' properties.
 
