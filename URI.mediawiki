@@ -36,16 +36,16 @@ Common operations can then be performed on the resource, such as read, write, ap
 
 == Properties ==
 
-; [[URI.auth|auth]]
+; [[URI.prototype.auth|prototype.auth]]
 : Holds credentials for resources.
 
-; [[URI.headers|headers]]
+; [[URI.prototype.headers|prototype.headers]]
 : Resource-specific parameters used when using a resource.
 
-; [[URI.jars|jars]]
+; [[URI.prototype.jars|prototype.jars]]
 : "Cookie jars", which holds state between (HTTP) requests.
 
-; [[URI.params|params]]
+; [[URI.prototype.params|prototype.params]]
 : Resource-specific parameters used when connecting to a resource.
 
 == Methods ==
@@ -56,7 +56,10 @@ None.
 
 == Properties ==
 
-Individual instances may override the class-level ''auth'', ''headers'', ''jars'' and ''params'' properties.
+; javaURI
+: The underlying <code>java.net.URI</code> object. May be used to extracts individual URI components, such as the hostname or path.
+
+Individual instances may also override the class-prototype ''auth'', ''headers'', ''jars'' and ''params'' properties.
 
 == Methods ==
 
