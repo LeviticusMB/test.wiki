@@ -63,6 +63,9 @@ Individual instances may also override the class-prototype ''auth'', ''headers''
 
 == Methods ==
 
+; valueOf
+: Returns the URI as a plain string.
+
 ; [[URI.append|append]](''data''[, ''content-type''])
 : Serializes and appends <code>data</code> to the resource. <code>content-type</code> is used to override how the data is serialized.
 
