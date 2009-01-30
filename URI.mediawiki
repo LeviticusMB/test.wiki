@@ -36,16 +36,16 @@ Common operations can then be performed on the resource, such as read, write, ap
 
 == Properties ==
 
-; [[URI.prototype.auth|prototype.auth]]
+; [[URI.auth|prototype.auth]]
 : Holds credentials for resources.
 
-; [[URI.prototype.headers|prototype.headers]]
+; [[URI.headers|prototype.headers]]
 : Resource-specific parameters used when using a resource.
 
-; [[URI.prototype.jars|prototype.jars]]
+; [[URI.jars|prototype.jars]]
 : "Cookie jars", which holds state between (HTTP) requests.
 
-; [[URI.prototype.params|prototype.params]]
+; [[URI.params|prototype.params]]
 : Resource-specific parameters used when connecting to a resource.
 
 == Methods ==
