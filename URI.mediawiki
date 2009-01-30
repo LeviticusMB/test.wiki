@@ -63,7 +63,7 @@ Individual instances may also override the class-prototype ''auth'', ''headers''
 
 == Methods ==
 
-; valueOf
+; valueOf()
 : Returns the URI as a plain string.
 
 ; [[URI.append|append]](''data''[, ''content-type''])
