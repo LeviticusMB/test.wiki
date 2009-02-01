@@ -58,5 +58,6 @@ ESXX programs run in a multithreaded Core JavaScript 1.7 environment (with E4X),
 ==Optional Extensions==
 
 * [[esxx／Assert.js|esxx/Assert.js]]
+* [[esxx／harmony.js|esxx/harmony.js]]
 * [[esxx／Object.js|esxx/Object.js]]
 * [[esxx／Test.js|esxx/Test.js]]
