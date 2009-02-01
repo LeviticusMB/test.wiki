@@ -121,15 +121,4 @@ fastcgi.server = (
 )
 </pre>
 
-Lighty does not execute FastCGI scripts via a script handler, so you also need to add <code>--no-handler</code> to <code>ESXX_OPTIONS</code> in the config file:
-
-<pre>
-ESXX_OPTIONS="--user lighttpd --bind 7654 --no-handler"
-#JVMARGS="-Desxx.resource-uri=http://example.com/esxx/
-#         -Dcom.sun.management.jmxremote 
-#         -Dcom.sun.management.jmxremote.port=4567
-#         -Dcom.sun.management.jmxremote.authenticate=false
-#         -Dcom.sun.management.jmxremote.ssl=false"
-
-ESXX_PATH="/usr/share/esxx:/usr/share/esxx/site"
-</pre>
+Lighty does not execute FastCGI scripts via a script handler, but the default value for <code>--no-handler</code> matches Lighttpd's <code>SERVER_SOFTWARE</code> variable to detect this.
