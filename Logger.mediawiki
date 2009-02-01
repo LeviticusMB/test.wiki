@@ -25,7 +25,8 @@ By default, the per-application log is sent to syslog and standard error, while 
 
 == Properties ==
 
-None.
+; prototype.level
+: The default log level, which is inherited to all new <code>Logger</code> instances. May be set to ''debug'', ''info'' (which is the default), ''warn'' or ''error''. Nothing below the current debug level will be logged.
 
 == Methods ==
 
@@ -36,12 +37,10 @@ None.
 
 == Properties ==
 
-None.
+; level
+: If set, overrides <code>prototype.level</code> for this specific <code>Logger</code> instance.
 
 == Methods ==
-
-; setLevel(''level'')
-: Changes the current log level. Nothing below the current debug level will be logged. <code>level</code> can be one of <code>"debug"</code>, <code>"info"</code>, <code>"warn"</code> or <code>"error"</code>.
 
 ; debug(''message''))
 : Logs ''message'' at level "debug" (mapped to <code>java.util.logging.Level.FINE</code>).
