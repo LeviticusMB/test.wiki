@@ -1,7 +1,7 @@
 = data =
 == Summary ==
 
-The <tt>data</tt> URI protocol implement the URL scheme described in RFC 2397. It's a rather unusual protocol that includes the encoded resource directly in the URI itself.
+The <tt>data</tt> URI protocol implements the URL scheme described in RFC 2397. It's a rather unusual protocol that includes the encoded resource directly in the URI itself.
 
 == Syntax ==
 
@@ -17,7 +17,7 @@ The <tt>data</tt> URI protocol implement the URL scheme described in RFC 2397. I
 
 == Description ==
 
-This URI protocol, which can be written and read from, stores the data encoded in the URI itself, as described in RFC 2397.
+This URI protocol, which can be written to and read from, stores the data encoded in the URI itself, as described in RFC 2397.
 
 == Properties ==
 
