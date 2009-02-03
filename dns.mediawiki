@@ -10,7 +10,7 @@ The dns URI protocol is used to query the Domain Name System.
 == Parameters ==
 
 ; dns-uri-string
-: An absolute [http://java.sun.com/javase/6/docs/technotes/guides/jndi/jndi-dns.html#URL DNS URI] string, optionally specifying an authority, which will be parsed and resolved. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied. As an ESXX extension, the URI may contain an [http://rfc.sunsite.dk/rfc/rfc4516.html LDAP-like] query part.
+: An absolute [http://java.sun.com/javase/6/docs/technotes/guides/jndi/jndi-dns.html#URL DNS URI] string, optionally specifying an authority, which will be parsed and resolved. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied. As an ESXX extension, the URI may also contain an [http://rfc.sunsite.dk/rfc/rfc4516.html LDAP-like] query part.
 
 ; params
 : An Object from where named parameters in <code>rel-resource</code> or <code>uri-string</code> will be resolved.
@@ -27,7 +27,7 @@ The result set will be returned as an E4X XML variable. Each row will be enclose
 
 === Example ===
 
-The following example demonstrates who the jdbc URI protocol can be used.
+The following example demonstrates how the jdbc URI protocol can be used.
 
 <pre>#!/usr/bin/env esxx-js
 
@@ -80,16 +80,16 @@ None.
 == Methods ==
 
 ; append(''data''[, ''content-type''])
-: Not suppored.
+: Not supported.
 
 ; load([''content-type''])
 : Loads the contents from the resource, that is, queries the DNS according to the URI. The <code>content-type</code> argument must be ''text/xml'' or left unspecified.
 
 ; query(...)
-: Not suppored.
+: Not supported.
 
 ; remove()
-: Not suppored.
+: Not supported.
 
 ; save(''data''[, ''content-type''])
-: Not suppored.
+: Not supported.
