@@ -28,11 +28,11 @@ A <code>URI</code> object can be used to read and write files and HTTP resources
 
 The <code>URI</code> class is a fundamental part of ESXX, and it's used as an high-level abstraction of different resources. 
 
-Being build on top of Java, the ESXX user has direct access to all the Java I/O classes such as the FileInputStream, PreparedStatement or Apache's HttpClient classes. However, often this level of detailed control is not necessary and the <code>URI</code> class tries to offer a powerful yet friendly and easy-to-use alternative.
+Since ESXX is built on top of Java, the user has direct access to all the Java I/O classes such as the FileInputStream, PreparedStatement or Apache's HttpClient classes. However, often this level of detailed control is not necessary and the <code>URI</code> class tries to offer a powerful yet friendly and easy-to-use alternative.
 
 The <code>URI</code> object represents a specific resource. This resource can be a file, a directory, an HTTP resource, an SQL database, an LDAP directory or an email address, for instance. 
 
-Common operations can then be performed on the resource, such as read, write, append and delete. These operation behaves similar even for different kinds of resources. Finally, there is a resource-specific query operation for things that don't map naturally to the CRUD-like operations.
+Common operations may be performed on the resource, such as read, write, append and delete. These operation behaves similar even for different kinds of resources. Finally, there is a resource-specific query operation for things that don't map naturally to the CRUD-like operations.
 
 == Properties ==
 
@@ -59,7 +59,7 @@ None.
 ; javaURI
 : The underlying <code>java.net.URI</code> object. May be used to extract individual URI components, such as the hostname or path.
 
-Individual instances may also override the class-prototype ''auth'', ''headers'', ''jars'' and ''params'' properties.
+Individual instances may also override the class-prototype ''auth'', ''headers'', ''jars'' and ''params'' properties. These properties will be copied if new <code>ÛRI</code> objects are created from another <code>URI</code> object.
 
 == Methods ==
 
