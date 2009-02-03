@@ -27,7 +27,7 @@ SQL <code>INSERT</code> and <code>UPDATE</code> statements also returns an XML r
 
 === Example ===
 
-The following example demonstrates who the jdbc URI protocol can be used.
+The following example demonstrates how the jdbc URI protocol can be used.
 
 <pre>
 var out = java.lang.System.out;
@@ -97,7 +97,7 @@ None.
 : Not suppored.
 
 ; query(''query''[, ''params''])
-: Executes the SQL quert ''query'' and returns the result as an E4X node. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
+: Executes the SQL query ''query'' and returns the result as an E4X node. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
 
 ; remove()
 : Not suppored.
