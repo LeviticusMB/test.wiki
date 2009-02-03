@@ -29,7 +29,7 @@ The ''application/xml'' serializer is actually the Saxon XSLT stylesheet process
 <pre>
 function requestHandler(req) {
   var result = <xml>
-                 <name>Example JSON result</name>
+                 <name>Example XML result</name>
                  <value>
                    <child>1</child>
                    <child>2</child>
