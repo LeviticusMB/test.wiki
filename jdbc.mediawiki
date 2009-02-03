@@ -91,16 +91,16 @@ None.
 == Methods ==
 
 ; append(''data''[, ''content-type''])
-: Not suppored.
+: Not supported.
 
 ; load([''content-type''])
-: Not suppored.
+: Not supported.
 
 ; query(''query''[, ''params''])
 : Executes the SQL query ''query'' and returns the result as an E4X node. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
 
 ; remove()
-: Not suppored.
+: Not supported.
 
 ; save(''data''[, ''content-type''])
-: Not suppored.
+: Not supported.
