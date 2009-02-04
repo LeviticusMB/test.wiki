@@ -1,0 +1,85 @@
+= Applications =
+==What is an ESXX application?==
+
+There are two kinds of ESXX applications: command line scripts and web applications. Both kind of applications share the same kind of runtime environment; the only big difference is how they are executed.
+
+==Command line applications==
+
+An ESXX command line application is one or more JavaScript files that define a <code>main()</code> function in the global scope. It's common to also begin the main JavaScript with a [http://en.wikipedia.org/wiki/Shebang_(Unix) shebang], and set the executable flag, so it can easily be executed from the Unix command line. <code>/usr/bin/env</code> is usually used as a helper method, so it won't matter where the <code>esxx-js</code> program is located, as long as it's in the command search path.
+
+<pre>
+#!/usr/bin/env esxx-js
+
+... code follows ...
+</pre>
+
+(Note that if the ''esxx-binfmt'' service is started, any executable JavaScript file may be executed directly from the command line shell, even if it lacks a shebang. Unfortunately, this currently only works in Linux.)
+
+The command line application is loaded and executed like this:
+
+# First, a new global scope is set up, with all the Core JavaScript, Rhino, ESXX and LiveConnect host objects present.
+# The JavaScript file is loaded, compiled and executed with ''this'' set to the global scope.
+## During the execution, one or more functions are defined in the global scope.
+## <code>esxx.include()</code> may be called to bring in other JavaScript files into the global scope, either from the current directory or from the <code><esxx-root>/share</code> directory. These files may call <code>esxx.include()</code> in turn; however, a single file will only be loaded and executed once &mdash; attempts to load a file that has already been loaded will be silently ignored.
+# As a final step, ESXX invokes the <code>main()</code> function, with the main script file name as first argument followed by the command line arguments.
+
+Below is an example of a very simple ESXX command line application that loads data from an URI, using the URI's default parser, and prints the result to the console. The application defines three global variables (''err'', ''out'' and ''main'').
+
+<pre>
+#!/usr/bin/env esxx-js
+
+var err = java.lang.System.err;
+var out = java.lang.System.out;
+
+function main(prg, location) {
+  if (!location) {
+    err.println("Usage: " + prg + " <location URI>");
+    return 10;
+  }
+
+  var uri  = new URI(location);
+  var data = uri.load();
+
+  out.println(data);
+  return 0;
+}
+</pre>
+
+The script can be used for many purposes. Assuming the script is called <code>load.js</code>, it may be used to load a web page and convert it into XML:
+
+<pre>
+[martin@elsa ~]$ ./load.js http://example.com
+<html>
+  <head>
+    <title>Example Web Page</title>
+  </head>
+  <body>
+...
+  </body>
+</html>
+</pre>
+
+But it can also be used as an DNS resolver, thanks to ESXX's <code>dns:</code> URI protocol implementation:
+
+<pre>
+[martin@elsa ~]$ ./load.js dns:/example.com
+<result>
+  <entry uri="dns:/example.com??base">
+    <a>208.77.188.166</a>
+    <ns>b.iana-servers.net.</ns>
+    <ns>a.iana-servers.net.</ns>
+  </entry>
+</result>
+</pre>
+
+ESXX command line applications can also be GUI applications by using Java's Swing GUI toolkit. Here's a small app that displays today's XKCD strip in a window:
+
+<pre>
+
+</pre>
+
+Exciting, isn't it?
+
+==Web applications==
+
+TBD
