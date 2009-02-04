@@ -3,10 +3,11 @@
 
 This is the ESXX wiki pages, the place for ESXX tips and tricks and other things that are not yet in the main documentation. Since there currently is no main documentation, well ... this is where ESXX is documented.
 
-* [[The runtime|The runtime]]
-* [[Connecting to services|Connecting to services]]
 * [[Installation & configuration|Installation & configuration]]
-* [[Security advantages|Security advantages]]
+* [[Applications|Creating ESXX applications]]
+* [[The runtime|Runtime reference]]
+* [[Connecting to services|Connecting to services]]
+* [[Security advantages|ESXX security advantages]]
 
 ==Notes to self==
 
