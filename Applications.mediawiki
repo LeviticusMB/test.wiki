@@ -92,6 +92,7 @@ with (JavaImporter(javax.swing)) {
     frame.pack();
     frame.locationRelativeTo = null;
     frame.visible = true;
+
     esxx.wait(this); // Wait forever
   }
 }
