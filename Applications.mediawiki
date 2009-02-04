@@ -23,7 +23,7 @@ The command line application is loaded and executed like this:
 ## <code>esxx.include()</code> may be called to bring in other JavaScript files into the global scope, either from the current directory or from the <code><esxx-root>/share</code> directory. These files may call <code>esxx.include()</code> in turn; however, a single file will only be loaded and executed once &mdash; attempts to load a file that has already been loaded will be silently ignored.
 # As a final step, ESXX invokes the <code>main()</code> function, with the main script file name as first argument followed by the command line arguments.
 
-Below is an example of a very simple ESXX command line application that loads data from an URI, using the URI's default parser, and prints the result to the console. The application defines three global variables (''err'', ''out'' and ''main'').
+Below is an example of a very simple ESXX command line application that loads data from an URI, using the URI's default parser, and prints the result to the console.
 
 <pre>
 #!/usr/bin/env esxx-js
@@ -101,4 +101,4 @@ Exciting, isn't it?
 
 ==Web applications==
 
-TBD
+To be written.
