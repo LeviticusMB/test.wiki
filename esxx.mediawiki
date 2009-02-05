@@ -17,6 +17,18 @@ In order to keep the global namespace as pollution free as possible, all ESXX-pr
 
 == Properties ==
 
+None.
+
+== Methods ==
+
+None.
+
+= <code>ESXX</code> instances =
+
+Note that there is exactly one instance of the <code>ESXX</code> class per application, which is always available as ''esxx'' in the global scope.
+
+== Properties ==
+
 ; document
 : The main XML document as an E4X object. This property may be modified.
 
