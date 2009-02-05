@@ -130,7 +130,7 @@ Perhaps a bit more realistic, ESXX can be instructed to transform an XML documen
 
 ESXX will load and parse the DocBook document and the stylesheet, and the compiled stylesheet will be executed on every request. If either of the DocBook document or the XSLT stylesheet is modified, the application will automatically be reloaded, which actually makes this a nice way to preview DocBook documents you're working on.
 
-Here's a simple example:
+Here's a simple (non-DocBook) example:
 
 <pre>
 <?xml version="1.0"?>
