@@ -102,4 +102,16 @@ Exciting, isn't it?
 
 ==Web applications==
 
-To be written.
+With all due respect to command line applications, ESXX was designed for web applications. 
+
+An ESXX web application is defined by an XML file and zero or more JavaScript handlers or XSLT stylesheets. The XML file may be any XML file, and it will be available as an E4X node in the ''esxx.document'' variable. There are a few special constructs that may be present in it:
+
+* Other XML documents may be included using [http://www.w3.org/TR/xinclude/ XInclude].
+* An <code><?esxx-stylesheet?></code> processing instruction may be specified to instruct ESXX to transform the document using the specified XSLT 2.0 stylesheet.
+* One or more <code><?esxx-include?></code> processing instructions may be used to load JavaScript code into memory.
+* One or more <code><?esxx?></code> processing instructions can also be used to specify JavaScript code in-line.
+* Various handlers may be installed by including elements from the <code>http://esxx.org/1.0/</code> namespace in the document.
+
+The most common situation is probably simply an <code>http://esxx.org/1.0/</code> describing the handlers, plus <code><?esxx-stylesheet?></code> and <code><?esxx?></code> to set up the JavaScript environment, but let's look at a few examples first.
+
+To be finished ...
