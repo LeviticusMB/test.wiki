@@ -114,4 +114,15 @@ An ESXX web application is defined by an XML file and zero or more JavaScript ha
 
 The most common situation is probably simply an <code>http://esxx.org/1.0/</code> describing the handlers, plus <code><?esxx-stylesheet?></code> and <code><?esxx?></code> to set up the JavaScript environment, but let's look at a few examples first.
 
+===Plain XML===
+
+ESXX can serve static XML files. The file will be parsed, stored in ''esxx.document'' and serialized on every request. Hardly useful, but possible.
+
+===XSLT transformation of static XML documents===
+
+Perhaps a bit more realistic, ESXX can be instructed to transform an XML document on each request. For instance, assume you have a DocBook document that you'd like to serve as HTML on the web. Instead of converting the document by hand every time you modify it, let ESXX serve and transform it using the XSLT 2.0 stylesheet specified by an <code><?esxx-stylesheet?></code> processing instruction in the document.
+
+ESXX will load and parse the DocBook document and the stylesheet, and the compiled stylesheet will be executed on every request. If either of the DocBook document or the XSLT stylesheet is modified, the application will automatically be reloaded, which actually makes this a nice way to preview DocBook documents you're working on.
+
+
 To be finished ...
