@@ -53,7 +53,7 @@ In order to keep the global namespace as pollution free as possible, all ESXX-pr
 : Executes ''function'' in parallel, once for each member of the ''workload'' array. Will wait until all functions have returned or until ''timeout'' seconds has passed. No more than ''limit'' functions will execute at the same time.
 
 ; [[ESXX.notify|notify]](''object'')
-: Synchronizes on ''object'' and the wakes up one waiting thread.
+: Synchronizes on ''object'' and then wakes up one waiting thread.
 
 ; [[ESXX.notifyAll|notifyAll]](''object'')
 : Synchronizes on ''object'' and wakes up all waiting threads.
@@ -62,7 +62,7 @@ In order to keep the global namespace as pollution free as possible, all ESXX-pr
 : Executes all functions in the array ''functions'' in parallel, optionally sending the objects in the ''args'' array as parameters. Will wait until all functions have returned or until ''timeout'' seconds has passed. No more than ''limit'' functions will execute at the same time.
 
 ; [[ESXX.sync|sync]](''function'')
-: Returns a new function that syncronizes on <code>this</code> and then calls ''function''.
+: Returns a new function that synchronizes on <code>this</code> and then calls ''function''.
 
 ; [[ESXX.wait|wait]](''object''[, ''timeout''[, ''function'']])
 : Synchronizes on ''object'' and then waits forever or for ''timeout'' seconds. If ''function'' is also supplied, wait until ''function'' returns true. Returns false if the method exited because of a timeout.
