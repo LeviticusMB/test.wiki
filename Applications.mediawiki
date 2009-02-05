@@ -112,7 +112,7 @@ An ESXX web application is defined by an XML file and zero or more JavaScript ha
 * One or more <code><?esxx?></code> processing instructions can also be used to specify JavaScript code in-line.
 * Various handlers may be installed by including elements from the <code>http://esxx.org/1.0/</code> namespace in the document.
 
-The most common situation is probably simply an <code>http://esxx.org/1.0/</code> describing the handlers, plus <code><?esxx-stylesheet?></code> and <code><?esxx?></code> to set up the JavaScript environment, but let's look at a few examples first.
+The most common situation is simply an <code>http://esxx.org/1.0/</code> describing the handlers, plus <code><?esxx-stylesheet?></code> and <code><?esxx?></code> to set up the JavaScript environment, but let's look at a few examples first.
 
 ===Plain XML===
 
@@ -120,6 +120,7 @@ ESXX can serve static XML files. The file will be parsed, stored in ''esxx.docum
 
 <pre>
 <?xml version="1.0"?>
+
 <xml>Hello from a totally useless ESXX application!</xml>
 </pre>
 
@@ -175,5 +176,7 @@ And the stylesheet:
 
 </xsl:stylesheet>
 </pre>
+
+===JavaScript and XSLT handlers===
 
 To be finished ...
