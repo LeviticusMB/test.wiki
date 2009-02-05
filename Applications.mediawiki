@@ -118,11 +118,62 @@ The most common situation is probably simply an <code>http://esxx.org/1.0/</code
 
 ESXX can serve static XML files. The file will be parsed, stored in ''esxx.document'' and serialized on every request. Hardly useful, but possible.
 
+<pre>
+<?xml version="1.0"?>
+<xml>Hello from a totally useless ESXX application!</xml>
+</pre>
+
 ===XSLT transformation of static XML documents===
 
 Perhaps a bit more realistic, ESXX can be instructed to transform an XML document on each request. For instance, assume you have a DocBook document that you'd like to serve as HTML on the web. Instead of converting the document by hand every time you modify it, let ESXX serve and transform it using the XSLT 2.0 stylesheet specified by an <code><?esxx-stylesheet?></code> processing instruction in the document.
 
 ESXX will load and parse the DocBook document and the stylesheet, and the compiled stylesheet will be executed on every request. If either of the DocBook document or the XSLT stylesheet is modified, the application will automatically be reloaded, which actually makes this a nice way to preview DocBook documents you're working on.
 
+Here's a simple example:
+
+<pre>
+<?xml version="1.0"?>
+
+<?esxx-stylesheet type="text/xsl" href="useful.xslt"?>
+
+<doc>
+ <para>Hello from a somewhat useful ESXX application!</para>
+</doc>
+</pre>
+
+And the stylesheet:
+
+<pre>
+<?xml version="1.0"?>
+
+<xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
+                xmlns="http://www.w3.org/1999/xhtml">
+  <xsl:output
+    doctype-public="-//W3C//DTD XHTML 1.1//EN"
+    doctype-system="http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd"
+    method="xhtml" version="1.0" media-type="text/html" />
+
+  <xsl:template match="@*|node()">
+    <xsl:copy>
+      <xsl:apply-templates select="@*|node()"/>
+    </xsl:copy>
+  </xsl:template>
+
+  <xsl:template match="/doc">
+    <html>
+      <body>
+        <xsl:apply-templates/>
+      </body>
+    </html>
+  </xsl:template>
+
+  <xsl:template match="para">
+    <p>
+      <xsl:apply-templates/>
+    </p>
+  </xsl:template>
+
+</xsl:stylesheet>
+</pre>
 
 To be finished ...
