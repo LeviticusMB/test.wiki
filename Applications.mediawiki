@@ -182,16 +182,16 @@ And the stylesheet:
 To use ESXX as a web service engine, you first need to define what request handlers should be available. ESXX currently provides six kinds of handlers: HTTP, SOAP, stylesheet, timer, exit and error handlers. Handlers are defined using a section of the main document within the <code>http://esxx.org/1.0/</code> namespace:
 
 <pre>
-  <esxx xmlns="http://esxx.org/1.0/">
-    <handlers>
-      <http method={http-method} uri={path-info} handler={object-and-method} />
-      <soap action={soap-action} uri={path-info} object={object} />
-      <error handler={object-and-method} />
-      <stylesheet media-type={content-type} uri={path-info} href={xslt-file} type="text/xsl" />
-      <timer delay={delay-in-seconds} period={period-in-seconds} handler={object-and-method} />
-      <exit handler={object-and-method} />
-    </handlers>
-  </esxx>
+<esxx xmlns="http://esxx.org/1.0/">
+  <handlers>
+    <http method={http-method} uri={path-info} handler={object-and-method} />
+    <soap action={soap-action} uri={path-info} object={object} />
+    <error handler={object-and-method} />
+    <stylesheet media-type={content-type} uri={path-info} href={xslt-file} type="text/xsl" />
+    <timer delay={delay-in-seconds} period={period-in-seconds} handler={object-and-method} />
+    <exit handler={object-and-method} />
+  </handlers>
+</esxx>
 </pre>
 
 ; HTTP handlers
@@ -223,13 +223,13 @@ Multiple handlers of a given type are matched in the order they appear in the do
 Here are a few examples:
 
 <pre>
-  ...
-  <http method="GET|HEAD" handler="global.getHanlder" />
-  <http method="POST" uri="/upload" handler="myUploadHandler" />
-  <soap uri="/soap" object="soapObject" />
-  <soap action="urn:xmethods-delayed-quotes" uri="/" object="stocks" />
-  <stylesheet media-type="application/xml" uri="(?!soap$).*" href="anything-but-soap.xslt" />
-  ...
+...
+<http method="GET|HEAD" handler="global.getHanlder" />
+<http method="POST" uri="/upload" handler="myUploadHandler" />
+<soap uri="/soap" object="soapObject" />
+<soap action="urn:xmethods-delayed-quotes" uri="/" object="stocks" />
+<stylesheet media-type="application/xml" uri="(?!soap$).*" href="anything-but-soap.xslt" />
+...
 </pre>
 
 ====Handlers, objects, hrefs and Request objects====
@@ -237,16 +237,35 @@ Here are a few examples:
 The ''handler'', ''object'' and ''href'' attribute specify JavaScript functions, JavaScript object and XSLT stylesheets, respectively. Named parameters from the attributes ''method'', ''action'', ''media-type'' and ''uri'' attributes may be inserted by using the <code>{name}</code> syntax. For instance, you the following HTTP handler invokes one of the following methods on ''object'': ''handleDELETE()'' ''handleGET()'', ''handleHEAD()'', ''handlePUT()'':
 
 <pre>
-  <http method="(?{verb}GET|HEAD|PUT|DELETE)" handler="object.handle{verb}" />
+<http method="(?{verb}GET|HEAD|PUT|DELETE)" handler="object.handle{verb}" />
 </pre>
 
 Additionally, all parameters are available in the ''args'' property of the <code>Request</code> object that is passed to the matched JavaScript handler. Not only does this allow full JavaScript control of how to handle a request, it also means that it's easy to pass parameters in the URI:
 
 <pre>
-  <http method="GET" uri="/products/(?{category}\w+/(?{id}\d+)" handler="shop.getProductInfo" />
+<http method="GET" uri="/products/(?{category}\w+/(?{id}\d+)" handler="shop.getProductInfo" />
 </pre>
 
-When the method ''shop.getProductInfo(req)'' is called, ''req.args.category'' will refer to a word indicating the category and ''req.args.id'' will be a sequence of decimal digits indicating the item ID.
+When the method ''shop.getProductInfo(req)'' is triggered by an HTTP GET request to <code>.../app.esxx/products/games/10</code>, ''req.args.category'' will refer to a word indicating the category ("games") and ''req.args.id'' will be a sequence of decimal digits indicating the item ID (10).
+
+Regular expressions and named groups are very powerful, but can be error prone and hard to read. For large web applications with lots of defined handlers, XML entities can be used to give aliases to common URI parameters:
+
+<pre>
+<?xml version="1.0" ?>
+
+<!DOCTYPE esxx [
+<!ENTITY user_id "(?{user_id}\d+)">
+<!ENTITY email   "(?{email}[a-zA-Z]([.]?([[:alnum:]_-]+)*)?@([[:alnum:]\-_]+\.)+[a-zA-Z]{2,6})">
+]>
+
+...
+
+<esxx>
+  <handlers>
+    <http method="POST" uri="/users/&user_id;/sendmail/&email;" handler="sendMail" />
+  </handlers>
+</esxx>
+</pre>
 
 ====HTTP handlers====
 
