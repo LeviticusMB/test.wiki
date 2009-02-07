@@ -248,14 +248,14 @@ Additionally, all parameters are available in the ''args'' property of the <code
 
 When the method ''shop.getProductInfo(req)'' is triggered by an HTTP GET request to <code>.../app.esxx/products/games/10</code>, ''req.args.category'' will refer to a word indicating the category ("games") and ''req.args.id'' will be a sequence of decimal digits indicating the item ID (10).
 
-Regular expressions and named groups are very powerful, but can be error prone and hard to read. For large web applications with lots of defined handlers, XML entities can be used to give aliases to common URI parameters:
+Regular expressions and named groups are very powerful, but can be error prone and hard to read. For large web applications with lots of defined handlers, XML entities can be used to create aliases for common URI parameters that are used in many handlers:
 
 <pre>
 <?xml version="1.0" ?>
 
 <!DOCTYPE esxx [
 <!ENTITY user_id "(?{user_id}\d+)">
-<!ENTITY email   "(?{email}[a-zA-Z]([.]?([[:alnum:]_-]+)*)?@([[:alnum:]\-_]+\.)+[a-zA-Z]{2,6})">
+<!ENTITY email   "(?{email}[a-zA-Z][\p{Alnum}_\-.+]*@([\p{Alnum}_\-]+\.)+[a-zA-Z]{2,6})">
 ]>
 
 ...
@@ -263,6 +263,7 @@ Regular expressions and named groups are very powerful, but can be error prone a
 <esxx>
   <handlers>
     <http method="POST" uri="/users/&user_id;/sendmail/&email;" handler="sendMail" />
+    ...
   </handlers>
 </esxx>
 </pre>
