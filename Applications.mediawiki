@@ -179,17 +179,17 @@ And the stylesheet:
 
 ===JavaScript web services===
 
-To use ESXX as a web service engine, you first need to define what request handlers should be available. ESXX currently provides six kinds of handlers: HTTP, SOAP, XSLT, timer, exit and error handlers. Handlers are defined using a section of the main document within the <code>http://esxx.org/1.0/</code> namespace:
+To use ESXX as a web service engine, you first need to define what request handlers should be available. ESXX currently provides six kinds of handlers: HTTP, SOAP, stylesheet, timer, exit and error handlers. Handlers are defined using a section of the main document within the <code>http://esxx.org/1.0/</code> namespace:
 
 <pre>
   <esxx xmlns="http://esxx.org/1.0/">
     <handlers>
       <http method={http-method} uri={path-info} handler={object-and-method} />
       <soap action={soap-action} uri={path-info} object={object} />
+      <error handler={object-and-method} />
       <stylesheet media-type={content-type} uri={path-info} href={xslt-file} type="text/xsl" />
       <timer delay={delay-in-seconds} period={period-in-seconds} handler={object-and-method} />
       <exit handler={object-and-method} />
-      <error handler={object-and-method} />
     </handlers>
   </esxx>
 </pre>
@@ -203,8 +203,8 @@ To use ESXX as a web service engine, you first need to define what request handl
 ; Error handlers
 : Error handlers are JavaScript functions that will be called whenever a HTTP or SOAP handler throws an exception and gives the application a chance to recover or to produce a more good-looking error message than ESXX's default error message.
 
-; XSLT handlers
-: XSLT handlers are XSLT stylesheets that are triggered by XML response from the HTTP, SOAP and error handlers. What stylesheet to execute is defined by the content type and the part of the URI that follows the <code>.esxx</code> file, which defines the web application.
+; Stylesheet handlers
+: Stylesheet handlers are XSLT stylesheets that are triggered by XML response from the HTTP, SOAP and error handlers. What stylesheet to execute is defined by the content type and the part of the URI that follows the <code>.esxx</code> file, which defines the web application.
 
 ; Timer handlers
 : Timer handlers are JavaScript functions that will be triggered once the application has been loaded and the periodically for the lifetime of the app.
@@ -212,12 +212,57 @@ To use ESXX as a web service engine, you first need to define what request handl
 ; Exit handlers
 : Exit handlers are JavaScript functions will be executed by ESXX when an application is unloaded. Applications are unloaded if they have been idle for a while, if any of the source code files they were compiled from change or as a direct command via the JMX interface.
 
+====Methods, SOAP actions, Media types and URIs====
+
+The attributes ''method'', ''action'', ''media-type'' and ''uri'' are all interpreted as Java regular expressions, with one important addition: they allow named groups using the <code>(?{name}...)</code> syntax. More on that in the next section.
+
+Multiple handlers of a given type are matched in the order they appear in the document. When an application is first loaded, all handler rules of a given type are merged and compiled into a single NFA, which is then used for each request to determine what handler to call.
+
+(Normal Java regex recommendations apply: try to use non-greedy multipliers and use expression like [^a]*a instead of <code>.*a</code> wherever possible, in order to limit the amount of backtracking required.)
+
+Here are a few examples:
+
+<pre>
+  ...
+  <http method="GET|HEAD" handler="global.getHanlder" />
+  <http method="POST" uri="/upload" handler="myUploadHandler" />
+  <soap uri="/soap" object="soapObject" />
+  <soap action="urn:xmethods-delayed-quotes" uri="/" object="stocks" />
+  <stylesheet media-type="application/xml" uri="(?!soap$).*" href="anything-but-soap.xslt" />
+  ...
+</pre>
+
+====Handlers, objects, hrefs and Request objects====
+
+The ''handler'', ''object'' and ''href'' attribute specify JavaScript functions, JavaScript object and XSLT stylesheets, respectively. Named parameters from the attributes ''method'', ''action'', ''media-type'' and ''uri'' attributes may be inserted by using the <code>{name}</code> syntax. For instance, you the following HTTP handler invokes one of the following methods on ''object'': ''handleDELETE()'' ''handleGET()'', ''handleHEAD()'', ''handlePUT()'':
+
+<pre>
+  <http method="(?{verb}GET|HEAD|PUT|DELETE)" handler="object.handle{verb}" />
+</pre>
+
+Additionally, all parameters are available in the ''args'' property of the <code>Request</code> object that is passed to the matched JavaScript handler. Not only does this allow full JavaScript control of how to handle a request, it also means that it's easy to pass parameters in the URI:
+
+<pre>
+  <http method="GET" uri="/products/(?{category}\w+/(?{id}\d+)" handler="shop.getProductInfo" />
+</pre>
+
+When the method ''shop.getProductInfo(req)'' is called, ''req.args.category'' will refer to a word indicating the category and ''req.args.id'' will be a sequence of decimal digits indicating the item ID.
+
+====HTTP handlers====
 
 
+====SOAP handlers====
 
+====Error handlers====
 
-====XML and JSON====
-====SOAP====
+====Stylesheet handlers====
+
+Please see ''JavaScript web applications'' below for more information about the stylesheet handlers.
+
+====Timer handlers====
+
+====Exit handlers====
+
 
 
 ===JavaScript web applications===
