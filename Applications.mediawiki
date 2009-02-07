@@ -295,7 +295,7 @@ The ''soapAction'' property will contain the value of the SOAPAction HTTP header
 * The return value is handled just like for HTTP handlers and the payload should be an XML node. Unlike HTTP handler responses, however, if the XML node's local-name is not "Envelope", a SOAP envelope will automatically be added.
 * If the handler throws an exception, the error handler, if defined, will be invoked.
 
-The implementation is ''very'' simple, but should be quite usable for basic SOAP requests. If a real SOAP service is required, you should use normal HTTP handlers and call the appropriate Java SOAP framework from there. (Or, you could just let go of the SOAP crap and use HTTP the way it was intended to be used.)
+The implementation is ''very'' simple, but should be quite usable for basic SOAP requests. If a real SOAP service is required, you should use normal HTTP handlers and call the appropriate Java SOAP framework from there. (Or, you could just reconsider and use HTTP the way it was intended to be used.)
 
 ====Error handlers====
 
