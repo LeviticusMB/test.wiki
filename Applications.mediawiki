@@ -179,6 +179,8 @@ And the stylesheet:
 
 ===JavaScript web services===
 
+By "web service", we mean a service that is intended to be used by a program, not directly by a human surfing the web with a web browser. 
+
 To use ESXX as a web service engine, you first need to define what request handlers should be available. ESXX currently provides six kinds of handlers: HTTP, SOAP, stylesheet, timer, exit and error handlers. Handlers are defined using a section of the main document within the <code>http://esxx.org/1.0/</code> namespace:
 
 <pre>
