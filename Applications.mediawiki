@@ -177,6 +177,49 @@ And the stylesheet:
 </xsl:stylesheet>
 </pre>
 
-===JavaScript and XSLT handlers===
+===JavaScript web services===
+
+To use ESXX as a web service engine, you first need to define what request handlers should be available. ESXX currently provides six kinds of handlers: HTTP, SOAP, XSLT, timer, exit and error handlers. Handlers are defined using a section of the main document within the <code>http://esxx.org/1.0/</code> namespace:
+
+<pre>
+  <esxx xmlns="http://esxx.org/1.0/">
+    <handlers>
+      <http method={http-method} uri={path-info} handler={object-and-method} />
+      <soap action={soap-action} uri={path-info} object={object} />
+      <stylesheet media-type={content-type} uri={path-info} href={xslt-file} type="text/xsl" />
+      <timer delay={delay-in-seconds} period={period-in-seconds} handler={object-and-method} />
+      <exit handler={object-and-method} />
+      <error handler={object-and-method} />
+    </handlers>
+  </esxx>
+</pre>
+
+; HTTP handlers
+: HTTP handlers are JavaScript functions that are triggered by a normal HTTP request. What handler to call is defined by the request method and the part of the URI that follows the <code>.esxx</code> file, which defines the web application.
+
+; SOAP handlers
+: SOAP handlers are JavaScript objects that are triggered by SOAP request, which means a <code>POST</code> request with the <code>SOAPAction</code> HTTP header set (SOAP 1.2 is not yet supported but will be in the future). The object to act upon is defined by the SOAP action and the part of the URI that follows the <code>.esxx</code> file, which defines the web application. What method to call on the object is determined from the SOAP request's Body element.
+
+; Error handlers
+: Error handlers are JavaScript functions that will be called whenever a HTTP or SOAP handler throws an exception and gives the application a chance to recover or to produce a more good-looking error message than ESXX's default error message.
+
+; XSLT handlers
+: XSLT handlers are XSLT stylesheets that are triggered by XML response from the HTTP, SOAP and error handlers. What stylesheet to execute is defined by the content type and the part of the URI that follows the <code>.esxx</code> file, which defines the web application.
+
+; Timer handlers
+: Timer handlers are JavaScript functions that will be triggered once the application has been loaded and the periodically for the lifetime of the app.
+
+; Exit handlers
+: Exit handlers are JavaScript functions will be executed by ESXX when an application is unloaded. Applications are unloaded if they have been idle for a while, if any of the source code files they were compiled from change or as a direct command via the JMX interface.
+
+
+
+
+
+====XML and JSON====
+====SOAP====
+
+
+===JavaScript web applications===
 
 To be finished ...
