@@ -89,8 +89,6 @@ While ESXX does have a web server built-in, it's primary an external FastCGI ser
 
 ===Apache===
 
-Apache needs <code>mod_fastcgi</code> loaded and enabled. Note: <code>mod_fcgid</code> does <em>not</em> support external FastCGI, which means it cannot be used with ESXX!
-
 The recommended configuration associates the <code>.esxx</code> file extension with ESXX and allows ESXX to access the HTTP <code>Authorization</code> environment variable. It's also possible to add specific ESXX applications not normally available in the web servers document root by using an <code>Alias</code> directive:
 
 <pre>
@@ -105,7 +103,9 @@ ScriptAlias     /cgi-bin-esxx   /usr/sbin/esxx
 Alias           /app-cache      /usr/share/doc/esxx/examples/app-cache.esxx
 </pre>
 
-The configuration above depends on two Apache modules: mod_actions and mod_fastcgi. They must be enabled, but how it's done depends on how Apache was packaged. RedHat-like distributions typically need the following lines in the Apache configuration:
+Here, the ESXX binary is mapped to <code>/cgi-bin-esxx</code>, but you may use any location. We used to recommend <code>/cgi-bin/esxx</code>, but that does unfortunately not work with all Apache installations.
+
+The configuration above depends on two Apache modules: <code>mod_actions</code> and <code>mod_fastcgi</code>. They must be enabled, but how it's done depends on how Apache was packaged. RedHat-like distributions typically need the following lines in the Apache configuration:
 
 <pre>
 LoadModule actions_module modules/mod_actions.so
@@ -117,6 +117,10 @@ Debian and Ubuntu has a helper application called <code>a2enmod</code> that shou
 <pre>
 # a2enmod actions fastcgi
 </pre>
+
+''Note: <code>mod_fcgid</code> does '''not''' support external FastCGI, which means it cannot be used with ESXX!''
+
+''Note: Some versions of Ubuntu
 
 ===Lighttpd===
 
