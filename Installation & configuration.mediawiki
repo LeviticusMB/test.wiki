@@ -142,3 +142,47 @@ fastcgi.server = (
 </pre>
 
 Lighty does not execute FastCGI scripts via a script handler, but the default value for <code>--no-handler</code> matches Lighttpd's <code>SERVER_SOFTWARE</code> variable to detect this.
+
+==Tutorials==
+
+Let's look at a few step-by-step examples:
+
+===Ubuntu 8.04===
+
+First, open a Terminal window and pull Apache, <code>mod_fastcgi</code> and Java from the net and enable the modules:
+
+<pre>
+user@ubuntu:~$ sudo apt-get install apache2 libapache2-mod-fastcgi sun-java6-jre
+Reading package lists... Done
+...
+Do you want to continue [Y/n]? y
+...
+user@ubuntu:~$ sudo a2enmod actions fastcgi
+mod_actions needs configuration before being able to work.
+...
+user@ubuntu:~$ 
+</pre>
+
+Then install the ESXX package:
+
+<pre>
+user@ubuntu:~$ sudo dpkg -i esxx_0.9.20090201-1_all.deb
+Selecting previously deselected package esxx.
+..
+Starting ESXX - The friendly ECMAscript/XML Application Server: esxx.
+user@ubuntu:~$
+</pre>
+
+ESXX should now be listening for FastCGI requests on port 7654. Create a new file in <code>/etc/apache2/conf.d/</code> to hold the ESXX configuration:
+
+<pre>
+user@ubuntu:~$ sudo gedit /etc/apache2/conf.d/esxx.conf
+</pre>
+
+Paste in the lines from the Apache configuration in the previous section, save the file and restart Apache:
+
+<pre>
+user@ubuntu:~$ sudo /etc/init.d/apache2 restart
+</pre>
+
+Now point your browser to [http://localhost/app-cache] and verify that everying is up and running.
