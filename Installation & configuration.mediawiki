@@ -185,4 +185,4 @@ Paste in the lines from the Apache configuration in the previous section, save t
 user@ubuntu:~$ sudo /etc/init.d/apache2 restart
 </pre>
 
-Now point your browser to [http://localhost/app-cache] and verify that everying is up and running.
+Now point your browser to [http://localhost/app-cache http://localhost/app-cache] and verify that everying is up and running.
