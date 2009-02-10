@@ -147,7 +147,7 @@ Lighty does not execute FastCGI scripts via a script handler, but the default va
 
 Let's look at a few step-by-step examples.
 
-===Ubuntu 8.04===
+===Ubuntu 8.04 and Apache===
 
 First, open a Terminal window and pull Apache, <code>mod_fastcgi</code> and Java from the net and enable the modules:
 
