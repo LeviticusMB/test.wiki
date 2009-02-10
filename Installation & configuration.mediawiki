@@ -143,9 +143,9 @@ fastcgi.server = (
 
 Lighty does not execute FastCGI scripts via a script handler, but the default value for <code>--no-handler</code> matches Lighttpd's <code>SERVER_SOFTWARE</code> variable to detect this.
 
-==Tutorials==
+==Installation tutorials==
 
-Let's look at a few step-by-step examples:
+Let's look at a few step-by-step examples.
 
 ===Ubuntu 8.04===
 
