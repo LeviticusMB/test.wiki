@@ -174,7 +174,7 @@ None.
 : A JavaScript object containing HTTP headers to be returned as part of the response. This property may be modified. 
 
 ; params
-: A JavaScript object containing XSLT parameters as name/value pairs. These values may be read by the XSLT stylesheet. This property may be modified. 
+: A JavaScript object containing XSLT parameters. This property may be modified. 
 
 ; status
 : The numeric HTTP status. This property may be modified.
