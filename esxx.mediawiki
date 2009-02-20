@@ -32,6 +32,9 @@ Note that there is exactly one instance of the <code>ESXX</code> class per appli
 ; document
 : The main XML document as an E4X object. This property may be modified.
 
+; host
+: When ESXX is embedded, this may refer to a host object that the embedding code sets. When ESXX is delplyed as a Servlet, ''host'' will refer to that Servlet.
+
 ; location
 : The location of the current source file as a (file) [[URI|URI]] object. This property is only available while an application is initializing and will be <code>null</code> when accessed from code started by a request handler or the main() function.
 
