@@ -310,7 +310,7 @@ The handler should either return an [[Response|ESXX.Response]] object, an Array 
 * Otherwise, the <code>ESXX.Response</code> payload will simply be serialized and sent to the client.
 * If the handler throws an exception, the error handler, if defined, will be invoked.
 
-The most common form of return values are XML nodes ("application/xml") or plain JavaScript objects ("application/json"), but it's also possible to return Java <code>InputStream</code>s or <code>RenderedImage</code> objects.
+The most common form of return values are XML nodes ("application/xml") or plain JavaScript objects ("application/json"), but it's also possible to return strings, Java <code>InputStream</code>s or <code>RenderedImage</code> objects.
 
 ====SOAP handlers====
 
@@ -337,7 +337,7 @@ This handler should not throw exceptions.
 
 Stylesheet handlers handle responses from HTTP or SOAP handlers based on the content type and the URI. The handler specifies an XSLT stylesheet that will be executed if the reponse was an XML node. 
 
-Please see ''JavaScript web applications'' below for more information about the stylesheet handlers.
+Please see ''JavaScript web applications/browser services'' below for more information about the stylesheet handlers.
 
 ====Timer handlers====
 
@@ -353,6 +353,42 @@ When an ESXX application is about to be unloaded from memory, an exit handler ma
 
 No return value is expected. This handler should not throw exceptions.
 
-===JavaScript web applications===
+===JavaScript web applications/browser services===
 
-To be finished ...
+In ESXX, the difference between a web service (a program that produces XML or JSON intended for other programs) and a web application or browser service (a program that produces HTML documents intended to be viewed by a human using a web browser) is minimal. Basically, it's only the data format (XML/JSON vs HTML) that differs.
+
+It's a good idea to remember this when you build a web application. The response from your request handlers ''should'' be raw XML objects that includes all information that is unique for this particular web page or form, but nothing more. Layout, common headers and footers, static sidebars &hellip; everything that is common to all pages should be added by the XSLT stylesheet and/or external CSS stylesheets. 
+
+(Similarly, if you use filters to plug in a JavaScript template engine instead of using ESXX' built-in XSLT engine, your handlers should return plain JavaScript objects, containing the information that is unique for the page in question.)
+
+ESXX provides two tools that are useful for building web applications: ''stylesheet handlers'' and ''request filters''. Both can be used when building web services as well. Especially filters are useful for both kind of services.
+
+====Stylesheet handlers====
+
+As mentioned before, stylesheet handlers can be triggered by both HTTP and SOAP handler responses. When such a handler returns XML, the registered stylesheet handlers are searched based on the response's content type and the part of the URI that follows the <code>.esxx</code> file.
+
+The handler specifies an XSLT 2.0 stylesheet that will, just like the application itself, be compiled and cached in memory until it times out or the file is modified. The stylesheet will then be applied to the response on every request. The ''params'' property of the <code>ESXX.Response</code> object can be used to set stylesheet parameters (''response.params.mode'' refers to the <code><xsl:param name='mode'/></code> XSLT parameter).
+
+XSLT 2.0 is much more advanced and useful than XSLT 1.0, which is currently implemented by the browsers, but should the need arise, it's possible to call any JavaScript function from an XPath context using <code>javascript:</code> URIs. It's also possible to call [http://www.saxonica.com/documentation/extensibility/functions/staticmethods.html class] or [http://www.saxonica.com/documentation/extensibility/functions/instance-methods.html instance] Java methods.
+
+For instance, the following JavaScript function, defined by your web application
+
+<pre>
+function getCurrentDate() {
+  let now = new Date();
+
+  return <currentDate>
+           <day>{now.getDate()}</day>
+           <month>{now.getMonth() + 1}</month>
+           <year>{now.getFullYear()}</year>
+         </currentDate>;
+}
+</pre>
+
+can be used by the XSLT stylesheet like this:
+
+<pre>
+The current year is <xsl:value-of xmlns:my="javascript:" select="my:getCurrentDate()/year" />.
+</pre>
+
+====Request filters====
