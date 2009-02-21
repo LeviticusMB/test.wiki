@@ -369,6 +369,8 @@ As mentioned before, stylesheet handlers can be triggered by both HTTP and SOAP 
 
 The handler specifies an XSLT 2.0 stylesheet that will, just like the application itself, be compiled and cached in memory until it times out or the file is modified. The stylesheet will then be applied to the response on every request. The ''params'' property of the <code>ESXX.Response</code> object can be used to set stylesheet parameters (''response.params.mode'' refers to the <code><xsl:param name='mode'/></code> XSLT parameter).
 
+If you're used to thinking in ''Model/View/Controller'' terms, the matched stylesheet is a collection of views and the name of the root element in the data returned by the request handler (the controller) is the name of the view to apply.
+
 XSLT 2.0 is much more advanced and useful than XSLT 1.0, which is currently implemented by the browsers, but should the need arise, it's possible to call any JavaScript function from an XPath context using <code>javascript:</code> URIs. It's also possible to call [http://www.saxonica.com/documentation/extensibility/functions/staticmethods.html class] or [http://www.saxonica.com/documentation/extensibility/functions/instance-methods.html instance] Java methods.
 
 For instance, the following JavaScript function, defined by your web application
