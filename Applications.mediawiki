@@ -371,12 +371,14 @@ The handler specifies an XSLT 2.0 stylesheet that will, just like the applicatio
 
 If you're used to thinking in ''Model/View/Controller'' terms, the matched stylesheet is a collection of views and the name of the root element in the data returned by the request handler (the controller) is the name of the view to apply.
 
-XSLT 2.0 is much more advanced and useful than XSLT 1.0, which is currently implemented by the browsers, but should the need arise, it's possible to call any JavaScript function from an XPath context using <code>javascript:</code> URIs. It's also possible to call [http://www.saxonica.com/documentation/extensibility/functions/staticmethods.html class] or [http://www.saxonica.com/documentation/extensibility/functions/instance-methods.html instance] Java methods.
+XSLT 2.0 is much more advanced and useful than XSLT 1.0, which is currently implemented by the browsers, but should the need arise, it's possible to call any JavaScript function from an XPath context using <code>javascript:</code> URIs.
 
 For instance, the following JavaScript function, defined by your web application
 
 <pre>
-function getCurrentDate() {
+function MyClass() {}
+
+function MyClass.protoype.getCurrentDate() {
   let now = new Date();
 
   return <currentDate>
@@ -385,12 +387,26 @@ function getCurrentDate() {
            <year>{now.getFullYear()}</year>
          </currentDate>;
 }
+
+var myObject = new MyClass();
 </pre>
 
 can be used by the XSLT stylesheet like this:
 
 <pre>
-The current year is <xsl:value-of xmlns:my="javascript:" select="my:getCurrentDate()/year" />.
+The current year is <xsl:value-of xmlns:my="javascript:myObject" select="my:getCurrentDate()/year" />.
+</pre>
+
+Global functions can be called by leaving out the object from the URI:
+
+<pre>
+Today is <xsl:value-of xmlns:my="javascript:" select="my:Date()" />.
+</pre>
+
+It's also possible to call [http://www.saxonica.com/documentation/extensibility/functions/staticmethods.html class] or [http://www.saxonica.com/documentation/extensibility/functions/instance-methods.html instance] Java methods:
+
+<pre>
+The current year is <xsl:value-of xmlns:my="java:java.util.Date" select="my:getYear(my:new()) + 1900" />.
 </pre>
 
 ====Request filters====
