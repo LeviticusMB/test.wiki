@@ -429,4 +429,38 @@ Request filters differ from request handlers in that more than one filter may be
 </esxx>
 </pre>
 
-For each request, a list of matching filters are built and the first filter in the list is invoked with two parameters: the request object and a function that calls the next filter in the list, or, if the current filter is the last, a function that calls the request handler.
+For each request, a list of matching filters are built and the first filter in the list is invoked with two parameters: the request object and a function that calls the next filter in the list, or, if the current filter is the last, a function that calls the request handler. 
+
+Each filter is supposed invoke the ''next'' function and return its value. This way, the request handler will eventually be invoked and its response will propagate back to the client via the filter handlers. By simply not calling the ''next'' function, a filter can abort the request and return its own response.
+
+(The ''next'' function optionally takes a single argument, which will be passed as the ''req'' parameter to the next filter or handler. If unspecified, the current request object is passed. This way, it's possible to completely replace the request object.)
+
+Here are a few filter handler examples:
+
+<pre>
+function noOpFilter(req, next) {
+  return next();
+}
+
+function forbiddenFilter(req, next) {
+  // Abort request by not calling next() if cookie not set
+  if (req.cookies.secret != "Open Sesame") {
+    return [ESXX.Response.FORBIDDEN, {}, "Access denied"];
+  }
+  else {
+    return next();
+  }
+}
+
+function postFilter(req, next) {
+  let res = next();
+
+  // Set XSLT params
+  res.params.mode="silver";
+
+  // Add HTTP response header
+  res.headers["Cache-Control"] = "max-age=1800, public";
+
+  return res;
+}
+</pre>
