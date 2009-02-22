@@ -410,3 +410,23 @@ The current year is <xsl:value-of xmlns:my="java:java.util.Date" select="my:getY
 </pre>
 
 ====Request filters====
+
+Request filters differ from request handlers in that more than one filter may be invoked for a single request. They are defined as follows:
+
+<pre>
+<esxx xmlns="http://esxx.org/1.0/">
+  <handlers>
+    &hellip;
+  </handlers>
+
+  <filters>
+    <filter method={http-method} 
+            uri={path-info} 
+            handler={object-and-method} />
+    <filter &hellip; />
+    &hellip;
+  </filters>
+</esxx>
+</pre>
+
+For each request, a list of matching filters are built and the first filter in the list is invoked with two parameters: the request object and a function that calls the next filter in the list, or, if the current filter is the last, a function that calls the request handler.
