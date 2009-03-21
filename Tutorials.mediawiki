@@ -1,4 +1,2 @@
 = Tutorials =
-==ESXX tutorials==
-
 * [[Tutorials - The Ajax Blog|The Ajax Blog]]
