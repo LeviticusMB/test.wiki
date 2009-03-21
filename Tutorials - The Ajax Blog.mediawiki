@@ -268,3 +268,9 @@ That's it! The SQL database access layer is now complete.
 In reality, when writing code like this, you will probably use a ''main()'' function to test each method from the command line as you write your program. But there is an even better way to verify that the code you write does what you expect it to, and that is to write real, automated tests. Not only will this lead to better code, since a test case tend to check more aspects of a method than ad-hoc code, it will also make it easier for you in the future, when you wish to add new functionality.
 
 This is why during the development of the ''BlogDB'' class, I also wrote ''test/BlogDB-test.js'', which is available [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/test/BlogDB-test.js here]. Download it and save it as ''test/BlogDB-test.js'', then execute it from the command line using ''esxx-js'' or ''esxx-js.bat'' to make sure your ''BlogDB'' implementation is error free.
+
+''BlogDB-test.js'' demonstrates, by the way, a nifty feature of the H2 database: an in-memory, volatile database named ''BlogDB-test'' can be created by simply using a ''jdbc:h2:mem:BlogDB-test'' URI string.
+
+==Creating a blog web service==
+
+With the database layer now completed and tested, it's time to move on. We'd like to create a web service API that can be used to manipulate blog posts and comments, an API which we will then use from the AJAX administration UI.
