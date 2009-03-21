@@ -211,7 +211,7 @@ while ''BlogDB.prototype.listPosts()'' returns a list of ''post'' elements, like
 
 ''BlogDB.prototype.updatePost()'' and ''BlogDB.prototype.deletePost()'' returns a boolean value, indicating if the number of updated rows in the database matched the expected count.
 
-Let's complete the ''BlogDB'' class by adding the methods that deals with comments:
+Let's complete the ''BlogDB'' class by adding the methods that deal with comments:
 
 <pre>
 function BlogDB.prototype.addComment(post_id, body) {
@@ -262,3 +262,9 @@ function BlogDB.prototype.listComments(post_id, limit) {
 </pre>
 
 That's it! The SQL database access layer is now complete.
+
+==Testing==
+
+In reality, when writing code like this, you will probably use a ''main()'' function to test each method from the command line as you write your program. But there is an even better way to verify that the code you write does what you expect it to, and that is to write real, automated tests. Not only will this lead to better code, since a test case tend to check more aspects of a method than ad-hoc code, it will also make it easier for you in the future, when you wish to add new functionality.
+
+This is why during the development of the ''BlogDB'' class, I also wrote ''test/BlogDB-test.js'', which is available [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/test/BlogDB-test.js here]. Download it and save it as ''test/BlogDB-test.js'', then execute it from the command line using ''esxx-js'' or ''esxx-js.bat'' to make sure your ''BlogDB'' implementation is error free.
