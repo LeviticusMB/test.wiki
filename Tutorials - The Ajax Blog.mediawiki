@@ -94,7 +94,7 @@ Now what's all this?
 : Let's start with the class constructor. It expects a string as single argument and uses that string to create an ''URI'' object, which is stored as an instance variable, ''dbURI''. This means that if the URI string begins with ''jdbc:'', we now have a connection pool to the specified SQL database.
 
 ; function BlogDB.prototype.checkDB()
-: This instance function is used to check if the database tables already exist, by calling the ''query()'' method on the ''URI'' object. The SQL query inspects the special ''information_schema.tables'' table and counts all rows where ''table_name'' is either ''POSTS'' or ''COMMENTS''. If the count is 2 (that is, both tables existed), the ''checkDB()'' returns true.
+: This instance function is used to check if the database tables already exist, by calling the ''query()'' method on the ''URI'' object. The SQL query inspects the special ''information_schema.tables'' table and counts all rows where ''table_name'' is either ''POSTS'' or ''COMMENTS''. If the count is 2 (that is, both tables exist), ''checkDB()'' returns true.
 
 ; function BlogDB.prototype.recreateDB()
 : ''recreateDB'' recreates the database from scratch.
@@ -116,3 +116,21 @@ One thing is worth explaining more in detail here: In ''checkDB()'', the result 
 </pre>
 
 This is how SQL result sets are normally returned: as an XML element named ''result'' containing ''entry'' elements which in turn contains elements named from the column names in the SQL query. (Entries from multiple result sets can be separated using the ''resultSet'' attribute.)
+
+Next up: code to add a blog post to the database.
+
+<pre>
+function BlogDB.prototype.addPost(title, body) {
+  let res = this.dbURI.query("insert into posts (title, body, created, updated) "
+			     + "values ({t}, {b}, NOW(), NOW())", {
+			       t: title,
+			       b: body
+			     });
+  return parseInt(res.entry.identity);
+}
+</pre>
+
+''addPost()'' demonstrates two things:
+
+# The ''URI.prototype.query()'' method can take a second argument containing property values, which can be referred to from the SQL query using the ''{propname}'' syntax; and
+# The result of SQL ''INSERT'' (and ''UPDATE'') statements is a result set containing the number of affected rows and the value of automatically generated keys (''identity'' in this case, which is the value of the ''id'' column.
