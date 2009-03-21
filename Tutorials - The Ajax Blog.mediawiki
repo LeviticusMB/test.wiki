@@ -1,8 +1,27 @@
 = Tutorials - The Ajax Blog =
-Welcome to The Ajax Blog coffee-break tutorial. It will not take much of your time, but when you're done, you'll have built your own blog engine, complete with commenting, authenication and a advanced AJAX administration UI.
+Welcome to The Ajax Blog coffee-break tutorial. It will not take much of your time, but when you're done, you'll have built your own blog engine, complete with commenting,  an advanced AJAX administration UI and authentication, all from scratch and with no code generation or other magic.
 
-Let's get started!
+Unlike many other web development tools, ESXX is all about control. ESXX allows you to quickly build advanced, secure web sites and services, but the developer is always in charge, not the tool or framework: it's definitely the ''do as I say'' tool.
 
-=Preparation=
+So ... A blog starting from nothing in less than 15 minutes, is that really possible? It is, at least if you cut and paste a little. Let's get started!
+
+==Preparation==
 
 In order to complete this tutorial, you should have downloaded ESXX. You don't have to install it (simply unpacking the ZIP archive is enough), although it's recommended to do so. The tutorial was created on a Windows computer, but generally speaking, ESXX runs best on Linux, OSX or OpenSolaris. On the other hand, not testing your code using Internet Explorer is hardly an option ...
+
+===Planning===
+
+Before we start, we need to know what we are going to create, so let's make a wish list:
+
+* The front page should display a list of blog posts.
+* Each post should have a title, a body, a creation date and zero or more comments.
+* Each comment should have a body and a creation date.
+* The comments should not be visible on the front page, although we do want to display how many comments each post has.
+* Anybody should be able to add a comment to a blog post.
+* The owner should be able to
+** Add new posts.
+** Edit posts.
+** Delete posts.
+** Edit/censor comments.
+** Delete comments.
+* Blog posts and comments must allow (X)HTML formatting and should be stored in an SQL database.
