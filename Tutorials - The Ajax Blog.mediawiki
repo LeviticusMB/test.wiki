@@ -109,7 +109,7 @@ Now what's all this?
 ; function BlogDB.prototype.destroyDB()
 : This function simply deletes the two tables ''posts'' and ''comments''.
 
-One thing is worth explaining more in detail here: In ''checkDB()'', the result of the ''query()'' method might look something like this: 
+One thing is worth explaining more in detail here: In ''checkDB()'', the result of the ''URI.prototype.query()'' method might look something like this: 
 
 <pre>
 <result>
@@ -137,5 +137,128 @@ function BlogDB.prototype.addPost(title, body) {
 ''addPost()'' demonstrates three things:
 
 # The ''URI.prototype.query()'' method can take a second argument containing property values, which can be referred to from the SQL query using the ''{propname}'' syntax; and
-# The result of SQL ''INSERT'' (and ''UPDATE'') statements is a result set containing the number of affected rows and the value of automatically generated keys (''identity'' in this case, which is the value of the ''id'' column.
+# The result of SQL ''INSERT'' (and ''UPDATE'') statements is a result set containing the number of affected rows and the value of automatically generated keys (''identity'' in this case, which is the value of the ''id'' column).
 # The result when working with XML nodes using E4X in JavaScript is either an XML or an XMLList object. If you want to return ''res.entry.identity'' as a number and not an XML node, it must be converted using ''parseInt()''. E4X does have a few pitfalls, just like JavaScript itself, but once you understand what's going on, E4X is extremely powerful and very easy to use.
+
+A few more methods are needed to complete the blog post API:
+
+<pre>
+function BlogDB.prototype.getPost(id) {
+  return this.dbURI.query(
+    "select *, (select count(*) from comments where post_id = {i}) as comments "
+      + "from posts where id = {i}  ", {
+	i: id,
+	$entry:  "post"
+      }).post[0];
+}
+
+function BlogDB.prototype.updatePost(id, title, body) {
+  return this.dbURI.query("update posts "
+			  + "set title = {t}, body = {b}, updated = NOW() "
+			  + "where id = {i}", {
+			    i: id,
+			    t: title,
+			    b: body
+			  }).entry.@updateCount == 1;
+}
+
+function BlogDB.prototype.deletePost(id) {
+  return this.dbURI.query("delete from posts where id = {i}", {
+			    i: id
+			  }).entry.@updateCount == 1;
+}
+
+function BlogDB.prototype.listPosts(limit) {
+  return this.dbURI.query(
+    "select *, (select count(*) from comments where post_id = p.id) as comments "
+      + "from posts p "
+      + "order by id desc "
+      + "limit " + parseInt(limit), {
+	$result: "posts",
+	$entry:  "post"
+      });
+}
+</pre>
+
+The only thing worth noting here is that the name of the ''result'' and ''entry'' elements can be changed by setting ''$result'' and ''$entry'' on the property object. Thus, ''BlogDB.prototype.getPost()'' returns an XML node that looks something like this:
+
+<pre>
+<post resultSet="1">
+  <id>1</id>
+  <title>Blog title</title>
+  <body>Blah blah blah</body>
+  <created>2009-03-08 21:53:37.91</created>
+  <updated>2009-03-21 20:50:46.498</updated>
+  <comments>3</comments>
+</post>
+</pre>
+
+while ''BlogDB.prototype.listPosts()'' returns a list of ''post'' elements, like this:
+
+<pre>
+<posts>
+  <post resultSet="1">
+    <id>1</id>
+    &hellip;
+  </post>
+  <post resultSet="1">
+    <id>2</id>
+    &hellip;
+  </post>
+  &hellip;
+</posts>
+</pre>
+
+''BlogDB.prototype.updatePost()'' and ''BlogDB.prototype.deletePost()'' returns a boolean value, indicating if the number of updated rows in the database matched the expected count.
+
+Let's complete the ''BlogDB'' class by adding the methods that deals with comments:
+
+<pre>
+function BlogDB.prototype.addComment(post_id, body) {
+  let res = this.dbURI.query("insert into comments (post_id, body, created, updated) "
+			     + "values ({p}, {b}, NOW(), NOW())", {
+			       p: post_id,
+			       b: body
+			     });
+  return parseInt(res.entry.identity);
+}
+
+function BlogDB.prototype.getComment(post_id, id) {
+  return this.dbURI.query("select * from comments "
+			  + "where id = {i} and post_id = {p} ", {
+			    p: post_id,
+			    i: id,
+			    $entry:  "comment"
+			  }).comment[0];
+}
+
+function BlogDB.prototype.updateComment(post_id, id, body) {
+  return this.dbURI.query("update comments "
+			  + "set body = {b}, updated = NOW() "
+			  + "where id = {i} and post_id = {p}", {
+			    p: post_id,
+			    i: id,
+			    b: body
+			  }).entry.@updateCount == 1;
+}
+
+function BlogDB.prototype.deleteComment(post_id, id) {
+  return this.dbURI.query("delete from comments where id = {i} and post_id = {p}", {
+			    p: post_id,
+			    i: id
+			  }).entry.@updateCount == 1;
+}
+
+function BlogDB.prototype.listComments(post_id, limit) {
+  return this.dbURI.query("select * from comments "
+			  + "where post_id = {p} "
+			  + "order by id "
+			  + "limit " + parseInt(limit), {
+			    p: post_id,
+			    $result: "comments",
+			    $entry:  "comment"
+			  });
+}
+</pre>
+
+That's it! The SQL database access layer is now complete.
