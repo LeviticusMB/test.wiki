@@ -3,6 +3,6 @@ Welcome to The Ajax Blog coffee-break tutorial. It will not take much of your ti
 
 Let's get started!
 
-==Preparation==
+=Preparation=
 
-In order to complete this tutorial, you should have downloaded ESXX. You don't have to install it (simply unpacking the ZIP archive is enough), although it's recommended to do so. The tutorial was written on a Windows computer, but generally speaking, ESXX runs best on Linux, OSX or OpenSolaris.
+In order to complete this tutorial, you should have downloaded ESXX. You don't have to install it (simply unpacking the ZIP archive is enough), although it's recommended to do so. The tutorial was created on a Windows computer, but generally speaking, ESXX runs best on Linux, OSX or OpenSolaris. On the other hand, not testing your code using Internet Explorer is hardly an option ...
