@@ -8,6 +8,7 @@ This is the ESXX wiki pages, the place for ESXX tips and tricks and other things
 * [[The runtime|Runtime reference]]
 * [[Connecting to services|Connecting to services]]
 * [[Security advantages|ESXX security advantages]]
+* [[Tutorials|ESXX tutorials]]
 
 ==Notes to self==
 
