@@ -5,6 +5,10 @@ Unlike many other web development tools, ESXX is all about control. ESXX allows 
 
 So ... A blog starting from nothing in less than 15 minutes, is that really possible? It is, at least if you cut and paste a little. Let's get started!
 
+==Before you begin==
+
+Remember this: ESXX can execute JavaScript files direcly from the command line. When invoked this way, ESXX expects the file to contain a ''main()'' function, which will be executed. You can use this while developing to test the code you write. The ''Logger'' object in ''esxx.log'' can be used for logging, or you can use ''java.lang.System.out()'' to write directly to the console.
+
 ==Preparation==
 
 In order to complete this tutorial, you should have downloaded ESXX. You don't have to install it (simply unpacking the ZIP archive is enough), although it's recommended to do so. The tutorial was created on a Windows computer, but generally speaking, ESXX runs best on Linux, OSX or OpenSolaris. On the other hand, not testing your code using Internet Explorer is hardly an option ...
@@ -130,7 +134,8 @@ function BlogDB.prototype.addPost(title, body) {
 }
 </pre>
 
-''addPost()'' demonstrates two things:
+''addPost()'' demonstrates three things:
 
 # The ''URI.prototype.query()'' method can take a second argument containing property values, which can be referred to from the SQL query using the ''{propname}'' syntax; and
 # The result of SQL ''INSERT'' (and ''UPDATE'') statements is a result set containing the number of affected rows and the value of automatically generated keys (''identity'' in this case, which is the value of the ''id'' column.
+# The result when working with XML nodes using E4X in JavaScript is either an XML or an XMLList object. If you want to return ''res.entry.identity'' as a number and not an XML node, it must be converted using ''parseInt()''. E4X does have a few pitfalls, just like JavaScript itself, but once you understand what's going on, E4X is extremely powerful and very easy to use.
