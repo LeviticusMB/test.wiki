@@ -25,3 +25,24 @@ Before we start, we need to know what we are going to create, so let's make a wi
 ** Edit/censor comments.
 ** Delete comments.
 * Blog posts and comments must allow (X)HTML formatting and should be stored in an SQL database.
+
+===Directory structure setup===
+
+We also need to plan our project structure. First, create a directory named ''ajax-blog'' and inside, create the directories ''public'', ''src'' and ''test''. Finally, inside the ''public'' directory, create ''css'', ''img'' and ''js''.
+
+* When the code is eventually deployed, we'll map the ''public'' directory to an URL and serve it's content to the world. No secrets should ever be placed here, since anyone can access it.
+* The ''src'' directory will contain the server-side JavaScript and XSLT files for this project.
+* The ''test'' directory will contain test cases, used during development. JavaScript being a dynamic language, testing is just as important in ESXX projects as it is in PHP, Perl or Ruby projects.
+
+Once the directories have been created, open a terminal window/command prompt, ''cd'' into the ''ajax-blog'' directory and start ESXX in HTTP server mode on port 7777 using '''esxx -H 7777''' (Unix) or '''esxx.bat -H 7777''' (Windows). ESXX will now serve files from ''ajax-blog'' on HTTP port 7777.
+
+==SQL Database Access==
+
+Top-down or bottom-up? It all depends. In this tutorial, we'll write the database code first. We definitely want to keep the database code separated from the main logic and layout, so we'll make a JavaScript class, ''BlogDB'', that deals with the SQL and database parts. 
+
+In ESXX, the data format of choice is XML. This may sound strange a first, but as you'll see, it fits really well with ESXX's E4X support and its layout engine of choice, XSLT. Anyway, this means that all methods in ''BlogDB'' will return XML nodes, which happens to be the same format that is returned by the SQL query method.
+
+
+
+
+[Category:ESXX|ESXX - Tutorials - The Ajax Blog]]
