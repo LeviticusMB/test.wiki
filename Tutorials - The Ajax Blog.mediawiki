@@ -40,4 +40,79 @@ Once the directories have been created, open a terminal window/command prompt, '
 
 Top-down or bottom-up? It all depends. In this tutorial, we'll write the database code first. We definitely want to keep the database code separated from the main logic and layout, so we'll make a JavaScript class, ''BlogDB'', that deals with the SQL and database parts. 
 
-In ESXX, the data format of choice is XML. This may sound strange a first, but as you'll see, it fits really well with ESXX's E4X support and its layout engine of choice, XSLT. Anyway, this means that all methods in ''BlogDB'' will return XML nodes, which happens to be the same format that is returned by the SQL query method.
+In ESXX, the data format of choice is XML. This may sound strange a first, but as you'll see, it fits really well with ESXX's E4X support and its layout engine of choice, XSLT. Anyway, this means that many methods in ''BlogDB'' will return XML nodes, which happens to be the same format that is returned by the SQL query method.
+
+In ESXX, communication with external resources is done via the built-in ''URI'' class. Several URI protocols are supported, such as ''file:'', ''http:'' and ''ldap:''. For SQL databases, the URI protocol is ''jdbc:''. ESXX comes with an embedded SQL database called H2, which we'll use in this tutorial.
+
+Time to finally write some code. Open a text editor and create a new file called ''src/BlogDB.js'' with the following content:
+
+<pre>
+function BlogDB(dburi) {
+  this.dbURI = new URI(dburi);
+}
+
+function BlogDB.prototype.checkDB() {
+  return this.dbURI.query("SELECT count(*) AS cnt " +
+			  "FROM information_schema.tables " +
+			  "WHERE table_name = 'POSTS' OR table_name = 'COMMENTS'").entry.cnt == 2;
+}
+
+function BlogDB.prototype.recreateDB() {
+  this.destroyDB();
+  this.createDB();
+}
+
+function BlogDB.prototype.createDB() {
+  this.dbURI.query("create table posts ("
+		   + "id identity not null, "
+		   + "title varchar not null, "
+		   + "body varchar not null, "
+		   + "created timestamp not null, "
+		   + "updated timestamp not null, "
+		   + "primary key (id) "
+		   + ")");
+
+  this.dbURI.query("create table comments ("
+		   + "id identity not null, "
+		   + "post_id int not null, "
+		   + "body varchar not null, "
+		   + "created timestamp not null, "
+		   + "updated timestamp not null, "
+		   + "foreign key (post_id) references posts (id) on delete cascade"
+		   + ")");
+}
+
+function BlogDB.prototype.destroyDB() {
+  this.dbURI.query("drop table posts if exists ");
+  this.dbURI.query("drop table comments if exists");
+}
+</pre>
+
+Now what's all this? 
+
+; function BlogDB(dburi)
+: Let's start with the class constructor. It expects a string as single argument and uses that string to create an ''URI'' object, which is stored as an instance variable, ''dbURI''. This means that if the URI string begins with ''jdbc:'', we now have a connection pool to the specified SQL database.
+
+; function BlogDB.prototype.checkDB()
+: This instance function is used to check if the database tables already exist, by calling the ''query()'' method on the ''URI'' object. The SQL query inspects the special ''information_schema.tables'' table and counts all rows where ''table_name'' is either ''POSTS'' or ''COMMENTS''. If the count is 2 (that is, both tables existed), the ''checkDB()'' returns true.
+
+; function BlogDB.prototype.recreateDB()
+: ''recreateDB'' recreates the database from scratch.
+
+; function BlogDB.prototype.createDB()
+: Using two SQL queries, the database tables are created according to our wish list from the planning section, with the addition of the ''updated'' column, which is might be nice to have too. The ''comments'' table is linked to the ''posts'' table using a foreign key constraint, and we also tell the database to automatically delete all comments for a blog post if the post is deleted.
+
+; function BlogDB.prototype.destroyDB()
+: This function simply deletes the two tables ''posts'' and ''comments''.
+
+One thing is worth explaining more in detail here: In ''checkDB()'', the result of the ''query()'' method might look something like this: 
+
+<pre>
+<result>
+  <entry resultSet="1">
+    <cnt>2</cnt>
+  </entry>
+</result>
+</pre>
+
+This is how SQL result sets are normally returned: as an XML element named ''result'' containing ''entry'' elements which in turn contains elements named from the column names in the SQL query. (Entries from multiple result sets can be separated using the ''resultSet'' attribute.)
