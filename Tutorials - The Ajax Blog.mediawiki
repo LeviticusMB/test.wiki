@@ -41,8 +41,3 @@ Once the directories have been created, open a terminal window/command prompt, '
 Top-down or bottom-up? It all depends. In this tutorial, we'll write the database code first. We definitely want to keep the database code separated from the main logic and layout, so we'll make a JavaScript class, ''BlogDB'', that deals with the SQL and database parts. 
 
 In ESXX, the data format of choice is XML. This may sound strange a first, but as you'll see, it fits really well with ESXX's E4X support and its layout engine of choice, XSLT. Anyway, this means that all methods in ''BlogDB'' will return XML nodes, which happens to be the same format that is returned by the SQL query method.
-
-
-
-
-[Category:ESXX|ESXX - Tutorials - The Ajax Blog]]
