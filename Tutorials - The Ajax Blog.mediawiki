@@ -336,7 +336,7 @@ J:\ajax-blog>
 
 The testing framework of ESXX is not yet finished, which is why I won't spend more time describing it here. It's a target for another tutorial.
 
-==The blog web service==
+==Blog web services==
 
 With the database layer now completed and tested, it's time to move on. We'd like to create a web service API that can be used to manipulate blog posts and comments, an API which we will then use from the AJAX administration UI.
 
@@ -686,3 +686,106 @@ function Blog.prototype.deleteComment(req) {
 </pre>
 
 And that's all there is to the blog and comment web service APIs.
+
+==The administration UI==
+
+Once we have the web services in place, we can now create an administration user interface. When dealing with HTML, the preferred method is to generate the HTML in an XSLT style sheet (a.k.a. "view"). Here's what we need to do:
+
+# Install a request handler for GET requests to ''http://localhost:7777/index.esxx/admin.html''.
+# Specify an XSLT stylesheet that can be triggered by the ''admin.html'' request handler.
+# Define the admin UI view.
+
+Add the following lines to ''public/index.esxx'', inside the ''<handlers>'' element:
+
+<pre>
+    <http method="GET" uri="/admin.html"  handler="blog.renderAdminGUI" />
+    <stylesheet media-type="application/xml" uri="/|/.*\.html$" href="../src/blog.xslt" />
+    <filter handler="blog.setXSLTParams" />
+</pre>
+
+The first line simply adds the ''admin.html'' request handler. 
+
+The second line specifies that requests to the root URI and anything that ends in ''.html'' should trigger the ''src/blog.xslt'' XSLT stylesheet (if the response from the request handler is XML). We include the root URI ''/'' because we'll be using the XSLT stylesheet to render the blog later, but if it was only to be used by the admin UI, the ''uri'' attribute could have been set to just ''/admin.html'' instead.
+
+The third line adds a request filter handler. For convenience, we'll be using a few XSLT stylesheet parameters, which are added by this handler.
+
+Now add the following to ''src/Blog.js'':
+
+<pre>
+function Blog.prototype.setXSLTParams(req, next) {
+  let res = next();
+
+  res.params.scriptURI   = req.scriptURI;
+  res.params.adminURI    = new URI(req.scriptURI, "admin.html");
+  res.params.postsURI    = new URI(req.scriptURI, "posts/");
+  res.params.resourceURI = new URI(req.scriptURI, "..");
+
+  return res;
+}
+
+function Blog.prototype.renderAdminGUI(req) {
+  return <admin/>;
+}
+</pre>
+
+''Blog.prototype.setXSLTParams()'' adds a few parameters to the ''ESXX.Response'' object and ''Blog.prototype.renderAdminGUI()'' simply returns just enough XML to trigger the correct view in the XSLT stylesheet.
+
+===src/blog.xslt===
+
+So let's define a the admin view. Create the file ''src/blog.xslt'' as follows:
+
+<pre>
+<xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
+		xmlns:xs="http://www.w3.org/2001/XMLSchema"
+		xmlns:my="urn:x-my"
+                xmlns="http://www.w3.org/1999/xhtml">
+  <xsl:output
+    doctype-public="-//W3C//DTD XHTML 1.1//EN"
+    doctype-system="http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd"
+    method="xhtml" version="1.0" media-type="text/html" indent="no" />
+
+  <!-- These parameters will be overridden by setXSLTParams() -->
+  <xsl:param name="scriptURI" >/index.esxx/</xsl:param>
+  <xsl:param name="resourceURI" >/</xsl:param>
+  <xsl:param name="adminURI" >/admin.html</xsl:param>
+  <xsl:param name="postsURI" >/posts/</xsl:param>
+
+  <!-- The Admin GUI -->
+  <xsl:template match="/admin">
+    <html>
+      <head>
+	<title>The Ajax Blog: Administration</title>
+	<link rel="stylesheet" type="text/css" 
+	      href="http://extjs.cachefly.net/ext-2.2.1/resources/css/ext-all.css" />
+
+	<script type="text/javascript" 
+		src="http://extjs.cachefly.net/builds/ext-cdn-771.js"></script>
+
+	<!-- Set some global variables for admin-gui.js -->
+	<script type="text/javascript">
+	  var scriptURI    = "<xsl:value-of select='$scriptURI'  />";
+	  var resourceURI  = "<xsl:value-of select='$resourceURI'/>";
+	  var adminURI     = "<xsl:value-of select='$adminURI'   />";
+	  var postsURI     = "<xsl:value-of select='$postsURI'   />";
+	</script>
+	<script type="text/javascript" src="{$resourceURI}js/xml-utils.js"></script>
+	<script type="text/javascript" src="{$resourceURI}js/admin-gui.js"></script>
+      </head>
+
+      <body/>
+    </html>
+  </xsl:template>
+</xsl:stylesheet>
+</pre>
+
+This view will be triggered by the return value from ''Blog.prototype.renderAdminGUI()'' and output a small HTML page. The HTML page loads the EXT-JS framework from their content delivery network, copies the XSLT parameters to a few global JavaScript variables and includes two of our client-side JavaScript files, [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/public/js/xml-utils.js xml-utils.js] and [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/public/js/admin-gui.js admin-gui.js].
+
+Please download these two files and place save them as ''public/js/xml-utils.js'' and ''public/js/admin-gui.js''.
+
+Now, since this is a server-side tutorial and not a client-side one, I won't go into details here. ''public/js/xml-utils.js'' contains a few utility functions used by ''public/js/admin-gui.js'', which is the actual AJAX admin client. Feel free to dig into the code yourself, if you're interested.
+
+Instead, lets boot the admin client by visiting ''http://localhost:7777/index.esxx/admin.html''. If all went well, you're looking at a nice UI that allows you to create, edit and delete posts and comments.
+
+==Presentation==
+
+==Authentication==
