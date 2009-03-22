@@ -9,6 +9,8 @@ So ... From nothing to a working blog in less than 15 minutes, is that really po
 
 Remember this: ESXX can execute JavaScript files direcly from the command line. When invoked this way, ESXX expects the file to contain a ''main()'' function, which will be executed. You can use this while developing to test the code you write. The ''Logger'' object in ''esxx.log'' can be used for logging, or you can use ''java.lang.System.out()'' to write directly to the console.
 
+And one more thing: All files from this tutorial are available in the ESXX distribution, in ''/usr/share/doc/esxx/examples/ajax-blog/'' (Unix) or ''C:\Program Files\ESXX\examples\ajax-blog\'' (English Windows). They are also available online, directly form the [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/ Subversion repository].
+
 ==Preparation==
 
 In order to complete this tutorial, you should have downloaded ESXX. You don't have to install it (simply unpacking the ZIP archive is enough), although it's recommended to do so. The tutorial was created on a Windows computer, but generally speaking, ESXX runs best on Linux, OSX or OpenSolaris. On the other hand, not testing your code using Internet Explorer is hardly an option ...
@@ -577,7 +579,7 @@ Alright, let's finish the rest of the web service handlers:
 function Blog.prototype.getPost(req) {
   let post = this.db.getPost(req.args.post_id);
 
-  if (post.length() == 0) {
+  if (!post || post.length() == 0) {
     return [ESXX.Response.NOT_FOUND, {},
 	    <error>Post {req.args.post_id} not found.</error>];
   }
@@ -646,7 +648,7 @@ function Blog.prototype.addComment(req) {
 function Blog.prototype.getComment(req) {
   let comment = this.db.getComment(req.args.post_id, req.args.comment_id);
 
-  if (comment.length() == 0) {
+  if (!comment || comment.length() == 0) {
     return [ESXX.Response.NOT_FOUND, {},
 	    <error>Comment {req.args.comment_id} to post {req.args.post_id} not found.</error>];
   }
@@ -699,13 +701,13 @@ Add the following lines to ''public/index.esxx'', inside the ''<handlers>'' elem
 
 <pre>
     <http method="GET" uri="/admin.html"  handler="blog.renderAdminGUI" />
-    <stylesheet media-type="application/xml" uri="/|/.*\.html$" href="../src/blog.xslt" />
+    <stylesheet media-type="application/xml" uri="/admin.html" href="../src/blog.xslt" />
     <filter handler="blog.setXSLTParams" />
 </pre>
 
 The first line simply adds the ''admin.html'' request handler. 
 
-The second line specifies that requests to the root URI and anything that ends in ''.html'' should trigger the ''src/blog.xslt'' XSLT stylesheet (if the response from the request handler is XML). We include the root URI ''/'' because we'll be using the XSLT stylesheet to render the blog later, but if it was only to be used by the admin UI, the ''uri'' attribute could have been set to just ''/admin.html'' instead.
+The second line specifies that requests to root ''http://localhost:7777/index.esxx/admin.html''
 
 The third line adds a request filter handler. For convenience, we'll be using a few XSLT stylesheet parameters, which are added by this handler.
 
@@ -790,8 +792,325 @@ Instead, lets boot the admin client by visiting ''http://localhost:7777/index.es
 
 ==Presentation==
 
-We're really close to the end now. So far, we have finished the database layer and the web services API, and we have a really nice AJAX administration client that we can use to add new blog posts. Now, all we need is to present the blog to the world and allow other people to comment.
+We're really close to our goal now. So far, we have finished the database layer and the web services API, and we have a really nice AJAX administration client that we can use to add new blog posts. Now, all we need is to present the blog to the world and allow other people to comment.
+
+If you remember our original wish list, the front page should display a list of blog posts. It should also be possible to view a single blog post with all its comments. And it should be possible to add comments.
+
+To accomplish this, we add the following handlers to ''public/index.esxx'', inside the ''<handlers>'' element:
+
+<pre>
+    <http method="GET"    uri="/"                     handler="blog.renderBlog" />
+    <http method="GET"    uri="/posts/&post_id;.html" handler="blog.renderPost"/>
+    <http method="POST"   uri="/posts/&post_id;.html" handler="blog.postComment"/>
+</pre>
+
+We then add the implementation to ''src/Blog.js'':
+
+<pre>
+function Blog.prototype.renderBlog(req) {
+  // Gimme 10 posts
+  let posts = Blog.fixResponse(req, this.db.listPosts(10), true);
+
+  return <blog>
+           {posts}
+         </blog>;
+}
+
+function Blog.prototype.renderPost(req) {
+  let post = this.db.getPost(req.args.post_id);
+
+  if (!post || post.length() == 0) {
+    return [ESXX.Response.NOT_FOUND, {},
+	    <failure title="Not Found">Post {req.args.post_id} not found.</failure>];
+  }
+
+  let comments = this.db.listComments(req.args.post_id, req.query.limit || 100);
+
+  return <blog-entry>
+           {Blog.fixResponse(req, post, true)}
+           {Blog.fixResponse(req, comments, true)}
+         </blog-entry>;
+}
+
+function Blog.prototype.postComment(req) {
+  if (req.contentType != "application/x-www-form-urlencoded") {
+    return [ESXX.Response.UNSUPPORTED_MEDIA_TYPE, {},
+	    <blog-entry>
+              {Blog.fixResponse(req, this.db.getPost(req.args.post_id), true)}
+	      <error>Comments must be submitted as media-type 'application/x-www-form-urlencoded'.</error>
+	    </blog-entry>
+	   ];
+  }
+
+  if (!req.message.comment) {
+    return [ESXX.Response.UNPROCESSABLE_ENTITY , {},
+	    <blog-entry>
+              {Blog.fixResponse(req, this.db.getPost(req.args.post_id), true)}
+	      <error>Can't add empty comment.</error>
+	    </blog-entry>
+	   ];
+  }
+
+  // XML-encode comment and replace line-breaks with <br/> tags
+  comment = <>{req.message.comment}</>.toXMLString().replace(/\r?\n/g, "<br/>");
+
+  this.db.addComment(req.args.post_id, comment);
+
+  // Ask client to reload page using GET
+  return [ESXX.Response.SEE_OTHER, { Location: req.requestURI.valueOf() }];
+}
+</pre>
+
+That's not a lot of code, but the responses include everything that is to be presented to the user. Go ahead, visit ''http://localhost:7777/index.esxx/'' and ''http://localhost:7777/index.esxx/posts/1.html'' and look for yourself.
+
+''Blog.prototype.postComment()'' accepts data from a normal HTML ''<form>'' element and inserts it as a comment to the specified post.
+
+Now we "just" need to define three views (''<blog>'', ''<blog-entry>'' and ''<failure>''), in order to convert the XML into something that is a little more pleasant to look at. 
+
+I put the word "just" in quotes, because for me, this is the ''really'' hard part! I'm a software developer, not a magician. If you're lucky, you may be able to simply give the XML files to your graphic design team and they'll create the XSLT and CSS for you. If you're not so lucky, you just convert their HTML templates into XSLT. And if you're not lucky at all (like me), steal.
+
+But first, you need to make the XSLT stylesheet trigger not only for the admin UI but also when viewing the blog in a browser. This is easily accomplished by replacing editing the ''<stylesheet>'' element in ''public/index.esxx'' so it looks like this:
+
+<pre>
+    <stylesheet media-type="application/xml" uri="/|/.*\.html$" href="../src/blog.xslt" />
+</pre>
+
+Now, about those views ... Alright, we don't care much for the ''<failure>'' view, so even I can handle that one (add the following to ''src/blog.xslt''):
+
+<pre>
+  <!-- The failure view -->
+  <xsl:template match="/failure">
+    <html>
+      <head>
+        <title><xsl:value-of select="@title" /></title>
+      </head>
+      <body>
+        <h1><xsl:value-of select="@title" /></h1>
+        <p><xsl:value-of select="."/></p>
+      </body>
+    </html>
+  </xsl:template>
+</pre>
+
+As for the rest, I've ripped off a case study by Cameron Moll from the Andy Budd's excellent book [http://www.cssmastery.com/ CSS Mastery]. Here it goes (add to ''src/blog.xslt''):
+
+<pre>
+  <!-- The Blog view -->
+  <xsl:template match="/blog">
+    <html>
+      <head>
+	<title>The Ajax Blog</title>
+	<link rel="stylesheet" type="text/css" href="{$resourceURI}css/main.css" />
+      </head>
+
+      <body>
+        <div id="masthead">
+          <div id="mast-content" class="clearfix">
+            <div id="meta" class="clearfix">
+	      <h1><a href="{$scriptURI}">The Ajax Blog</a></h1>
+	      <p><a href="{$adminURI}">Administration</a></p>
+	    </div>
+	  
+	    <div id="navcontainer">
+	      <ul id="nav">
+		<xsl:for-each select="posts/post[7 >= position()]">
+		  <li>
+		    <span><xsl:number format="I"/></span>
+		    <a href="#p-{id}"><xsl:value-of select="my:truncate(title//text(), 50)" /></a>
+		    <br/>
+		  </li>
+		</xsl:for-each>
+	      </ul>
+	    </div>
+
+	    <div id="ajax-image">
+	      <img src="{$resourceURI}img/ajax.jpg"/>
+	    </div>
+	  </div>
+
+	  <div id="side-image"/>
+	</div>
+
+	<div id="content">
+	  <xsl:apply-templates select="posts/post" />
+	</div>
+	<xsl:call-template name="footer" />
+      </body>
+    </html>
+  </xsl:template>
 
 
+  <!-- The Blog post/comments view -->
+  <xsl:template match="/blog-entry">
+    <html>
+      <head>
+	<title>The Ajax Blog: <xsl:value-of select="post/title"/></title>
+	<link rel="stylesheet" type="text/css" href="{$resourceURI}css/main.css" />
+      </head>
+
+      <body>
+        <div id="masthead">
+          <div id="mast-content" class="clearfix">
+            <div id="meta" class="clearfix">
+	      <h1><a href="{$scriptURI}">The Ajax Blog</a>: <xsl:value-of select="post/title"/></h1>
+	      <p><a href="{$adminURI}">Administration</a></p>
+	    </div>
+	  
+	    <div id="navcontainer">
+	      <ul id="nav">
+		<xsl:for-each select="comments/comment[position() > last() - 7]">
+		  <li>
+		    <span><xsl:number format="I"/></span>
+		    <a href="#c-{id}"><xsl:value-of select="my:truncate(body//text(), 50)"  /></a>
+		    <br/>
+		  </li>
+		</xsl:for-each>
+	      </ul>
+	    </div>
+
+	    <div id="ajax-image">
+	      <img src="{$resourceURI}img/ajax.jpg"/>
+	    </div>
+	  </div>
+
+	  <div id="side-image"/>
+	</div>
+
+	<div id="content">
+	  <xsl:apply-templates select="post" />
+
+	  <xsl:if test="comments/comment">
+	    <h3>Comments</h3>
+	    <xsl:apply-templates select="comments/comment" />
+	  </xsl:if>
+
+	  <xsl:apply-templates select="error" />
+
+	  <h3>Add a new comment</h3>
+	  <form method="POST">
+	    <textarea name="comment" cols="80" rows="7"/>
+	    <br/>
+	    <input type="submit" value="Add comment"/>
+	  </form>
+	</div>
+	<xsl:call-template name="footer" />
+      </body>
+    </html>
+  </xsl:template>
+
+  <!-- The list-of-posts sub-view -->
+  <xsl:template match="post">
+    <div class="post">
+      <h2><a name="p-{id}"><a href="{@href}"><xsl:value-of select="title" /></a></a></h2>
+      <span class="date"><xsl:value-of select="my:date(created)" /> 
+	&#8212; <xsl:value-of select="comments"/> comment<xsl:if test="comments != 1">s</xsl:if>
+      </span>
+      <p><xsl:apply-templates select="body/node()" mode="html-to-xhtml" /></p>
+    </div>
+  </xsl:template>
+
+  <!-- The list-of-comments sub-view -->
+  <xsl:template match="comment">
+    <div class="comment">
+      <p>
+	<a name="c-{id}" class="date"><xsl:value-of select="my:date(created)" /></a><br/>
+	<xsl:apply-templates select="body/node()" mode="html-to-xhtml" />
+      </p>
+    </div>
+  </xsl:template>
+
+  <!-- The error message sub-view -->
+  <xsl:template match="error">
+    <p class="error">Error submitting comment: <xsl:value-of select="text()" /></p>
+  </xsl:template>
+
+  <xsl:template name="footer">
+    <p id="footer" class="clearfix">
+      The layout of this blog is a rip-off of <a href="http://www.cameronmoll.com/">Cameron Moll's</a> 
+      case study <q>Tuscany Luxury Resorts</q> from Andy Budd's excellent book
+      <a href="http://www.cssmastery.com/">CSS Mastery</a>.
+    </p>
+  </xsl:template>
+
+  <!-- Rules to change the namespace of all elements to XHTML and make them lowercase -->
+  <xsl:template match="@*|comment()|processing-instruction()|text()" mode="html-to-xhtml">
+    <xsl:copy>
+      <xsl:apply-templates select="@*|node()" mode="html-to-xhtml"/>
+    </xsl:copy>
+  </xsl:template>
+
+  <xsl:template match="element()" mode="html-to-xhtml">
+    <xsl:element name="{lower-case(local-name())}" namespace="http://www.w3.org/1999/xhtml">
+      <xsl:apply-templates select="@*|node()" mode="html-to-xhtml"/>
+    </xsl:element>
+  </xsl:template>
+
+  <!-- my:truncate truncates a string with horizontal ellipsis, if too long -->
+  <xsl:function name="my:truncate">
+    <xsl:param name="text" />
+    <xsl:param name="max-len" />
+    <xsl:variable name="str" select="normalize-space(string-join($text, ''))" />
+    <xsl:choose>
+      <xsl:when test="string-length($str) >= $max-len">
+	<xsl:value-of select="substring($str, 1, $max-len - 1)" />
+	<xsl:text> &#8230;</xsl:text>
+      </xsl:when>
+      <xsl:otherwise>
+	<xsl:value-of select="$str" />
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:function>
+
+  <!-- my:date formats a date as "Day, Month NNth, YYYY" -->
+  <xsl:function name="my:date">
+    <xsl:param name="date" />
+    <xsl:variable name="dt" select="xs:dateTime(translate($date, ' ', 'T'))" />
+    <xsl:value-of select="format-dateTime($dt, '[FNn], [MNn] [D1o], [Y], [h].[m01] [Pn]', 'en', (), ())" />
+  </xsl:function>
+</pre>
+
+Download the [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/public/css/main.css CSS stylesheet] and the [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/public/img/ajax.jpg AJAX image] and save them as ''public/css/main.css'' and ''public/image/ajax.jpg''.
+
+Revist ''http://localhost:7777/index.esxx/'' and marvel at your incredible dEz1gn ski11z.
 
 ==Authentication==
+
+Before we wrap up this tutorial, there is one thing left: you need to password-protect the admin UI and all web service methods that modifies data. This is easiest done using another HTTP request filter. Add the following lines to ''public/index.esxx'', right next to the existing ''<filter>'' element:
+
+<pre>
+    <!-- Require authentication for /admin.html and anything except GET or HEAD
+         requests to *.html resources -->
+    <filter uri="/admin.html" handler="blog.authenticate" />
+    <filter method="(?!GET|HEAD)" uri="/(?!.*\.html)" handler="blog.authenticate" />
+</pre>
+
+Finally, add the authentication code to ''src/Blog.js'':
+
+<pre>
+function Blog.prototype.authenticate(req, next) {
+  with (JavaImporter(javax.mail.internet.MimeUtility, java.io)) {
+    function b64decode(str) {
+      let is = MimeUtility.decode(StringBufferInputStream(str), "base64");
+      return new BufferedReader(new InputStreamReader(is, "UTF-8")).readLine();
+    }
+  }
+
+  let auth = req.headers.Authorization;
+
+  if (!auth || auth.indexOf("Basic ") != 0) {
+    return [ESXX.Response.UNAUTHORIZED, { "WWW-Authenticate": 'Basic realm="The Ajax Blog"' },
+	    <failure title="Login Failed">Please provide a valid username and password to log in.</failure>];
+  }
+
+  auth = b64decode(auth.replace(/Basic +/, ""));
+
+  if (auth != this.username + ":" + this.password) {
+    return [ESXX.Response.FORBIDDEN, {}, 
+	    <failure title="Login Failed">Invalid username or password.</failure>];
+  }
+
+  return next(req);
+}
+</pre>
+
+That's it! Enjoy your wonderfully new, goodlooking and advanced AJAX blog, and thanks for your time.
