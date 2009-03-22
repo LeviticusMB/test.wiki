@@ -381,6 +381,21 @@ Using ''index.esxx'' file as an example, assume the browser issues a GET request
 
 Named regular expressions are very useful, but they can also be a bitch to type, which is why we use XML entities to define shortcuts so we only have to write the regex once.
 
+In summary, the following HTTP services are defined by ''index.esxx'':
+
+* Posts
+** To list posts, issue a GET request to ''http://localhost:7777/public/index.esxx/posts/''.
+** To add a post, issue a POST request to ''http://localhost:7777/public/index.esxx/posts/''.
+** To fetch post #1, issue a GET request to ''http://localhost:7777/public/index.esxx/posts/1''.
+** To modify post #1, issue a PUT request to ''http://localhost:7777/public/index.esxx/posts/1''.
+** To delete post #1, issue a DELETE request to ''http://localhost:7777/public/index.esxx/posts/1''.
+* Comments
+** To list comments to post #1, issue a GET request to ''http://localhost:7777/public/index.esxx/posts/1/''.
+** To add a comment to post #1, issue a POST request to ''http://localhost:7777/public/index.esxx/posts/1/''.
+** To fetch comment #2 to post #1, issue a GET request to ''http://localhost:7777/public/index.esxx/posts/1/2''.
+** To modify comment #2 to post #1, issue a PUT request to ''http://localhost:7777/public/index.esxx/posts/1/2''.
+** To delete comment #2 to post #1, issue a DELETE request to ''http://localhost:7777/public/index.esxx/posts/1/2''.
+
 ===blog.js===
 
 The ''public/index.esxx'' refers to a file called ''blog.js''. This JavaScript file is used to set up or bootstrap the application environment. Create it directly inside the ''ajax-blog'' directory, with the following content:
@@ -486,27 +501,160 @@ function Blog.getCommentLocation(req, post_id, comment_id, html) {
 Don't worry to much about these helper methods. Instead, open up a web browser and visit ''http://localhost:7777/public/index.esxx/posts/'' and check that your web service is working! You should see something like this in the browser:
 
 <pre>
-<post href="http://localhost:7777/public/index.esxx/posts/1">
-  <id>1</id> 
-  <title>First post</title> 
-  <body>
-    Oh my, this ESXX thing is 
-    <em>really</em> 
-    something! 
-  </body>
-  <created>2009-03-22 17:29:26.701</created> 
-  <updated>2009-03-22 17:29:26.702</updated> 
-  <comments>2</comments> 
-</post>
-<!-- Start ESXX Request Log
+<posts>
+  <post href="http://localhost:7777/public/index.esxx/posts/1">
+    <id>1</id> 
+    <title>First post</title> 
+    <body>
+      Oh my, this ESXX thing is 
+      <em>really</em> 
+      something! 
+    </body>
+    <created>2009-03-22 17:29:26.701</created> 
+    <updated>2009-03-22 17:29:26.702</updated> 
+    <comments>2</comments> 
+  </post>
+</posts>
+<!--Start ESXX Request Log
 End ESXX Request Log--> 
 </pre>
 
-And in the console window where you started ESXX in HTTP server mode, you should be looking at something like this:
+In the console window, where you started ESXX in HTTP server mode, you should be looking at something like this:
 
 <pre>
 J:\>esxx -H 7777
 [INFO] index: Creating Blog database jdbc:h2:Blog
 </pre>
 
-Is't that sweet?
+Isn't that sweet? Let's finish the rest of the web service handlers:
+
+<pre>
+function Blog.prototype.addPost(req) {
+  let title = req.message.title.toString();
+  let body  = req.message.body.toString();
+
+  if (req.contentType != "application/xml") {
+    return [ESXX.Response.UNSUPPORTED_MEDIA_TYPE, {},
+	    <error>Posts must be submitted as 'application/xml'.</error>];
+  }
+
+  if (!title || !body) {
+    return [ESXX.Response.UNPROCESSABLE_ENTITY, {},
+	    <error>Posts must have a non-empty title and body.</error>];
+  }
+
+  let post_id = this.db.addPost(title, body);
+
+  return [ESXX.Response.CREATED, { Location: Blog.getPostLocation(req, post_id, false) }];
+}
+
+function Blog.prototype.getPost(req) {
+  let post = this.db.getPost(req.args.post_id);
+
+  if (post.length() == 0) {
+    return [ESXX.Response.NOT_FOUND, {},
+	    <error>Post {req.args.post_id} not found.</error>];
+  }
+
+  return Blog.fixResponse(req, post, false);
+}
+
+function Blog.prototype.updatePost(req) {
+  if (req.contentType != "application/xml") {
+    return [ESXX.Response.UNSUPPORTED_MEDIA_TYPE, {},
+	    <error>Posts must be submitted as 'application/xml'.</error>];
+  }
+
+  let title = req.message.title.toString();
+  let body  = req.message.body.*.toXMLString();
+
+  if (!title || !body) {
+    return [ESXX.Response.UNPROCESSABLE_ENTITY, {},
+	    <error>Posts must have a non-empty title and body.</error>];
+  }
+
+  if (!this.db.updatePost(req.args.post_id, title, body)) {
+    return [ESXX.Response.NOT_FOUND, {},
+	    <error>Post {req.args.post_id} not found.</error>];
+  }
+
+  return ESXX.Response.NO_CONTENT;
+}
+
+function Blog.prototype.deletePost(req) {
+  if (!this.db.deletePost(req.args.post_id)) {
+    return [ESXX.Response.NOT_FOUND, {},
+	    <error>Post {req.args.post_id} not found.</error>];
+  }
+
+  return ESXX.Response.NO_CONTENT;
+}
+
+
+function Blog.prototype.listComments(req) {
+  let comments = this.db.listComments(req.args.post_id, req.query.limit || 100);
+
+  return Blog.fixResponse(req, comments, false);
+}
+
+function Blog.prototype.addComment(req) {
+  let body = req.message.body.toString();
+
+  if (req.contentType != "application/xml") {
+    return [ESXX.Response.UNSUPPORTED_MEDIA_TYPE, {},
+	    <error>Comments must be submitted as 'application/xml'.</error>];
+  }
+
+  if (!body) {
+    return [ESXX.Response.UNPROCESSABLE_ENTITY, {},
+	    <error>Comments must have a non-empty body.</error>];
+  }
+
+  let comment_id = this.db.addComment(req.args.post_id, body);
+
+  return [ESXX.Response.CREATED, {
+    Location: Blog.getCommentLocation(req, req.args.post_id, comment_id, false)
+  }];
+}
+
+function Blog.prototype.getComment(req) {
+  let comment = this.db.getComment(req.args.post_id, req.args.comment_id);
+
+  if (comment.length() == 0) {
+    return [ESXX.Response.NOT_FOUND, {},
+	    <error>Comment {req.args.comment_id} to post {req.args.post_id} not found.</error>];
+  }
+
+  return Blog.fixResponse(req, comment, false);
+}
+
+function Blog.prototype.updateComment(req) {
+  if (req.contentType != "application/xml") {
+    return [ESXX.Response.UNSUPPORTED_MEDIA_TYPE, {},
+	    <error>Comments must be submitted as 'application/xml'.</error>];
+  }
+
+  let body = req.message.body.*.toXMLString();
+
+  if (!body) {
+    return [ESXX.Response.UNPROCESSABLE_ENTITY, {},
+	    <error>Comments must have a non-empty body.</error>];
+  }
+
+  if (!this.db.updateComment(req.args.post_id, req.args.comment_id, body)) {
+    return [ESXX.Response.NOT_FOUND, {},
+	    <error>Comment {req.args.comment_id} to post {req.args.post_id} not found.</error>];
+  }
+
+  return ESXX.Response.NO_CONTENT;
+}
+
+function Blog.prototype.deleteComment(req) {
+  if (!this.db.deleteComment(req.args.post_id, req.args.comment_id)) {
+    return [ESXX.Response.NOT_FOUND, {},
+	    <error>Comment {req.args.comment_id} to post {req.args.post_id} not found.</error>];
+  }
+
+  return ESXX.Response.NO_CONTENT;
+}
+</pre>
