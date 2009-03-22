@@ -3,9 +3,7 @@ Welcome to The Ajax Blog lunch-break tutorial. It will not take much of your tim
 
 Unlike many other web development tools, ESXX is all about putting the developer in control. ESXX allows you to quickly build advanced, secure web sites and services, but the you are always in charge, not the framework.
 
-So ... Starting with nothing and having a fully working blog in 30 minutes, is that really possible? It is, at least if you cut and paste a bit. 
-
-Bring some take-away food, and let's get started!
+Really, starting with nothing and having a fully working blog within 30 minutes, is that really possible? It is, at least if you cut and paste a bit. So go get some take-away food, and let's get started!
 
 ==Before you begin==
 
