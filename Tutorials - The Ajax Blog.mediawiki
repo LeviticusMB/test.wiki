@@ -32,19 +32,27 @@ Before we start, we need to know what we are going to create, so let's make a wi
 
 ===Directory structure setup===
 
-We also need to plan our project structure. First, create a directory named ''ajax-blog'' and inside, create the directories ''public'', ''src'' and ''test''. Finally, inside the ''public'' directory, create ''css'', ''img'' and ''js''.
+We also need to plan our project structure. First, create a directory named ''ajax-blog'' and inside, create the directories ''public'', ''src'' and ''test''. Finally, inside the ''public'' directory, create ''css'', ''img'' and ''js'', so you end up with this:
 
-* When the code is eventually deployed, we'll map the ''public'' directory to an URL and serve it's content to the world. No secrets should ever be placed here, since anyone can access it.
-* The ''src'' directory will contain the server-side JavaScript and XSLT files for this project.
-* The ''test'' directory will contain test cases, used during development. JavaScript being a dynamic language, testing is just as important in ESXX projects as it is in PHP, Perl or Ruby projects.
+* ajax-blog
+** public
+*** css
+*** img
+*** js
+** src
+** test
 
-Once the directories have been created, open a terminal window/command prompt, ''cd'' into the ''ajax-blog'' directory and start ESXX in HTTP server mode on port 7777 using '''esxx -H 7777'''. ESXX will now serve files from ''ajax-blog'' on HTTP port 7777.
+When the code is eventually deployed, we'll map the ''public'' directory to an URL and serve it's content to the world. No secrets should ever be placed here, since anyone can access it.
+
+The ''src'' directory will contain the server-side JavaScript and XSLT files for this project.
+
+The ''test'' directory will contain test cases, used during development. JavaScript being a dynamic language, testing is just as important in ESXX projects as it is in PHP, Perl or Ruby projects.
 
 ==SQL Database Access==
 
 Top-down or bottom-up? It all depends. In this tutorial, we'll write the database code first; we could just as well have started with the web service API instead.
 
-We definitely want to keep the database code separated from the main logic and layout, so we'll make a JavaScript class, ''BlogDB'', that deals with the SQL and database parts. 
+We definitely want to keep the database code separated from the main logic and layout, so we'll make a JavaScript class, ''BlogDB'', that deals with all the SQL and database parts. 
 
 In ESXX, the data format of choice is XML. This may sound strange a first, but as you'll see, it fits really well with ESXX's E4X support and its layout engine of choice, XSLT. Anyway, this means that many methods in ''BlogDB'' will return XML nodes, which happens to be the same format that is returned by the SQL query method.
 
@@ -310,7 +318,7 @@ That's it! Now get rid of the ''main()'' function, if it's still there. The SQL 
 
 ==Testing==
 
-In reality, when writing code like this, you will probably use a ''main()'' function to test each method from the command line as you write your program. But there is an even better way to verify that the code you write does what you expect it to, and that is to write real, automated tests. Not only will this lead to better code, since a test case tend to check more aspects of a method than ad-hoc code, it will also make it easier for you in the future, when you wish to add new functionality.
+When writing code like this, you will probably use a ''main()'' function to test each method from the command line as you write your program. But there is an even better way to verify that the code you write does what you expect it to, and that is to write real, automated tests. Not only will this lead to better code, since a test case tend to check more aspects of a method than ad-hoc code, it will also make it easier for you in the future, when you wish to add new functionality.
 
 This is why during the development of the ''BlogDB'' class, I also wrote ''test/BlogDB-test.js'', which is available [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/test/BlogDB-test.js here]. Download it and save it as ''test/BlogDB-test.js'', then execute it from the command line using ''esxx-js'' to make sure your ''BlogDB'' implementation is error free.
 
@@ -322,6 +330,10 @@ Running testDB() ... OK
 J:\>
 </pre>
 
+The testing framework of ESXX is not yet finished yet, which is why I won't spend more time describing it here. It's target for another tutorial.
+
 ==Creating a blog web service==
 
 With the database layer now completed and tested, it's time to move on. We'd like to create a web service API that can be used to manipulate blog posts and comments, an API which we will then use from the AJAX administration UI.
+
+First, open a terminal window/command prompt, ''cd'' into the ''ajax-blog'' directory and start ESXX in HTTP server mode on port 7777 using '''esxx -H 7777'''. ESXX will now serve files from ''ajax-blog'' on HTTP port 7777.
