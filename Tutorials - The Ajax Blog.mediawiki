@@ -314,6 +314,14 @@ In reality, when writing code like this, you will probably use a ''main()'' func
 
 This is why during the development of the ''BlogDB'' class, I also wrote ''test/BlogDB-test.js'', which is available [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/test/BlogDB-test.js here]. Download it and save it as ''test/BlogDB-test.js'', then execute it from the command line using ''esxx-js'' to make sure your ''BlogDB'' implementation is error free.
 
+<pre>
+J:\>esxx-js test\BlogDB-test.js
+Running testComments() ... OK
+Running testPosts() ... OK
+Running testDB() ... OK
+J:\>
+</pre>
+
 ==Creating a blog web service==
 
 With the database layer now completed and tested, it's time to move on. We'd like to create a web service API that can be used to manipulate blog posts and comments, an API which we will then use from the AJAX administration UI.
