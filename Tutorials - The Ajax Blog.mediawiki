@@ -1,9 +1,9 @@
 = Tutorials - The Ajax Blog =
 Welcome to The Ajax Blog coffee-break tutorial. It will not take much of your time, but when you're done, you'll have built your own blog engine, complete with commenting,  an advanced AJAX administration UI and authentication, all from scratch and with no code generation or other magic.
 
-Unlike many other web development tools, ESXX is all about control. ESXX allows you to quickly build advanced, secure web sites and services, but the developer is always in charge, not the tool or framework: it's definitely the ''do as I say'' tool.
+Unlike many other web development tools, ESXX is all about control. ESXX allows you to quickly build advanced, secure web sites and services, but the developer is always in charge, not the framework: it's definitely the ''do as I say'' tool.
 
-So ... A blog starting from nothing in less than 15 minutes, is that really possible? It is, at least if you cut and paste a little. Let's get started!
+So ... From nothing to a working blog in less than 15 minutes, is that really possible? It is, at least if you cut and paste a but. Let's get started!
 
 ==Before you begin==
 
@@ -38,7 +38,7 @@ We also need to plan our project structure. First, create a directory named ''aj
 * The ''src'' directory will contain the server-side JavaScript and XSLT files for this project.
 * The ''test'' directory will contain test cases, used during development. JavaScript being a dynamic language, testing is just as important in ESXX projects as it is in PHP, Perl or Ruby projects.
 
-Once the directories have been created, open a terminal window/command prompt, ''cd'' into the ''ajax-blog'' directory and start ESXX in HTTP server mode on port 7777 using '''esxx -H 7777''' (Unix) or '''esxx.bat -H 7777''' (Windows). ESXX will now serve files from ''ajax-blog'' on HTTP port 7777.
+Once the directories have been created, open a terminal window/command prompt, ''cd'' into the ''ajax-blog'' directory and start ESXX in HTTP server mode on port 7777 using '''esxx -H 7777'''. ESXX will now serve files from ''ajax-blog'' on HTTP port 7777.
 
 ==SQL Database Access==
 
@@ -141,6 +141,49 @@ function BlogDB.prototype.addPost(title, body) {
 # The ''URI.prototype.query()'' method can take a second argument containing property values, which can be referred to from the SQL query using the ''{propname}'' syntax; and
 # The result of SQL ''INSERT'' (and ''UPDATE'') statements is a result set containing the number of affected rows and the value of automatically generated keys (''identity'' in this case, which is the value of the ''id'' column).
 # The result when working with XML nodes using E4X in JavaScript is either an XML or an XMLList object. If you want to return ''res.entry.identity'' as a number and not an XML node, it must be converted using ''parseInt()''. E4X does have a few pitfalls, just like JavaScript itself, but once you understand what's going on, E4X is extremely powerful and very easy to use.
+
+At this point, it's definitely time to test the functions you've just written, if you haven't already. Add a ''main()'' function to the file with the following content:
+
+<pre>
+function main() {
+  let db = new BlogDB("jdbc:h2:mem:BlogDB-test");
+  
+  if (!db.checkDB()) {
+    esxx.log.info("Creating Blog Database.");
+    db.createDB();
+  }
+
+  let id = db.addPost("First post", "This is the first blog post.");
+
+  esxx.log.info("Added blog post #" + id);
+
+  esxx.log.info(db.dbURI.query("select * from posts"));
+
+  esxx.log.info("Destroying Blog Database.");
+  db.destroyDB();
+  
+  return 0;
+}
+</pre>
+
+This demonstrates a nifty feature of the H2 database: an in-memory, volatile database named ''BlogDB-test'' can be created by simply using a ''jdbc:h2:mem:BlogDB-test'' URI string. Now execute the ''BlogDB.js'' file using ''esxx-js'':
+
+<pre>
+J:\>esxx-js src\BlogDB.js
+[INFO] BlogDB: Creating Blog Database.
+[INFO] BlogDB: Added blog post #1
+[INFO] BlogDB: <result>
+  <entry resultSet="1">
+    <id>1</id>
+    <title>First post</title>
+    <body>This is the first blog post.</body>
+    <created>2009-03-22 13:23:07.277</created>
+    <updated>2009-03-22 13:23:07.279</updated>
+  </entry>
+</result>
+[INFO] BlogDB: Destroying Blog Database.
+J:\>
+</pre>
 
 A few more methods are needed to complete the blog post API:
 
@@ -263,15 +306,13 @@ function BlogDB.prototype.listComments(post_id, limit) {
 }
 </pre>
 
-That's it! The SQL database access layer is now complete.
+That's it! Now get rid of the ''main()'' function, if it's still there. The SQL database access layer is now complete.
 
 ==Testing==
 
 In reality, when writing code like this, you will probably use a ''main()'' function to test each method from the command line as you write your program. But there is an even better way to verify that the code you write does what you expect it to, and that is to write real, automated tests. Not only will this lead to better code, since a test case tend to check more aspects of a method than ad-hoc code, it will also make it easier for you in the future, when you wish to add new functionality.
 
-This is why during the development of the ''BlogDB'' class, I also wrote ''test/BlogDB-test.js'', which is available [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/test/BlogDB-test.js here]. Download it and save it as ''test/BlogDB-test.js'', then execute it from the command line using ''esxx-js'' or ''esxx-js.bat'' to make sure your ''BlogDB'' implementation is error free.
-
-''BlogDB-test.js'' demonstrates, by the way, a nifty feature of the H2 database: an in-memory, volatile database named ''BlogDB-test'' can be created by simply using a ''jdbc:h2:mem:BlogDB-test'' URI string.
+This is why during the development of the ''BlogDB'' class, I also wrote ''test/BlogDB-test.js'', which is available [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/test/BlogDB-test.js here]. Download it and save it as ''test/BlogDB-test.js'', then execute it from the command line using ''esxx-js'' to make sure your ''BlogDB'' implementation is error free.
 
 ==Creating a blog web service==
 
