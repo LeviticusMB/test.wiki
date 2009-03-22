@@ -58,6 +58,8 @@ In ESXX, the data format of choice is XML. This may sound strange a first, but a
 
 In ESXX, communication with external resources is done via the built-in ''URI'' class. Several URI protocols are supported, such as ''file:'', ''http:'' and ''ldap:''. For SQL databases, the URI protocol is ''jdbc:''. ESXX comes with an embedded SQL database called H2, which we'll use in this tutorial.
 
+===src/BlogDB.js===
+
 Time to finally write some code. Open a text editor and create a new file called ''src/BlogDB.js'' with the following content:
 
 <pre>
@@ -320,6 +322,8 @@ That's it! Now get rid of the ''main()'' function, if it's still there. The SQL 
 
 When writing code like this, you will probably use a ''main()'' function to test each method from the command line as you write your program. But there is an even better way to verify that the code you write does what you expect it to, and that is to write real, automated tests. Not only will this lead to better code, since a test case tend to check more aspects of a method than ad-hoc code, it will also make it easier for you in the future, when you wish to add new functionality.
 
+===test/BlogDB-test.js===
+
 This is why during the development of the ''BlogDB'' class, I also wrote ''test/BlogDB-test.js'', which is available [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/test/BlogDB-test.js here]. Download it and save it as ''test/BlogDB-test.js'', then execute it from the command line using ''esxx-js'' to make sure your ''BlogDB'' implementation is error free.
 
 <pre>
@@ -330,10 +334,63 @@ Running testDB() ... OK
 J:\>
 </pre>
 
-The testing framework of ESXX is not yet finished yet, which is why I won't spend more time describing it here. It's target for another tutorial.
+The testing framework of ESXX is not yet finished, which is why I won't spend more time describing it here. It's a target for another tutorial.
 
 ==Creating a blog web service==
 
 With the database layer now completed and tested, it's time to move on. We'd like to create a web service API that can be used to manipulate blog posts and comments, an API which we will then use from the AJAX administration UI.
 
 First, open a terminal window/command prompt, ''cd'' into the ''ajax-blog'' directory and start ESXX in HTTP server mode on port 7777 using '''esxx -H 7777'''. ESXX will now serve files from ''ajax-blog'' on HTTP port 7777.
+
+===public/index.esxx===
+
+Then create a file named ''index.esxx'' in the ''public'' directory. This XML file defines the ESXX web application:
+
+<pre>
+<!DOCTYPE esxx [
+  <!ENTITY post_id    "(?{post_id}\d+)">
+  <!ENTITY comment_id "(?{comment_id}\d+)">
+]>
+
+<?esxx-include href="../blog.js"?>
+
+<esxx xmlns="http://esxx.org/1.0/">
+  <handlers>
+    <http method="GET"    uri="/posts/"          handler="blog.listPosts"/>
+    <http method="POST"   uri="/posts/"          handler="blog.addPost"/>
+    <http method="GET"    uri="/posts/&post_id;" handler="blog.getPost"/>
+    <http method="PUT"    uri="/posts/&post_id;" handler="blog.updatePost"/>
+    <http method="DELETE" uri="/posts/&post_id;" handler="blog.deletePost"/>
+
+    <http method="GET"    uri="/posts/&post_id;/"             handler="blog.listComments"/>
+    <http method="POST"   uri="/posts/&post_id;/"             handler="blog.addComment"/>
+    <http method="GET"    uri="/posts/&post_id;/&comment_id;" handler="blog.getComment"/>
+    <http method="PUT"    uri="/posts/&post_id;/&comment_id;" handler="blog.updateComment"/>
+    <http method="DELETE" uri="/posts/&post_id;/&comment_id;" handler="blog.deleteComment"/>
+  </handlers>
+</esxx>
+</pre>
+
+The ''.esxx'' file instructs ESXX how to set up the application and maps request handler to JavaScript functions. Let's start from the beginning:
+
+# The '''DOCTYPE''' part is just there so we can define two shortcuts, ''post_id'' and ''comment_id'', which can later be expanded with &post_id; and &comment_id;. In this case, both expand to a named regular expression that matches one or more decimal digits. We'll talk more about this below.
+# The '''<?esxx-include ?>''' PI loads the file ''blog.js'' from the ''ajax-blog'' directory into memory. We'll get back to this file later.
+# Finally, a number of HTTP request '''handlers''' are defined, each having different HTTP verbs or URIs. For each request, ESXX matches these handlers in order, until it finds one that matches. It then invokes the JavaScript function or method. If the matched URI contained a named regular expression, that part of the URI will be made available to the handler. 
+
+Using ''index.esxx'' file as an example, assume the browser issues a GET request to the URI ''http://localhost:7777/public/index.esxx/posts/1/2''. ESXX will then invoke ''blog.getComment(req)'' with an ''ESXX.Request'' object as the ''req'' argument. Because of the named regular expressions in the URI, ''req.args.post_id'' will be set to ''1'' and ''req.args.comment_id'' will be set to ''2''.
+
+Named regular expressions are very useful, but they can also be a bitch to type, which is why we use XML entities to define shortcuts so we only have to write the regex once.
+
+===blog.js===
+
+The ''public/index.esxx'' refers to a file called ''blog.js''. This file JavaScript is used to set up the application environment:
+
+<pre>
+esxx.include("src/Blog.js");
+
+var blog = new Blog("jdbc:h2:Blog", "admin", "admin");
+</pre>
+
+As you can see, it doesn't do much: it includes the file ''src/Blog.js'' (which we'll create in a short while) and creates a global ''Blog'' object called ''blog''. The arguments, if you're curious, are the JDBC URI that specifies what SQL database to use, an admin username and the admin password.
+
+We could have included these lines directly inside ''public/index.esxx'' if we wanted, but as it contains the administrator username and password, we want to keep it away from the ''public'' directory.
