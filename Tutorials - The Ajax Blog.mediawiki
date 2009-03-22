@@ -179,7 +179,7 @@ function main() {
 This demonstrates a nifty feature of the H2 database: an in-memory, volatile database named ''BlogDB-test'' can be created by simply using a ''jdbc:h2:mem:BlogDB-test'' URI string. Now execute the ''BlogDB.js'' file using ''esxx-js'':
 
 <pre>
-J:\>esxx-js src\BlogDB.js
+J:\ajax-blog>esxx-js src\BlogDB.js
 [INFO] BlogDB: Creating Blog Database.
 [INFO] BlogDB: Added blog post #1
 [INFO] BlogDB: <result>
@@ -192,7 +192,7 @@ J:\>esxx-js src\BlogDB.js
   </entry>
 </result>
 [INFO] BlogDB: Destroying Blog Database.
-J:\>
+J:\ajax-blog>
 </pre>
 
 A few more methods are needed to complete the blog post API:
@@ -327,16 +327,16 @@ When writing code like this, you will probably use a ''main()'' function to test
 This is why during the development of the ''BlogDB'' class, I also wrote ''test/BlogDB-test.js'', which is available [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/test/BlogDB-test.js here]. Download it and save it as ''test/BlogDB-test.js'', then execute it from the command line using ''esxx-js'' to make sure your ''BlogDB'' implementation is error free.
 
 <pre>
-J:\>esxx-js test\BlogDB-test.js
+J:\ajax-blog>esxx-js test\BlogDB-test.js
 Running testComments() ... OK
 Running testPosts() ... OK
 Running testDB() ... OK
-J:\>
+J:\ajax-blog>
 </pre>
 
 The testing framework of ESXX is not yet finished, which is why I won't spend more time describing it here. It's a target for another tutorial.
 
-==Creating a blog web service==
+==The blog web service==
 
 With the database layer now completed and tested, it's time to move on. We'd like to create a web service API that can be used to manipulate blog posts and comments, an API which we will then use from the AJAX administration UI.
 
@@ -465,6 +465,7 @@ function Blog.fixResponse(req, xml, html) {
 
     case "post": {
       xml.@href = Blog.getPostLocation(req, xml.id, html);
+      xml.title.* = new XMLList(xml.title.toString());
       xml.body.* = new XMLList(xml.body.toString());
       break;
     }
@@ -522,22 +523,22 @@ End ESXX Request Log-->
 In the console window, where you started ESXX in HTTP server mode, you should be looking at something like this:
 
 <pre>
-J:\public>esxx -H 7777
+J:\ajax-blog\public>esxx -H 7777
 [INFO] index: Creating Blog database jdbc:h2:Blog
 </pre>
 
-Isn't that sweet? Let's finish the rest of the web service handlers:
+Isn't that sweet? Next, we need to be able to add new blog entries:
 
 <pre>
 function Blog.prototype.addPost(req) {
-  let title = req.message.title.toString();
-  let body  = req.message.body.toString();
-
   if (req.contentType != "application/xml") {
     return [ESXX.Response.UNSUPPORTED_MEDIA_TYPE, {},
 	    <error>Posts must be submitted as 'application/xml'.</error>];
   }
-
+  
+  let title = req.message.title.*.toXMLString();
+  let body  = req.message.body.*.toXMLString();
+  
   if (!title || !body) {
     return [ESXX.Response.UNPROCESSABLE_ENTITY, {},
 	    <error>Posts must have a non-empty title and body.</error>];
@@ -548,6 +549,31 @@ function Blog.prototype.addPost(req) {
   return [ESXX.Response.CREATED, { Location: Blog.getPostLocation(req, post_id, false) }];
 }
 
+}
+</pre>
+
+''req.message'' contains the request entity; in this case, we expect it to be an XML document with with tow elements, ''title'' and ''body''. If ''req.contentType'' is ''application/xml'', we '''know''' that req.message is an XML object and well-formed, so we simply XML encode the body and title (using ''toXMLString()''), add it to the database and return an appropriate HTTP response.
+
+When creating web services, it can be handy to use ESXX in command line mode, acting as a web client. For instance, the following program adds a new post to the database using the web service API.
+
+<pre>
+XML.ignoreWhitespace = false;
+
+function main(prog, url) {
+  let ws = new URI(url || "http://localhost:7777/index.esxx/posts/")
+
+  ws.append(<post>
+              <title>A scripted title</title>
+              <body>A <em>scripted</em> <b>XHTML</b> body.</body>
+            </post>);
+
+  return 0;
+}
+</pre>
+
+Alright, let's finish the rest of the web service handlers:
+
+<pre>
 function Blog.prototype.getPost(req) {
   let post = this.db.getPost(req.args.post_id);
 
@@ -565,7 +591,7 @@ function Blog.prototype.updatePost(req) {
 	    <error>Posts must be submitted as 'application/xml'.</error>];
   }
 
-  let title = req.message.title.toString();
+  let title = req.message.title.*.toXMLString();
   let body  = req.message.body.*.toXMLString();
 
   if (!title || !body) {
@@ -598,12 +624,12 @@ function Blog.prototype.listComments(req) {
 }
 
 function Blog.prototype.addComment(req) {
-  let body = req.message.body.toString();
-
   if (req.contentType != "application/xml") {
     return [ESXX.Response.UNSUPPORTED_MEDIA_TYPE, {},
 	    <error>Comments must be submitted as 'application/xml'.</error>];
   }
+
+  let body = req.message.body.*.toXMLString();
 
   if (!body) {
     return [ESXX.Response.UNPROCESSABLE_ENTITY, {},
@@ -658,3 +684,5 @@ function Blog.prototype.deleteComment(req) {
   return ESXX.Response.NO_CONTENT;
 }
 </pre>
+
+And that's all there is to the blog and comment web service APIs.
