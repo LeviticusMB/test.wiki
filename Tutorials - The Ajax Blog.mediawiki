@@ -778,14 +778,20 @@ So let's define a the admin view. Create the file ''src/blog.xslt'' as follows:
 </xsl:stylesheet>
 </pre>
 
-This view will be triggered by the return value from ''Blog.prototype.renderAdminGUI()'' and output a small HTML page. The HTML page loads the EXT-JS framework from their content delivery network, copies the XSLT parameters to a few global JavaScript variables and includes two of our client-side JavaScript files, [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/public/js/xml-utils.js xml-utils.js] and [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/public/js/admin-gui.js admin-gui.js].
+This view will be triggered by the return value from ''Blog.prototype.renderAdminGUI()'' and output a small HTML page. The HTML page loads the EXT-JS framework from their content delivery network, copies the XSLT parameters to a few global JavaScript variables and includes two of our client-side JavaScript files, ''public/js/xml-utils.js'' and ''public/js/admin-gui.js''.
 
-Please download these two files and place save them as ''public/js/xml-utils.js'' and ''public/js/admin-gui.js''.
+===public/js/admin-gui.js and public/js/xml-utils.js===
 
-Now, since this is a server-side tutorial and not a client-side one, I won't go into details here. ''public/js/xml-utils.js'' contains a few utility functions used by ''public/js/admin-gui.js'', which is the actual AJAX admin client. Feel free to dig into the code yourself, if you're interested.
+Please download [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/public/js/admin-gui.js admin-gui.js] and [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/public/js/xml-utils.js xml-utils.js] and save them as ''public/js/xml-utils.js'' and ''public/js/admin-gui.js''.
+
+Now, since this is a server-side tutorial and not a client-side one, I won't go into details here. ''public/js/xml-utils.js'' contains a few utility functions used by ''public/js/admin-gui.js'', which is the actual AJAX admin client. Feel free to dig into the code yourself, if you're interested. (EXT-JS is fantastic, by the way.)
 
 Instead, lets boot the admin client by visiting ''http://localhost:7777/index.esxx/admin.html''. If all went well, you're looking at a nice UI that allows you to create, edit and delete posts and comments.
 
 ==Presentation==
+
+We're really close to the end now. So far, we have finished the database layer and the web services API, and we have a really nice AJAX administration client that we can use to add new blog posts. Now, all we need is to present the blog to the world and allow other people to comment.
+
+
 
 ==Authentication==
