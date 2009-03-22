@@ -118,7 +118,7 @@ Now what's all this?
 : ''recreateDB'' recreates the database from scratch.
 
 ; function BlogDB.prototype.createDB()
-: Using two SQL queries, the database tables are created according to our wish list from the planning section, with the addition of the ''updated'' column, which is might be nice to have too. The ''comments'' table is linked to the ''posts'' table using a foreign key constraint, and we also tell the database to automatically delete all comments for a blog post if the post is deleted.
+: Using two SQL queries, the database tables are created according to our wish list from the planning section, with the addition of the ''updated'' column, which might be nice to have too. The ''comments'' table is linked to the ''posts'' table using a foreign key constraint, and we also tell the database to automatically delete all comments for a blog post if the post is deleted.
 
 ; function BlogDB.prototype.destroyDB()
 : This function simply deletes the two tables ''posts'' and ''comments''.
@@ -373,7 +373,7 @@ Then create a file named ''index.esxx'' in the ''public'' directory. This XML fi
 </esxx>
 </pre>
 
-The ''.esxx'' file instructs ESXX how to set up the application and maps request handler to JavaScript functions. Let's start from the beginning:
+The ''.esxx'' file instructs ESXX how to set up the application and maps requests to JavaScript functions. Let's start from the beginning:
 
 # The '''DOCTYPE''' part is just there so we can define two shortcuts, ''post_id'' and ''comment_id'', which can later be expanded with &post_id; and &comment_id;. In this case, both expand to a named regular expression that matches one or more decimal digits. We'll talk more about this below.
 # The '''<?esxx-include ?>''' PI loads the file ''blog.js'' from the ''ajax-blog'' directory into memory. We'll get back to this file later.
@@ -549,8 +549,6 @@ function Blog.prototype.addPost(req) {
   let post_id = this.db.addPost(title, body);
 
   return [ESXX.Response.CREATED, { Location: Blog.getPostLocation(req, post_id, false) }];
-}
-
 }
 </pre>
 
@@ -1007,7 +1005,7 @@ As for the rest, I've ripped off a case study by Cameron Moll from the Andy Budd
     <div class="post">
       <h2><a name="p-{id}"><a href="{@href}"><xsl:value-of select="title" /></a></a></h2>
       <span class="date"><xsl:value-of select="my:date(created)" /> 
-	&#8212; <xsl:value-of select="comments"/> comment<xsl:if test="comments != 1">s</xsl:if>
+	&amp;#8212; <xsl:value-of select="comments"/> comment<xsl:if test="comments != 1">s</xsl:if>
       </span>
       <p><xsl:apply-templates select="body/node()" mode="html-to-xhtml" /></p>
     </div>
@@ -1057,7 +1055,7 @@ As for the rest, I've ripped off a case study by Cameron Moll from the Andy Budd
     <xsl:choose>
       <xsl:when test="string-length($str) >= $max-len">
 	<xsl:value-of select="substring($str, 1, $max-len - 1)" />
-	<xsl:text> &#8230;</xsl:text>
+	<xsl:text> &amp;#8230;</xsl:text>
       </xsl:when>
       <xsl:otherwise>
 	<xsl:value-of select="$str" />
