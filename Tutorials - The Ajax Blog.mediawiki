@@ -340,7 +340,7 @@ The testing framework of ESXX is not yet finished, which is why I won't spend mo
 
 With the database layer now completed and tested, it's time to move on. We'd like to create a web service API that can be used to manipulate blog posts and comments, an API which we will then use from the AJAX administration UI.
 
-First, open a terminal window/command prompt, ''cd'' into the ''ajax-blog'' directory and start ESXX in HTTP server mode on port 7777 using '''esxx -H 7777'''. ESXX will now serve files from ''ajax-blog'' on HTTP port 7777.
+First, open a terminal window/command prompt, ''cd'' into the ''ajax-blog/public'' directory and start ESXX in HTTP server mode on port 7777 using '''esxx -H 7777'''. ESXX will now serve files from ''public'' on HTTP port 7777.
 
 ===public/index.esxx===
 
@@ -377,24 +377,24 @@ The ''.esxx'' file instructs ESXX how to set up the application and maps request
 # The '''<?esxx-include ?>''' PI loads the file ''blog.js'' from the ''ajax-blog'' directory into memory. We'll get back to this file later.
 # Finally, a number of HTTP request '''handlers''' are defined, each having different HTTP verbs or URIs. For each request, ESXX matches these handlers in order, until it finds one that matches. It then invokes the JavaScript function or method. If the matched URI contained a named regular expression, that part of the URI will be made available to the handler. 
 
-Using ''index.esxx'' file as an example, assume the browser issues a GET request to the URI ''http://localhost:7777/public/index.esxx/posts/1/2''. ESXX will then invoke ''blog.getComment(req)'' with an ''ESXX.Request'' object as the ''req'' argument. Because of the named regular expressions in the URI, ''req.args.post_id'' will be set to ''1'' and ''req.args.comment_id'' will be set to ''2''.
+Using ''index.esxx'' file as an example, assume the browser issues a GET request to the URI ''http://localhost:7777/index.esxx/posts/1/2''. ESXX will then invoke ''blog.getComment(req)'' with an ''ESXX.Request'' object as the ''req'' argument. Because of the named regular expressions in the URI, ''req.args.post_id'' will be set to ''1'' and ''req.args.comment_id'' will be set to ''2''.
 
 Named regular expressions are very useful, but they can also be a bitch to type, which is why we use XML entities to define shortcuts so we only have to write the regex once.
 
 In summary, the following HTTP services are defined by ''index.esxx'':
 
 * Posts
-** To list posts, issue a GET request to ''http://localhost:7777/public/index.esxx/posts/''.
-** To add a post, issue a POST request to ''http://localhost:7777/public/index.esxx/posts/''.
-** To fetch post #1, issue a GET request to ''http://localhost:7777/public/index.esxx/posts/1''.
-** To modify post #1, issue a PUT request to ''http://localhost:7777/public/index.esxx/posts/1''.
-** To delete post #1, issue a DELETE request to ''http://localhost:7777/public/index.esxx/posts/1''.
+** To list posts, issue a GET request to ''http://localhost:7777/index.esxx/posts/''.
+** To add a post, issue a POST request to ''http://localhost:7777/index.esxx/posts/''.
+** To fetch post #1, issue a GET request to ''http://localhost:7777/index.esxx/posts/1''.
+** To modify post #1, issue a PUT request to ''http://localhost:7777/index.esxx/posts/1''.
+** To delete post #1, issue a DELETE request to ''http://localhost:7777/index.esxx/posts/1''.
 * Comments
-** To list comments to post #1, issue a GET request to ''http://localhost:7777/public/index.esxx/posts/1/''.
-** To add a comment to post #1, issue a POST request to ''http://localhost:7777/public/index.esxx/posts/1/''.
-** To fetch comment #2 to post #1, issue a GET request to ''http://localhost:7777/public/index.esxx/posts/1/2''.
-** To modify comment #2 to post #1, issue a PUT request to ''http://localhost:7777/public/index.esxx/posts/1/2''.
-** To delete comment #2 to post #1, issue a DELETE request to ''http://localhost:7777/public/index.esxx/posts/1/2''.
+** To list comments to post #1, issue a GET request to ''http://localhost:7777/index.esxx/posts/1/''.
+** To add a comment to post #1, issue a POST request to ''http://localhost:7777/index.esxx/posts/1/''.
+** To fetch comment #2 to post #1, issue a GET request to ''http://localhost:7777/index.esxx/posts/1/2''.
+** To modify comment #2 to post #1, issue a PUT request to ''http://localhost:7777/index.esxx/posts/1/2''.
+** To delete comment #2 to post #1, issue a DELETE request to ''http://localhost:7777/index.esxx/posts/1/2''.
 
 ===blog.js===
 
@@ -449,7 +449,7 @@ function Blog.prototype.listPosts(req) {
 
 The constructor is nothing special: it just creates a ''BlogDB'' object and, if the database is empty, creates initializes it with a dummy post and two fake comments.
 
-The ''Blog.prototype.listPosts'' is also rather trivial. It's the request handler for URIs that look something like ''http://localhost:7777/public/index.esxx/posts/''. It simply calls ''BlogDB.prototype.listPosts()'', runs the result through ''Blog.fixResponse()'' and returns it. ''Blog.fixResponse()'' is just a helper function that makes the response from the database query a bit more "RESTful". Just add it:
+The ''Blog.prototype.listPosts'' is also rather trivial. It's the request handler for URIs that look something like ''http://localhost:7777/index.esxx/posts/''. It simply calls ''BlogDB.prototype.listPosts()'', runs the result through ''Blog.fixResponse()'' and returns it. ''Blog.fixResponse()'' is just a helper function that makes the response from the database query a bit more "RESTful". Just add it:
 
 <pre>
 function Blog.fixResponse(req, xml, html) {
@@ -498,11 +498,11 @@ function Blog.getCommentLocation(req, post_id, comment_id, html) {
 }
 </pre>
 
-Don't worry to much about these helper methods. Instead, open up a web browser and visit ''http://localhost:7777/public/index.esxx/posts/'' and check that your web service is working! You should see something like this in the browser:
+Don't worry to much about these helper methods. Instead, open up a web browser and visit ''http://localhost:7777/index.esxx/posts/'' and check that your web service is working! You should see something like this in the browser:
 
 <pre>
 <posts>
-  <post href="http://localhost:7777/public/index.esxx/posts/1">
+  <post href="http://localhost:7777/index.esxx/posts/1">
     <id>1</id> 
     <title>First post</title> 
     <body>
@@ -522,7 +522,7 @@ End ESXX Request Log-->
 In the console window, where you started ESXX in HTTP server mode, you should be looking at something like this:
 
 <pre>
-J:\>esxx -H 7777
+J:\public>esxx -H 7777
 [INFO] index: Creating Blog database jdbc:h2:Blog
 </pre>
 
