@@ -1,5 +1,5 @@
 = Tutorials - The Ajax Blog =
-Welcome to The Ajax Blog lunch-break tutorial. It will not take much of your time (around 30-45 minutes, I'd estimate), but when you're done, you'll have built your own blog engine, complete with commenting, an advanced AJAX administration user interface and HTTP authentication, all from scratch and with no code generated what so ever, or any other magic.
+Welcome to The Ajax Blog lunch-break tutorial. It will not take much of your time (around 30-45 minutes, I'd estimate), but when you're done, you'll have built your own blog engine, complete with commenting, an advanced AJAX administration user interface and HTTP authentication, all from scratch and with no generated code or any other magic whatsoever.
 
 Unlike many other web development tools, ESXX is all about putting the developer in control. ESXX allows you to quickly build advanced, secure web sites and services, but the you are always in charge, not the framework.
 
