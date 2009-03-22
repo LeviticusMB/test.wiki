@@ -1,9 +1,11 @@
 = Tutorials - The Ajax Blog =
-Welcome to The Ajax Blog coffee-break tutorial. It will not take much of your time, but when you're done, you'll have built your own blog engine, complete with commenting, an advanced AJAX administration user interface and HTTP authentication, all from scratch and with no code generated what so ever, or any other magic.
+Welcome to The Ajax Blog lunch-break tutorial. It will not take much of your time (around 30-45 minutes, I'd estimate), but when you're done, you'll have built your own blog engine, complete with commenting, an advanced AJAX administration user interface and HTTP authentication, all from scratch and with no code generated what so ever, or any other magic.
 
 Unlike many other web development tools, ESXX is all about putting the developer in control. ESXX allows you to quickly build advanced, secure web sites and services, but the you are always in charge, not the framework.
 
-So ... Startign from nothing and having a working blog in less than 15 minutes, is that really possible? It is, at least if you cut and paste a bit. Let's get started!
+So ... Starting with nothing and having a fully working blog in 30 minutes, is that really possible? It is, at least if you cut and paste a bit. 
+
+Bring some take-away food, and let's get started!
 
 ==Before you begin==
 
@@ -1115,4 +1117,4 @@ function Blog.prototype.authenticate(req, next) {
 }
 </pre>
 
-That's it! Enjoy your wonderfully new, goodlooking and advanced AJAX blog, and I hope you enjoyed your coffee!
+That's it! Enjoy your wonderfully new, goodlooking and advanced AJAX blog, and I hope you enjoyed your lunch!
