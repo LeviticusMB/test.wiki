@@ -1,21 +1,25 @@
 = Tutorials - The Ajax Blog =
-Welcome to The Ajax Blog lunch-break tutorial. It will not take much of your time (around 30-45 minutes, I'd estimate), but when you're done, you'll have built your own blog engine, complete with commenting, an advanced AJAX administration user interface and HTTP authentication, all from scratch and with no generated code or any other magic whatsoever.
+Welcome to The Ajax Blog lunch-break tutorial!
 
-Screenshots: [http://esxx.org/gfx/ajax-blog/TheAjaxBlog-Front.jpg Front page], [http://esxx.org/gfx/ajax-blog/TheAjaxBlog-Post.jpg blog post] and the [http://esxx.org/gfx/ajax-blog/TheAjaxBlog-AdminUI.jpg admin UI].
+During the next 30-45 minutes, you will build your own database-driven blog engine, complete with a [http://esxx.org/gfx/ajax-blog/TheAjaxBlog-Front.jpg stylish layout], [http://esxx.org/gfx/ajax-blog/TheAjaxBlog-Post.jpg user feedback forms] and an advanced  [http://esxx.org/gfx/ajax-blog/TheAjaxBlog-AdminUI.jpg AJAX administration user interface]. Everything will be built from scratch, without generated code or any other magic whatsoever.
 
-Unlike many other web development tools, ESXX is all about putting the developer in control. ESXX allows you to quickly build advanced, secure web sites and services, but the you are always in charge, not the framework.
+Unlike many other web development tools, ESXX does not dictate how you build sites or web applications. It does allow you to quickly build advanced, secure web sites and services, and it does encourage you to use its unparalleled XML processing capabilities and XSLT template engine, but almost every part of ESXX is optional.
 
-Really, starting with nothing and having a fully working blog within 30 minutes, is that really possible? It is, at least if you cut and paste a bit. So go get some take-away food, and let's get started!
+You, as a developer, are always in charge, not the framework.
+
+But honestly, starting with nothing but ESXX, a text editor and a web browser, and having a fully working blog within 30 minutes, is that really possible? It is, at least if you cut and paste a bit. So bring some take-away food, and let's get started!
 
 ==Before you begin==
 
-Remember this: ESXX can execute JavaScript files direcly from the command line. When invoked this way, ESXX expects the file to contain a ''main()'' function, which will be executed. You can use this while developing, to test the code you write. The ''Logger'' object in ''esxx.log'' can be used for logging, or you can use ''java.lang.System.out()'' to write directly to the console.
+All files from this tutorial are available in the ESXX distribution, in ''/usr/share/doc/esxx/examples/ajax-blog/'' (Unix) or ''C:\Program Files\ESXX\examples\ajax-blog\'' (English Windows). They are also available online, directly from the [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/ Subversion repository].
 
-And one more thing: All files from this tutorial are available in the ESXX distribution, in ''/usr/share/doc/esxx/examples/ajax-blog/'' (Unix) or ''C:\Program Files\ESXX\examples\ajax-blog\'' (English Windows). They are also available online, directly form the [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/ Subversion repository].
+And one more thing: ESXX can execute JavaScript files directly from the command line. When invoked this way, ESXX expects the file to contain a ''main()'' function, which will be executed. You can use this while developing, to test the code you write. The ''Logger'' object in ''esxx.log'' or the ''ESXX.Request'' object can be used for logging, or you can use ''java.lang.System.out()'' to write directly to the console.
+
+The [[The runtime|Runtime reference]] and [[Applications|Creating ESXX applications]] wiki sections might be useful as a reference during this tutorial.
 
 ==Preparation==
 
-In order to complete this tutorial, you should have downloaded ESXX. You don't have to install it (simply unpacking the ZIP archive is enough), although it's recommended to do so. The tutorial was created on a Windows computer, but generally speaking, ESXX runs best on Linux, OSX or OpenSolaris. On the other hand, not testing your code using Internet Explorer is hardly an option, so in any case, access to a Windows computer or virtual machine is a must when you write your own programs.
+In order to complete this tutorial, you should have downloaded ESXX. You don't have to install it (simply unpacking the ZIP archive is enough), although it's recommended to do so. The tutorial was created on a Windows computer, but generally speaking, ESXX runs best on Linux, OSX or OpenSolaris. On the other hand, not testing your code using Internet Explorer is hardly an option, so in any case, access to a Windows computer or virtual machine is a must when you write your own programs. For this tutorial, though, any OS will do.
 
 ===Planning===
 
@@ -29,14 +33,14 @@ Before we start, we need to know what we are going to create, so let's make a wi
 * The owner should be able to
 ** Add new posts.
 ** Edit posts.
-** Delete posts.
+** Delete posts. Deleting a post should delete all its comments as well.
 ** Edit/censor comments.
 ** Delete comments.
 * Blog posts and comments must allow (X)HTML formatting and should be stored in an SQL database. We must never store invalid XML in the database.
 
 ===Directory structure setup===
 
-We also need to plan our project structure. First, create a directory named ''ajax-blog'' and inside, create the directories ''public'', ''src'' and ''test''. Finally, inside the ''public'' directory, create ''css'', ''img'' and ''js'', so you end up with this hierarchy:
+We also need to decide our filesystem structure. First, create a directory named ''ajax-blog'' and inside, create the directories ''public'', ''src'' and ''test''. Finally, inside the ''public'' directory, create ''css'', ''img'' and ''js'', so that you end up with this hierarchy:
 
 * ajax-blog
 ** public
@@ -46,21 +50,21 @@ We also need to plan our project structure. First, create a directory named ''aj
 ** src
 ** test
 
-When the code is eventually deployed live, we'll map the ''public'' directory to an URL and serve its content to the world. No secrets should ever be placed here, since anyone can access it.
+When the code is eventually deployed live, we'll map the ''public'' directory to a public URL and serve its content to the world. No secrets should ever be placed here, since anyone with a browser may access it.
 
 The ''src'' directory will contain the server-side JavaScript and XSLT files for this project.
 
-The ''test'' directory will contain test cases, used during development. JavaScript being a dynamic language implies that testing is just as important in ESXX projects as it is in PHP, Perl or Ruby projects.
+The ''test'' directory will contain test cases, used during development. JavaScript, being a dynamic language, implies that testing is just as important as it is in PHP, Perl or Ruby projects.
 
 ==SQL Database Access==
 
 Top-down or bottom-up? It all depends. In this tutorial, we'll write the database code first, but we could just as well have started with the web service API instead.
 
-We definitely want to keep the database code separated from the main logic and layout, so we'll make a JavaScript class, ''BlogDB'', that deals with all the SQL and database parts. 
+ESXX is not PHP, so we definitely want to keep the database code, main logic and presentation/layout separated from each other. For this reason, we'll create a JavaScript class, ''BlogDB'', that deals with all the SQL and database parts. 
 
-In ESXX, the data format of choice is XML. This may sound strange a first, but as you'll see, it fits really well with ESXX's E4X support and its layout engine of choice, XSLT 2.0. Anyway, this means that many methods in ''BlogDB'' will return XML nodes, which happens to be the same format that is returned by the SQL query method ESXX provides.
+The data format of choice in ESXX is XML. This may sound strange a first, but as you'll see, it fits really well with ESXX's [https://developer.mozilla.org/en/Core_JavaScript_1.5_Guide/Processing_XML_with_E4X E4X] support and its layout engine of choice, [http://en.wikipedia.org/wiki/XSLT XSLT 2.0]. Anyway, this means that many methods in ''BlogDB'' will return XML nodes, which happens to be the same format that is returned by the SQL query method ESXX provides.
 
-In ESXX, communication with external resources is done via the built-in ''URI'' class. Several URI protocols are supported, such as ''file:'', ''http:'' and ''ldap:''. For SQL databases, the URI protocol is ''jdbc:''. ESXX also comes with an embedded SQL database called [http://www.h2database.com/ H2], which we'll use in this tutorial.
+Communication with external resources is done via the built-in ''URI'' class. Several URI protocols are supported, such as ''file:'', ''http:'' and ''ldap:''. For SQL databases, the URI protocol is ''jdbc:''. ESXX also comes with an embedded SQL database called [http://www.h2database.com/ H2], which we'll use in this tutorial.
 
 ===src/BlogDB.js===
 
@@ -75,11 +79,6 @@ function BlogDB.prototype.checkDB() {
   return this.dbURI.query("SELECT count(*) AS cnt " +
 			  "FROM information_schema.tables " +
 			  "WHERE table_name = 'POSTS' OR table_name = 'COMMENTS'").entry.cnt == 2;
-}
-
-function BlogDB.prototype.recreateDB() {
-  this.destroyDB();
-  this.createDB();
 }
 
 function BlogDB.prototype.createDB() {
@@ -106,6 +105,11 @@ function BlogDB.prototype.destroyDB() {
   this.dbURI.query("drop table posts if exists ");
   this.dbURI.query("drop table comments if exists");
 }
+
+function BlogDB.prototype.recreateDB() {
+  this.destroyDB();
+  this.createDB();
+}
 </pre>
 
 Now what's all this? 
@@ -116,14 +120,14 @@ Now what's all this?
 ; function BlogDB.prototype.checkDB()
 : This instance function is used to check if the database tables already exist, by calling the ''query()'' method on the ''URI'' object. The SQL query inspects the special ''information_schema.tables'' table and counts all rows where ''table_name'' is either ''POSTS'' or ''COMMENTS''. If the count is 2 (that is, both tables exist), ''checkDB()'' returns true.
 
-; function BlogDB.prototype.recreateDB()
-: ''recreateDB'' recreates the database from scratch.
-
 ; function BlogDB.prototype.createDB()
 : Using two SQL queries, the database tables are created according to our wish list from the planning section, with the addition of the ''updated'' column, which might be nice to have too. The ''comments'' table is linked to the ''posts'' table using a foreign key constraint, and we also tell the database to automatically delete all comments for a blog post if the post is deleted.
 
 ; function BlogDB.prototype.destroyDB()
 : This function simply deletes the two tables ''posts'' and ''comments''.
+
+; function BlogDB.prototype.recreateDB()
+: ''recreateDB'' recreates the database from scratch.
 
 One thing is worth explaining more in detail here: In ''checkDB()'', the result of the ''URI.prototype.query()'' method might look something like this: 
 
@@ -199,6 +203,8 @@ J:\ajax-blog>esxx-js src\BlogDB.js
 J:\ajax-blog>
 </pre>
 
+Phew, it looks like it's working. Notice how the ''<entry>'' element is populated with sub-elements named after the ''posts'' table's column names.
+
 A few more methods are needed to complete the blog post API:
 
 <pre>
@@ -268,9 +274,9 @@ while ''BlogDB.prototype.listPosts()'' returns a list of ''post'' elements, like
 </posts>
 </pre>
 
-''BlogDB.prototype.updatePost()'' and ''BlogDB.prototype.deletePost()'' returns a boolean value, indicating if the number of updated rows in the database matched the expected count.
+''BlogDB.prototype.updatePost()'' and ''BlogDB.prototype.deletePost()'' return a boolean value, indicating if the number of updated rows in the database matched the expected count.
 
-Let's complete the ''BlogDB'' class by adding the methods that deal with comments:
+Let's complete the ''BlogDB'' class by adding the methods that deal with user comments:
 
 <pre>
 function BlogDB.prototype.addComment(post_id, body) {
@@ -324,7 +330,7 @@ That's it! Now get rid of the ''main()'' function, if it's still there. The SQL 
 
 ==Testing==
 
-When writing code like this, you will probably use a ''main()'' function to test each method from the command line as you write your program. But there is an even better way to verify that the code you write does what you expect it to, and that is to write real, automated tests. Not only will this lead to better code, since a test case tend to check more aspects of a method than ad-hoc code, it will also make it easier for you in the future, when you wish to add new functionality.
+When writing code like this, you will probably use a ''main()'' function to test each method from the command line as you write your program. But there is an even better way to verify that the code you write does what you expect it to, and that is to write real, automated tests. Not only will this lead to better code (since a test case tend to check more aspects of a class than ad-hoc code), it will also make it easier for you in the future, when you add new functionality or otherwise improve your code.
 
 ===test/BlogDB-test.js===
 
@@ -348,7 +354,7 @@ First, open a terminal window/command prompt, ''cd'' into the ''ajax-blog/public
 
 ===public/index.esxx===
 
-Then create a file named ''index.esxx'' in the ''public'' directory. This XML file defines the ESXX web application:
+Then create a file named ''public/index.esxx''. This XML file defines the ESXX web application:
 
 <pre>
 <!DOCTYPE esxx [
@@ -375,15 +381,15 @@ Then create a file named ''index.esxx'' in the ''public'' directory. This XML fi
 </esxx>
 </pre>
 
-The ''.esxx'' file instructs ESXX how to set up the application and maps requests to JavaScript functions. Let's start from the beginning:
+The ''.esxx'' file instructs ESXX how to set up the application and how HTTP requests should map to JavaScript functions. Let's start from the beginning:
 
 # The '''DOCTYPE''' part is just there so we can define two shortcuts, ''post_id'' and ''comment_id'', which can later be expanded with &post_id; and &comment_id;. In this case, both expand to a named regular expression that matches one or more decimal digits. We'll talk more about this below.
 # The '''<?esxx-include ?>''' PI loads the file ''blog.js'' from the ''ajax-blog'' directory into memory. We'll get back to this file later.
-# Finally, a number of HTTP request '''handlers''' are defined, each having different HTTP verbs or URIs. For each request, ESXX matches these handlers in order, until it finds one that matches. It then invokes the JavaScript function or method. If the matched URI contained a named regular expression, that part of the URI will be made available to the handler. 
+# Finally, a number of HTTP request '''handlers''' are defined, each having different HTTP verbs or URIs. For each request, ESXX matches these handlers in order (but very quickly, using a state machine), until it finds one that matches. It then invokes the JavaScript function or method specified by the ''handler'' attribute. If the matched URI contained a named regular expression, that part of the URI will be also made available to the handler. 
 
 Using the ''index.esxx'' file as an example, assume the browser issues a GET request to the URI ''http://localhost:7777/index.esxx/posts/1/2''. ESXX will then invoke ''blog.getComment(req)'' with an ''ESXX.Request'' object as the ''req'' argument. Because of the named regular expressions in the URI, ''req.args.post_id'' will be set to ''1'' and ''req.args.comment_id'' will be set to ''2''.
 
-Named regular expressions are very useful, but they can also be a bitch to type, which is why we use XML entities to define shortcuts so we only have to write the regex once.
+Named regular expressions are very useful, but they can also be a bitch to type, which is why we use XML entities to define shortcuts, so we only have to write the regex once.
 
 In summary, the following HTTP services are defined by ''index.esxx'':
 
@@ -402,7 +408,7 @@ In summary, the following HTTP services are defined by ''index.esxx'':
 
 ===blog.js===
 
-The ''public/index.esxx'' refers to a file called ''blog.js''. This JavaScript file is used to set up or bootstrap the application environment. Create it directly inside the ''ajax-blog'' directory, with the following content:
+The ''public/index.esxx'' references a file called ''blog.js''. This JavaScript file is used to set up or bootstrap the application environment. Create it directly inside the ''ajax-blog'' directory, with the following content:
 
 <pre>
 esxx.include("src/Blog.js");
@@ -413,7 +419,7 @@ XML.prettyPrinting   = false;
 var blog = new Blog("jdbc:h2:Blog", "admin", "admin");
 </pre>
 
-As you can see, it doesn't do much: it includes the file ''src/Blog.js'' (which we'll create in a moment), turns off E4X' magic XML formatting (important, since we'll be working with XHTML data, where whitespace has meaning) and creates a global ''Blog'' object called ''blog''. The arguments, if you're curious, are the JDBC URI that specifies what SQL database to use, an admin username and the admin password.
+As you can see, it doesn't do much: it imports the class ''Blog'' from ''src/Blog.js'' (which we'll create in a moment), turns off E4X' magic XML formatting (which is important, since we'll be working with XHTML data where whitespace has meaning) and creates a global object called ''blog''. The arguments, if you're curious, are the JDBC URI that specifies what SQL database to use, an admin username and the admin password.
 
 We ''could'' have included these lines directly inside ''public/index.esxx'' if we wanted, but as they contain the administrator username and password, we want to keep it away from the ''public'' directory.
 
@@ -453,7 +459,7 @@ function Blog.prototype.listPosts(req) {
 
 The constructor is nothing special: it just creates a ''BlogDB'' object and, if the database is empty, creates initializes it with a dummy post and two fake comments.
 
-''Blog.prototype.listPosts()'' is also rather trivial. This method is the request handler for URIs that look something like ''http://localhost:7777/index.esxx/posts/''. It simply calls ''BlogDB.prototype.listPosts()'', runs the result through ''Blog.fixResponse()'' and returns it. ''Blog.fixResponse()'' is a helper function that makes the response from the database query a bit more "RESTful". Just add it:
+''Blog.prototype.listPosts()'' is also rather trivial. This method is the request handler for URIs that look something like ''http://localhost:7777/index.esxx/posts/''. It simply calls ''BlogDB.prototype.listPosts()'', runs the result through ''Blog.fixResponse()'' and returns it. ''Blog.fixResponse()'' is a helper function that makes the response from the database query a bit more "RESTful". Just add it to ''src/Blog.js'':
 
 <pre>
 function Blog.fixResponse(req, xml, html) {
@@ -531,7 +537,7 @@ J:\ajax-blog\public>esxx -H 7777
 [INFO] index: Creating Blog database jdbc:h2:Blog
 </pre>
 
-Isn't that sweet? Now we need to be able to add new blog entries:
+Isn't that sweet? Next, we need to be able to add new blog entries:
 
 <pre>
 function Blog.prototype.addPost(req) {
@@ -554,9 +560,9 @@ function Blog.prototype.addPost(req) {
 }
 </pre>
 
-''req.message'' contains the request entity; in this case, we expect it to be an XML document with with (at least) two elements, ''title'' and ''body''. If ''req.contentType'' is ''application/xml'', we '''know''' that req.message is an XML object and well-formed, so we simply XML encode the body and title (using ''toXMLString()''), add it to the database and return an appropriate HTTP response.
+''req.message'' contains the request entity; in this case, we expect it to be an XML document with with (at least) two elements, ''title'' and ''body''. If ''req.contentType'' is ''application/xml'', we '''know''' that req.message is an XML object and well-formed, so we simply XML-encode the body and title (using ''toXMLString()'' on the child nodes), add it to the database and return an appropriate HTTP response.
 
-When creating web services, it can be handy to use ESXX in command line mode, acting as a web client. For instance, the following program adds a new post to the database using the web service API.
+When creating web services like this, it can be handy to use ESXX in command line mode, acting as a web client. For instance, the following tiny program adds a new post to the database using the web service API we just wrote:
 
 <pre>
 XML.ignoreWhitespace = false;
@@ -573,7 +579,7 @@ function main(prog, url) {
 }
 </pre>
 
-Alright, let's finish the rest of the web service handlers:
+Alright, let's complete the rest of the handlers:
 
 <pre>
 function Blog.prototype.getPost(req) {
@@ -691,7 +697,7 @@ And that's all there is to the blog and comment web service APIs.
 
 ==The administration UI==
 
-Once we have the web services in place, we can now create an administration user interface. When dealing with HTML, the preferred method is to generate the HTML in an XSLT style sheet (a.k.a. "view"). Here's what we need to do:
+Once we have the web services in place, we can now create an administration user interface. When dealing with web browser clients, the preferred method is to generate the HTML in an XSLT style sheet (a.k.a. "view"). Here's what we need to do:
 
 # Install a request handler for GET requests to ''http://localhost:7777/index.esxx/admin.html''.
 # Specify an XSLT stylesheet that can be triggered by the ''/admin.html'' request handler.
@@ -709,7 +715,7 @@ The first line simply adds the ''admin.html'' request handler.
 
 The second line specifies that XML responses from ''http://localhost:7777/index.esxx/admin.html'' should be processed using the ''src/blog.xslt'' stylesheet.
 
-The third line adds a request filter handler. For convenience, we'll be using a few XSLT stylesheet parameters, which are added by this handler.
+The third line adds a request filter handler. For convenience, we'll be using a few XSLT stylesheet parameters, which will be set by this handler.
 
 Now add the following to ''src/Blog.js'':
 
@@ -730,11 +736,11 @@ function Blog.prototype.renderAdminGUI(req) {
 }
 </pre>
 
-''Blog.prototype.setXSLTParams()'' adds a few parameters to the ''ESXX.Response'' object and ''Blog.prototype.renderAdminGUI()'' simply returns just enough XML to trigger the correct view in the XSLT stylesheet.
+''Blog.prototype.setXSLTParams()'' adds the parameters to the ''ESXX.Response'' object and ''Blog.prototype.renderAdminGUI()'' simply returns just enough XML to trigger the correct view in the XSLT stylesheet.
 
 ===src/blog.xslt===
 
-So let's define a the admin view. Create the file ''src/blog.xslt'' as follows:
+So let's define a the admin view. Create the ''src/blog.xslt'' file as follows:
 
 <pre>
 <xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
@@ -780,19 +786,19 @@ So let's define a the admin view. Create the file ''src/blog.xslt'' as follows:
 </xsl:stylesheet>
 </pre>
 
-This view will be triggered by the return value from ''Blog.prototype.renderAdminGUI()'' and output a small HTML page. The HTML page loads the EXT-JS framework from the content delivery network, copies the XSLT parameters into a few global JavaScript variables and includes our two client-side JavaScript files, ''public/js/xml-utils.js'' and ''public/js/admin-gui.js''.
+This view will be triggered by the return value from ''Blog.prototype.renderAdminGUI()'' and output a small HTML page. The HTML page loads the EXT-JS framework from a content delivery network, copies the XSLT parameters into a few global JavaScript variables and includes our two client-side JavaScript files, ''public/js/xml-utils.js'' and ''public/js/admin-gui.js''.
 
 ===public/js/admin-gui.js and public/js/xml-utils.js===
 
 Please download [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/public/js/admin-gui.js admin-gui.js] and [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/public/js/xml-utils.js xml-utils.js] and save them as ''public/js/admin-gui.js'' and ''public/js/xml-utils.js''.
 
-Now, since this is a server-side tutorial and not a client-side one, I won't go into details here. ''public/js/xml-utils.js'' contains a few utility functions used by ''public/js/admin-gui.js'', which is the actual AJAX admin client. Feel free to dig into the code yourself, if you're interested. (EXT-JS is fantastic, by the way.)
+Now, since this is a server-side tutorial and not a client-side one, I won't go into much detail here. ''public/js/xml-utils.js'' contains a few utility functions used by ''public/js/admin-gui.js'', which is the actual AJAX admin client. Feel free to dig into the code yourself, if you're interested &mdash; it's just a few pages of plain client-side JavaScript code. (EXT-JS is fantastic, by the way.)
 
-Instead, lets boot the admin client by visiting ''http://localhost:7777/index.esxx/admin.html''. If all went well, you're looking at a nice UI that allows you to create, edit and delete posts and comments.
+Instead, let's boot the admin client by visiting ''http://localhost:7777/index.esxx/admin.html''. If all went well, you're looking at a nice web UI, which allows you to create, edit and delete posts and comments.
 
 ==Presentation==
 
-We're really close to our final goal now. So far, we have finished the database layer and the web services API, and we have a really nice AJAX administration client that we can use to add new blog posts. Now, all we need is to present the blog to the world and allow other people to comment.
+We're getting close to our final goal now. So far, we have finished the database layer and the web services API, and we have a really nice AJAX administration client that we can use to add new blog posts. Now, all we need is to present the blog to the world and allow other people to comment.
 
 If you remember our original wish list, the front page should display a list of blog posts. It should also be possible to view a single blog post with all its comments. And it should be possible to add comments.
 
@@ -867,7 +873,7 @@ That's not a lot of code, but the responses include everything that is to be pre
 
 Now we "only" need to define three views (''<blog>'', ''<blog-entry>'' and ''<failure>''), in order to convert the XML into something that is a little more pleasant for normal human beings to look at. 
 
-I put the word "only" in quotes, because for me, this is the ''really'' hard part! I'm a software developer, not a magician. If you're lucky, you may be able to simply give examples of the XML responses to your graphic design team and they'll create the XSLT and CSS files for you. If you're not so lucky, but still very lucky, you just convert their HTML templates into XSLT. And if you're not lucky at all &mdash; steal.
+I put the word "only" in quotes, because for me, this is the ''really'' hard part! I'm a software developer, not a magician. If you're lucky, you may be able to simply give examples of the XML responses to your graphic design team and they'll create the XSLT and CSS files for you. If you're almost as lucky, you just convert their HTML templates into XSLT yourself. If not &mdash; steal.
 
 But first, you need to make the XSLT stylesheet trigger not only for the admin UI but also when viewing the blog in a browser. This is easily accomplished by editing the ''<stylesheet>'' element in ''public/index.esxx'' so it looks like this:
 
@@ -875,7 +881,7 @@ But first, you need to make the XSLT stylesheet trigger not only for the admin U
     <stylesheet media-type="application/xml" uri="/|/.*\.html$" href="../src/blog.xslt" />
 </pre>
 
-The modified ''uri'' attribute will make ESXX invoke the stylesheet for all URI's that ends with ''.html'', plus the empty URI.
+The modified ''uri'' attribute will make ESXX invoke the stylesheet for all URI's that ends with ''.html'', plus the root URI.
 
 Now, about those views ... 
 
@@ -896,7 +902,7 @@ Alright, we don't care much for the ''<failure>'' view, so even I can handle tha
   </xsl:template>
 </pre>
 
-As for the rest, I've ripped off a case study by Cameron Moll from the Andy Budd's excellent book [http://www.cssmastery.com/ CSS Mastery]. Here it goes (add to ''src/blog.xslt''):
+As for the rest, I've basically ripped off a case study by Cameron Moll from the Andy Budd's excellent book [http://www.cssmastery.com/ CSS Mastery]. Here it goes (add to ''src/blog.xslt''):
 
 <pre>
   <!-- The Blog view -->
@@ -1075,7 +1081,7 @@ As for the rest, I've ripped off a case study by Cameron Moll from the Andy Budd
 
 Finally, download the [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/public/css/main.css CSS stylesheet] and the [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/public/img/ajax.jpg AJAX image] and save them as ''public/css/main.css'' and ''public/image/ajax.jpg''.
 
-Revist ''http://localhost:7777/index.esxx/'' and marvel at your incredible dEz1gn ski11z.
+Revist ''http://localhost:7777/index.esxx/'' and marvel at your l33t dez1gn ski11z.
 
 ==Authentication==
 
@@ -1085,10 +1091,10 @@ Before we wrap up this tutorial, there is one tiny thing left: you need to passw
     <!-- Require authentication for /admin.html and anything except GET or HEAD
          requests to *.html resources -->
     <filter uri="/admin.html" handler="blog.authenticate" />
-    <filter method="(?!GET|HEAD)" uri="/(?!.*\.html)" handler="blog.authenticate" />
+    <filter method="POST|PUT|DELETE" uri="/(?!.*\.html)" handler="blog.authenticate" />
 </pre>
 
-Finally, add the authentication code to ''src/Blog.js'':
+Finally, add the following authentication code to ''src/Blog.js'':
 
 <pre>
 function Blog.prototype.authenticate(req, next) {
@@ -1117,4 +1123,4 @@ function Blog.prototype.authenticate(req, next) {
 }
 </pre>
 
-That's it! Enjoy your wonderfully new, goodlooking and advanced AJAX blog, and I hope you enjoyed your lunch!
+That's it! Enjoy your wonderfully new, good-looking and advanced AJAX blog, and I also hope you enjoyed your lunch!
