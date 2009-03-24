@@ -25,7 +25,7 @@ An ESXX app is defined by an XML file that ends in ''.esxx''. This file defines 
 * The handlers receive an [[Request|ESXX.Request]]  object which includes various information about the request, such as cookies, query parameters etc. 
 * The return value of the handler should be an [[Response|ESXX.Response]] object, which will be serialized and sent to the client. For convenience, the handler may return objects of different types as well, which will automatically be wrapped in an ''ESXX.Response'' object with an HTTP status code of ''200 OK''. Yet another option is to simply return an array, whose elements will the be used as constructor arguments to ''ESXX.Response''.
 
-So let's define the two request handlers we need. First, open a console window and start ESXX in HTTP server mode by executing '''esxx -H 7777'''. You may have to specify the full path to ''esxx'' or ''esxx.bat'' if you're just running ESXX from the unpacked ZIP archive.
+So let's define the request handler we need. First, open a console window and start ESXX in HTTP server mode by executing '''esxx -H 7777'''. You may have to specify the full path to ''esxx'' or ''esxx.bat'' if you're just running ESXX from the unpacked ZIP archive.
 
 <pre>
 [martin@elsa Desktop]$ esxx -H 7777
