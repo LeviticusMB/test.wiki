@@ -104,9 +104,9 @@ function world(format) {
 
     case "image": {
       with (JavaImporter(java.awt, java.awt.image)) {
-	var img = new BufferedImage(100, 32, BufferedImage.TYPE_3BYTE_BGR);
-	img.createGraphics().drawString("Hello, World!", 14, 20);
-	return img;
+        var img = new BufferedImage(100, 32, BufferedImage.TYPE_3BYTE_BGR);
+        img.createGraphics().drawString("Hello world", 20, 20);
+        return img;
       }
     }
   }
