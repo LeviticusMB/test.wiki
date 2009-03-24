@@ -18,4 +18,15 @@ The goals of this project are:
 * Return the string "Hello world" in various ESXX-supported data formats.
 * Make a dynamic index page with links to the various formats.
 
-==Let's go==
+==Let's go!==
+
+An ESXX app is defined by an XML file that ends in ''.esxx''. This file defines a set of ''request handlers'' that will be invoked by the server in response to browser requests. 
+
+* The handlers receive an [[Request|ESXX.Request]]  object which includes various information about the request, such as cookies, query parameters etc. 
+* The return value of the handler should be an [[Response|ESXX.Response]] object, which will be serialized and sent to the client. For convenience, the handler may return objects of different types as well, which will automatically be wrapped in an ''ESXX.Response'' object with an HTTP status code of ''200 OK''.
+
+So let's define the two request handlers we need:
+
+<pre>
+
+</pre>
