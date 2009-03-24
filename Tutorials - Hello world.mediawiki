@@ -1,0 +1,21 @@
+= Tutorials - Hello world =
+Welcome to the Hello world breakfast tutorial!
+
+This tutorial will guide you through your first ESXX app, a simple dynamic web site that returns "Hello world" in various ways.
+
+==Before you begin==
+
+The code from this tutorial is available in the ESXX distribution, in ''/usr/share/doc/esxx/examples/hello-world.esxx'' (Unix) or ''C:\Program Files\ESXX\examples\hello-world.esxx'' (English Windows). It's also available online, directly from the [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/hello-world.esxx Subversion repository].
+
+==Preparation==
+
+In order to complete this tutorial, you should have downloaded ESXX. You don't have to install it (simply unpacking the ZIP archive is enough), although it's recommended to do so.
+
+===Planning===
+
+The goals of this project are:
+
+* Return the string "Hello world" in various ESXX-supported data formats.
+* Make a dynamic index page with links to the various formats.
+
+==Let's go==
