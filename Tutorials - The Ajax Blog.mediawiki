@@ -62,7 +62,7 @@ Top-down or bottom-up? It all depends. In this tutorial, we'll write the databas
 
 ESXX is not PHP, so we definitely want to keep the database code, main logic and presentation/layout separated from each other. For this reason, we'll create a JavaScript class, ''BlogDB'', that deals with all the SQL and database parts. 
 
-The data format of choice in ESXX is XML. This may sound strange a first, but as you'll see, it fits really well with ESXX's [https://developer.mozilla.org/en/Core_JavaScript_1.5_Guide/Processing_XML_with_E4X E4X] support and its layout engine of choice, [http://en.wikipedia.org/wiki/XSLT XSLT 2.0]. Anyway, this means that many methods in ''BlogDB'' will return XML nodes, which happens to be the same format that is returned by the SQL query method ESXX provides.
+The data format of choice in ESXX is XML. This may sound strange a first, but as you'll see, it fits really well with ESXX's [http://developer.mozilla.org/en/Core_JavaScript_1.5_Guide/Processing_XML_with_E4X E4X] support and its layout engine of choice, [http://en.wikipedia.org/wiki/XSLT XSLT 2.0]. Anyway, this means that many methods in ''BlogDB'' will return XML nodes, which happens to be the same format that is returned by the SQL query method ESXX provides.
 
 Communication with external resources is done via the built-in ''URI'' class. Several URI protocols are supported, such as ''file:'', ''http:'' and ''ldap:''. For SQL databases, the URI protocol is ''jdbc:''. ESXX also comes with an embedded SQL database called [http://www.h2database.com/ H2], which we'll use in this tutorial.
 
