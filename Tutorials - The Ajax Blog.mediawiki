@@ -17,6 +17,8 @@ And one more thing: ESXX can execute JavaScript files directly from the command 
 
 The [[The runtime|Runtime reference]] and [[Applications|Creating ESXX applications]] wiki sections might be useful as a reference during this tutorial.
 
+Tip: The '''--db-console''' command line option starts H2's database console, which can be used to execute test queries and inspect the blog database.
+
 ==Preparation==
 
 In order to complete this tutorial, you should have downloaded ESXX. You don't have to install it (simply unpacking the ZIP archive is enough), although it's recommended to do so. The tutorial was created on a Windows computer, but generally speaking, ESXX runs best on Linux, OSX or OpenSolaris. On the other hand, not testing your code using Internet Explorer is hardly an option, so in any case, access to a Windows computer or virtual machine is a must when you write your own programs. For this tutorial, though, any OS will do.
