@@ -17,7 +17,7 @@ And one more thing: ESXX can execute JavaScript files directly from the command 
 
 The [[The runtime|Runtime reference]] and [[Applications|Creating ESXX applications]] wiki sections might be useful as a reference during this tutorial.
 
-Tip: The '''--db-console''' command line option starts H2's database console, which can be used to execute test queries and inspect the blog database.
+Tip: The ''--db-console'' command line option starts H2's database console, which can be used to execute test queries and inspect the blog database. Type '''esxx --db-console -- -?''' to get some help on the database console.
 
 ==Preparation==
 
