@@ -31,11 +31,10 @@ Used by the Java runtime.
 
 ===<code>JVMARGS</code>===
 
-Arguments that will be sent to the JVM. Can be used as follows to override the stylesheet location and to enable remote JMX on port 4567 (<em>without</em> access control):
+Arguments that will be sent to the JVM. Can be used as follows to enable remote JMX on port 4567 (<em>without</em> access control):
 
 <pre>
-JVMARGS="-Desxx.resource-uri=http://example.com/esxx/
-         -Dcom.sun.management.jmxremote 
+JVMARGS="-Dcom.sun.management.jmxremote 
          -Dcom.sun.management.jmxremote.port=4567
          -Dcom.sun.management.jmxremote.authenticate=false
          -Dcom.sun.management.jmxremote.ssl=false"
@@ -163,7 +162,7 @@ mod_actions needs configuration before being able to work.
 user@ubuntu:~$ 
 </pre>
 
-Then install the ESXX package:
+Then install the ESXX package, either from the [http://esxx.org/download.html package repository] (preferred!), or manually:
 
 <pre>
 user@ubuntu:~$ sudo dpkg -i esxx_0.9.20090201-1_all.deb
