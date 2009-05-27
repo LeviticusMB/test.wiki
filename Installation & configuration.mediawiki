@@ -91,7 +91,7 @@ While ESXX does have a web server built-in, it's primary an external FastCGI ser
 The recommended configuration associates the <code>.esxx</code> file extension with ESXX and allows ESXX to access the HTTP <code>Authorization</code> environment variable. It's also possible to add specific ESXX applications not normally available in the web servers document root by using an <code>Alias</code> directive:
 
 <pre>
-FastCGIExternalServer /usr/sbin/esxx -host localhost:7654 -pass-header Authorization
+FastCGIExternalServer /usr/sbin/esxx -host 127.0.0.1:7654 -pass-header Authorization
 
 # Install handler for all '*.esxx' files
 AddType         text/x-esxx     .esxx
