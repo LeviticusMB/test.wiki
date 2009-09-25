@@ -33,6 +33,9 @@ None.
 ; args
 : When a request URI is matched against the declared request handlers, the match pattern may include both named and unnamed regular expression groups. These groups are available in this object, as string or number properties.
 
+; contentLength
+: Contains the value if the "Content-Length" header, or -1 if not know.
+
 ; contentType
 : Contains the base part (without the parameters) of the ''Content-Type'' HTTP header. Example: Given <code>Content-Type: application/xml; charset=UTF-8</code>, <code>Content-Type</code> will be set to <code>application/xml</code>.
 
