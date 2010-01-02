@@ -38,6 +38,7 @@ The ''result'' constructor parameter and the ''data'' property may be of a wide 
 * ByteArrayOutputStream (application/octet-stream)
 * ByteBuffer (application/octet-stream)
 * InputStream (application/octet-stream)
+* File (depends on file name extension)
 * RenderedImage (image/png)
 
 == Properties ==
