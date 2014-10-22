@@ -9,10 +9,10 @@ The <tt>data</tt> URI protocol implements the URL scheme described in RFC 2397. 
 
 == Parameters ==
 
-; <code>data-uri-string</code>
+; data-uri-string
 : A data URI string which will be parsed. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
 
-; <code>params</code>
+; params
 : An Object from where named parameters in <code>data-uri-string</code> will be resolved.
 
 == Description ==
@@ -35,17 +35,17 @@ None.
 
 == Methods ==
 
-; <code>append(data[, content-type])</code>
+; append(''data''[, ''content-type''])
 : Not supported.
 
-; <code>load([content-type])</code>
+; load([''content-type''])
 : Loads the contents from the URI itself and feeds it into a parser specified by the <code>content-type</code> argument. If unspecified, the default parser (''text/plain;charset=US-ASCII'') will be used.
 
-; <code>query(...)</code>
+; query(...)
 : Not supported.
 
-; <code>remove()</code>
+; remove()
 : Not supported.
 
-; <code>save(data[, content-type])</code>
+; save(''data''[, ''content-type''])
 : Serializes and writes <code>data</code> to the URI itself. <code>content-type</code> is used to override how the data is serialized.

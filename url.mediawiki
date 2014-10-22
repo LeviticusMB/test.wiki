@@ -10,16 +10,16 @@ URL protocols not directly supported by ESXX.
 
 == Parameters ==
 
-; <code>base-uri</code>
+; base-uri
 : An existing <code>URI</code> object.
 
-; <code>rel-resource</code>
+; rel-resource
 : A string which will be relsolved against ''base-uri''. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
 
-; <code>uri-string</code>
+; uri-string
 : An absolute or relative URI string which will be parsed and resolved. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
 
-; <code>params</code>
+; params
 : An Object from where named parameters in <code>rel-resource</code> or <code>uri-string</code> will be resolved.
 
 == Description ==
@@ -42,17 +42,17 @@ None.
 
 == Methods ==
 
-; <code>append(data[, content-type])</code>
+; append(''data''[, ''content-type''])
 : Not suppored.
 
-; <code>load([content-type])</code>
+; load([''content-type''])
 : Loads the contents from the resource and feeds it into a parser specified by the <code>content-type</code> argument. If unspecified, the default parser (''text/xml'') will be used.
 
-; <code>query(...)</code>
+; query(...)
 : Not suppored.
 
-; <code>remove()</code>
+; remove()
 : Not suppored.
 
-; <code>save(data[, content-type])</code>
+; save(''data''[, ''content-type''])
 : Not suppored.

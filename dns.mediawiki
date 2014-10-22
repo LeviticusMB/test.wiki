@@ -9,10 +9,10 @@ The dns URI protocol is used to query the Domain Name System.
 
 == Parameters ==
 
-; <code>dns-uri-string</code>
+; dns-uri-string
 : An absolute [http://java.sun.com/javase/6/docs/technotes/guides/jndi/jndi-dns.html#URL DNS URI] string, optionally specifying an authority, which will be parsed and resolved. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied. As an ESXX extension, the URI may also contain an [http://rfc.sunsite.dk/rfc/rfc4516.html LDAP-like] query part.
 
-; <code>params</code>
+; params
 : An Object from where named parameters in <code>rel-resource</code> or <code>uri-string</code> will be resolved.
 
 == Description ==
@@ -79,17 +79,17 @@ None.
 
 == Methods ==
 
-; <code>append(data[, content-type])</code>
+; append(''data''[, ''content-type''])
 : Not supported.
 
-; <code>load([content-type])</code>
+; load([''content-type''])
 : Loads the contents from the resource, that is, queries the DNS according to the URI. The <code>content-type</code> argument must be ''text/xml'' or left unspecified.
 
-; <code>query(...)</code>
+; query(...)
 : Not supported.
 
-; <code>remove()</code>
+; remove()
 : Not supported.
 
-; <code>save(data[, content-type])</code>
+; save(''data''[, ''content-type''])
 : Not supported.

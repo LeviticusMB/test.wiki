@@ -10,16 +10,16 @@ The <tt>URI</tt> class is used for communicating with external data sources.
 
 == Parameters ==
 
-; <code>base-uri</code>
+; base-uri
 : An existing <code>URI</code> object.
 
-; <code>rel-resource</code>
+; rel-resource
 : A string which will be relsolved against ''base-uri''. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
 
-; <code>uri-string</code>
+; uri-string
 : An absolute or relative URI string which will be parsed and resolved. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
 
-; <code>params</code>
+; params
 : An Object from where named parameters in <code>rel-resource</code> or <code>uri-string</code> will be resolved.
 
 == Description ==
@@ -36,16 +36,16 @@ Common operations may be performed on the resource, such as read, write, append 
 
 == Properties ==
 
-; <code>[[URI.auth|prototype.auth]]</code>
+; [[URI.auth|prototype.auth]]
 : Holds credentials for resources.
 
-; <code>[[URI.headers|prototype.headers]]</code>
+; [[URI.headers|prototype.headers]]
 : Resource-specific parameters used when using a resource.
 
-; <code>[[URI.jars|prototype.jars]]</code>
+; [[URI.jars|prototype.jars]]
 : "Cookie jars", which holds state between (HTTP) requests.
 
-; <code>[[URI.params|prototype.params]]</code>
+; [[URI.params|prototype.params]]
 : Resource-specific parameters used when connecting to a resource.
 
 == Methods ==
@@ -56,27 +56,27 @@ None.
 
 == Properties ==
 
-; <code>javaURI</code>
+; javaURI
 : The underlying <code>java.net.URI</code> object. May be used to extract individual URI components, such as the hostname or path.
 
 Individual instances may also override the class-prototype ''auth'', ''headers'', ''jars'' and ''params'' properties. These properties will be copied if new <code>ÛRI</code> objects are created from another <code>URI</code> object.
 
 == Methods ==
 
-; <code>[[URI.append|append]](data[, content-type])</code>
+; [[URI.append|append]](''data''[, ''content-type''])
 : Serializes and appends <code>data</code> to the resource. <code>content-type</code> is used to override how the data is serialized.
 
-; <code>[[URI.load|load]]([content-type])</code>
+; [[URI.load|load]]([''content-type''])
 : Loads the contents of the resource and feeds it into a parser specified by the <code>content-type</code> argument. If unspecified, the default parser will be used, which varies depending on the resource.
 
-; <code>[[URI.query|query]](...)</code>
+; [[URI.query|query]](...)
 : A resource-specific method used to query the resource.
 
-; <code>[[URI.remove|remove]]()</code>
+; [[URI.remove|remove]]()
 : Removes the resource.
 
-; <code>[[URI.save|save]](data[, content-type])</code>
+; [[URI.save|save]](''data''[, ''content-type''])
 : Serializes and writes <code>data</code> to the resource. <code>content-type</code> is used to override how the data is serialized.
 
-; <code>valueOf()</code>
+; valueOf()
 : Returns the URI as a plain string.

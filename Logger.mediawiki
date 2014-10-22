@@ -10,7 +10,7 @@ The <tt>Logger</tt> class is used for logging.
 
 == Parameters ==
 
-; <code>old_logger</code>
+; old_logger
 : An existing <code>Logger</code> to clone.
 
 
@@ -25,7 +25,7 @@ By default, the per-application log is sent to syslog and standard error, while 
 
 == Properties ==
 
-; <code>prototype.level</code>
+; prototype.level
 : The default log level, which is inherited to all new <code>Logger</code> instances. May be set to ''debug'', ''info'' (which is the default), ''warn'' or ''error''. Nothing below the current debug level will be logged.
 
 == Methods ==
@@ -37,19 +37,19 @@ None.
 
 == Properties ==
 
-; <code>level</code>
+; level
 : If set, overrides <code>prototype.level</code> for this specific <code>Logger</code> instance.
 
 == Methods ==
 
-; <code>debug(message))</code>
+; debug(''message''))
 : Logs ''message'' at level "debug" (mapped to <code>java.util.logging.Level.FINE</code>).
 
-; <code>info(message))</code>
+; info(''message''))
 : Logs ''message'' at level "info" (mapped to <code>java.util.logging.Level.INFO</code>).
 
-; <code>warn(message))</code>
+; warn(''message''))
 : Logs ''message'' at level "warn" (mapped to <code>java.util.logging.Level.WARNING</code>).
 
-; <code>error(message))</code>
+; error(''message''))
 : Logs ''message'' at level "error" (mapped to <code>java.util.logging.Level.SEVERE</code>).

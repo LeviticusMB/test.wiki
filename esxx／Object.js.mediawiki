@@ -7,7 +7,7 @@ The ''esxx/Object.js'' file contains extensions to the JavaScript <code>Object</
 
 == Methods ==
 
-; <code>$(func)</code>
+; $(''func'')
 : The <code>$()</code> method, which is inherited by ''all'' JavaScript objects once ''esxx/Object.js'' has been included, returns a new function that invokes the ''func'' argument as if it had been a real member on the object. 
 
 ===<code>$(func)</code>===

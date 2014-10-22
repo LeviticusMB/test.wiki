@@ -9,10 +9,10 @@ The <tt>jdbc</tt> URI protocol is used to communicate with SQL databases.
 
 == Parameters ==
 
-; <code>jdbc-uri-string</code>
+; jdbc-uri-string
 : A [http://java.sun.com/javase/6/docs/technotes/guides/jdbc/getstart/connection.html#997649 jdbc URI] string which will be parsed. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
 
-; <code>params</code>
+; params
 : An Object from where named parameters in <code>jdbc-uri-string</code> will be resolved.
 
 == Description ==
@@ -90,17 +90,17 @@ None.
 
 == Methods ==
 
-; <code>append(data[, content-type])</code>
+; append(''data''[, ''content-type''])
 : Not supported.
 
-; <code>load([content-type])</code>
+; load([''content-type''])
 : Not supported.
 
-; <code>query(query[, params])</code>
+; query(''query''[, ''params''])
 : Executes the SQL query ''query'' and returns the result as an E4X node. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
 
-; <code>remove()</code>
+; remove()
 : Not supported.
 
-; <code>save(data[, content-type])</code>
+; save(''data''[, ''content-type''])
 : Not supported.
