@@ -38,8 +38,8 @@ The ''result'' constructor parameter and the ''data'' property may be of a wide 
 
 == Properties ==
 
-; <var>CONTINUE</var> :                        100
-; <var>SWITCHING_PROTOCOLS</var> :             101
+; CONTINUE :                        100
+; ''SWITCHING_PROTOCOLS'' :             101
 ; <var>PROCESSING</var> :                      102
 ; <var>OK</var> :                              200
 ; <var>CREATED</var> :                         201
