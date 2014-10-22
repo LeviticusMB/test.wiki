@@ -20,7 +20,7 @@ The query part or ''attribs'' may be empty, in which case all available attribut
 
 If ''scope'' is <code>one</code>, a zone transfer is used to find out what sub-domains are present. <code>sub</code> indicates that these sub-domains should be followed as well. Zone transfers are not always available and generally always very slow. Despite the LDAP-like syntax, this is not just a quick search operation!
 
-The result set will be returned as an E4X XML variable. Each row will be enclosed by a <code>&lt;entry></code> element with an ''uri'' attribute identifying the entry, and the rows will be enclosed in a <code>&lt;result></code>. Inside each <code>&lt;entry></code> element, elements with the same name as the DNS record will contain the values.
+The result set will be returned as an E4X XML variable. Each row will be enclosed by a <code><entry></code> element with an ''uri'' attribute identifying the entry, and the rows will be enclosed in a <code><result></code>. Inside each <code><entry></code> element, elements with the same name as the DNS record will contain the values.
 
 === Example ===
 

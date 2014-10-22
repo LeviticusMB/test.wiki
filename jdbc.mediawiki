@@ -18,9 +18,9 @@ This URI protocol provides a high-performance and secure, yet easy-to-use abstra
 
 Parameters to SQL queries should always be specified using the ESXX named parameter syntax (like <code>{name}</code>). There are two reasons for this: first and foremost, it ensures that parameters are correctly encoded in order to avoid SQL injections. Second, since every query is cached, the number of statements kept in memory are drastically reduced compared to if a new query would be created for each new combination of parameter values.
 
-The result set will be returned as an E4X XML variable. By default, each row will be enclosed by a <code>&lt;entry></code> element with an attribute named <code>resultSet</code> used to identify multiple result sets, and the rows will be enclosed in a <code>&lt;result></code>. (These element names may be overridden by setting the the parameters <code>$entry</code> and <code>$result</code>.) Inside each <code>&lt;entry></code> element, elements with the same name as the column label will contain the values produced by the query.
+The result set will be returned as an E4X XML variable. By default, each row will be enclosed by a <code><entry></code> element with an attribute named <code>resultSet</code> used to identify multiple result sets, and the rows will be enclosed in a <code><result></code>. (These element names may be overridden by setting the the parameters <code>$entry</code> and <code>$result</code>.) Inside each <code><entry></code> element, elements with the same name as the column label will contain the values produced by the query.
 
-SQL <code>INSERT</code> and <code>UPDATE</code> statements also returns an XML result, which contains the values in any columns that were automatically created, such as identity or auto-increment columns. Additionally, the <code>&lt;entry></code> will contain an attribute named <code>updateCount</code> which is set to the number of rows affected by the query.
+SQL <code>INSERT</code> and <code>UPDATE</code> statements also returns an XML result, which contains the values in any columns that were automatically created, such as identity or auto-increment columns. Additionally, the <code><entry></code> will contain an attribute named <code>updateCount</code> which is set to the number of rows affected by the query.
 
 === Example ===
 

@@ -5,7 +5,7 @@ The ''message/rfc822'' parser reads an RFC 822 or MIME e-mail message and create
 The default value for ''x-process-html'' depends on ''x-format'': for ''esxx'' and ''xios'', the default is ''true''.
 
 ; ''esxx''
-: ''esxx'' is the default format an is basically a direct mapping from MIME to XML. Any MIME header will become an XML element, header values will become text content, header value parameters become XML attributes and the body of each part will be inside a <code>&lt;Body></code> element. HTML parts will be processed by default.
+: ''esxx'' is the default format an is basically a direct mapping from MIME to XML. Any MIME header will become an XML element, header values will become text content, header value parameters become XML attributes and the body of each part will be inside a <code><Body></code> element. HTML parts will be processed by default.
 
 ; ''xmtp''
 : The [http://www.openhealth.org/xmtp/ XMTP] format is an RDF XML mapping of RFC 822/MIME. HTML parts will be not processed by default, but kept as plain text sections.

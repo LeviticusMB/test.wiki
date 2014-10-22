@@ -19,7 +19,7 @@ The command line application is loaded and executed like this:
 # First, a new global scope is set up, with all the Core JavaScript, Rhino, ESXX and LiveConnect host objects present.
 # The JavaScript file is loaded, compiled and executed with ''this'' set to the global scope.
 ## During the execution, one or more functions are defined in the global scope.
-## <code>esxx.include()</code> may be called to bring in other JavaScript files into the global scope, either from the current directory or from the <code>''&lt;esxx-root>''/share</code> directory. These files may call <code>esxx.include()</code> in turn; however, a single file will only be loaded and executed once &mdash; attempts to load a file that has already been loaded will be silently ignored.
+## <code>esxx.include()</code> may be called to bring in other JavaScript files into the global scope, either from the current directory or from the <code>''<esxx-root>''/share</code> directory. These files may call <code>esxx.include()</code> in turn; however, a single file will only be loaded and executed once &mdash; attempts to load a file that has already been loaded will be silently ignored.
 # As a final step, ESXX invokes the <code>main()</code> function, with the main script file name as first argument followed by the command line arguments.
 
 Below is an example of a very simple ESXX command line application that loads data from an URI, using the URI's default parser, and prints the result to the console.
@@ -106,12 +106,12 @@ With all due respect to command line applications, ESXX was designed for web app
 An ESXX web application is defined by an XML file and zero or more JavaScript handlers or XSLT stylesheets. The XML file may be any XML file, and it will be available as an E4X node in the ''esxx.document'' variable. There are a few special constructs that may be present in it:
 
 * Other XML documents may be included using [http://www.w3.org/TR/xinclude/ XInclude].
-* An <code>&lt;?esxx-stylesheet?></code> processing instruction may be specified to instruct ESXX to transform the document using the specified XSLT 2.0 stylesheet.
-* One or more <code>&lt;?esxx-include?></code> processing instructions may be used to load JavaScript code into memory.
-* One or more <code>&lt;?esxx?></code> processing instructions can also be used to specify JavaScript code in-line.
+* An <code><?esxx-stylesheet?></code> processing instruction may be specified to instruct ESXX to transform the document using the specified XSLT 2.0 stylesheet.
+* One or more <code><?esxx-include?></code> processing instructions may be used to load JavaScript code into memory.
+* One or more <code><?esxx?></code> processing instructions can also be used to specify JavaScript code in-line.
 * Various handlers may be installed by including elements from the <code>http://esxx.org/1.0/</code> namespace in the document.
 
-The most common situation is simply an <code>http://esxx.org/1.0/</code> describing the handlers, plus <code>&lt;?esxx-stylesheet?></code> and <code>&lt;?esxx?></code> to set up the JavaScript environment, but let's look at a few examples first.
+The most common situation is simply an <code>http://esxx.org/1.0/</code> describing the handlers, plus <code><?esxx-stylesheet?></code> and <code><?esxx?></code> to set up the JavaScript environment, but let's look at a few examples first.
 
 ===Plain XML===
 
@@ -125,7 +125,7 @@ ESXX can serve static XML files. The file will be parsed, stored in ''esxx.docum
 
 ===XSLT transformation of static XML documents===
 
-Perhaps a bit more realistic, ESXX can be instructed to transform an XML document on each request. For instance, assume you have a DocBook document that you'd like to serve as HTML on the web. Instead of converting the document by hand every time you modify it, let ESXX serve and transform it using the XSLT 2.0 stylesheet specified by an <code>&lt;?esxx-stylesheet?></code> processing instruction in the document.
+Perhaps a bit more realistic, ESXX can be instructed to transform an XML document on each request. For instance, assume you have a DocBook document that you'd like to serve as HTML on the web. Instead of converting the document by hand every time you modify it, let ESXX serve and transform it using the XSLT 2.0 stylesheet specified by an <code><?esxx-stylesheet?></code> processing instruction in the document.
 
 ESXX will load and parse the DocBook document and the stylesheet, and the compiled stylesheet will be executed on every request. If either of the DocBook document or the XSLT stylesheet is modified, the application will automatically be reloaded, which actually makes this a nice way to preview DocBook documents you're working on.
 
@@ -366,7 +366,7 @@ ESXX provides two tools that are useful for building web applications: ''stylesh
 
 As mentioned before, stylesheet handlers can be triggered by both HTTP and SOAP handler responses. When such a handler returns XML, the registered stylesheet handlers are searched based on the response's content type and the part of the URI that follows the <code>.esxx</code> file.
 
-The handler specifies an XSLT 2.0 stylesheet that will, just like the application itself, be compiled and cached in memory until it times out or the file is modified. The stylesheet will then be applied to the response on every request. The ''params'' property of the <code>ESXX.Response</code> object can be used to set stylesheet parameters (''response.params.mode'' refers to the <code>&lt;xsl:param name='mode'/></code> XSLT parameter).
+The handler specifies an XSLT 2.0 stylesheet that will, just like the application itself, be compiled and cached in memory until it times out or the file is modified. The stylesheet will then be applied to the response on every request. The ''params'' property of the <code>ESXX.Response</code> object can be used to set stylesheet parameters (''response.params.mode'' refers to the <code><xsl:param name='mode'/></code> XSLT parameter).
 
 If you're used to thinking in ''Model/View/Controller'' terms, the matched stylesheet is a collection of views and the name of the root element in the data returned by the request handler (the controller) is the name of the view to apply.
 
