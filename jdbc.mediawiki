@@ -1,3 +1,4 @@
+= jdbc =
 == Summary ==
 
 The <tt>jdbc</tt> URI protocol is used to communicate with SQL databases.

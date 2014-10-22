@@ -1,3 +1,4 @@
+= text／plain =
 ==Parser==
 
 The ''text/plain'' parser reads a character string creates a plain JavaScript String, respecting the ''charset'' parameter if specified.

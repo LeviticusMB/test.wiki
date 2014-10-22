@@ -1,3 +1,4 @@
+= Connecting to services =
 ==All URIs==
 
 For anonymous connections, simply <code>load()</code> or <code>query()</code> the URI and that's it.

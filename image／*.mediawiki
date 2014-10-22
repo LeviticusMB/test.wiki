@@ -1,3 +1,4 @@
+= image／* =
 ==Parser==
 
 The ''image/*'' parser reads a picture in one of the supported formats and creates a Java <code>java.awt.image.BufferedImage</code> object. For formats that support multiple sub-images, the ''x-index'' parameters may contain the index of the image to load.

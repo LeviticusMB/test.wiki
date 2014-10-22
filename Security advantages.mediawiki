@@ -1,3 +1,4 @@
+= Security advantages =
 ==Security on the web==
 
 The web of today is a dangerous place. Numerous bots crawl the net, looking for security holes on web sites or in web applications every day. When writing web apps, the developer must be aware of these threats and take care when writing the code.

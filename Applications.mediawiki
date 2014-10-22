@@ -1,3 +1,4 @@
+= Applications =
 ==What is an ESXX application?==
 
 There are two kinds of ESXX applications: command line scripts and web applications. Both kind of applications share the same kind of runtime environment; the only big difference is how they are executed.

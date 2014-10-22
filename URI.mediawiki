@@ -1,3 +1,4 @@
+= URI =
 == Summary ==
 
 The <tt>URI</tt> class is used for communicating with external data sources.

@@ -1,3 +1,4 @@
+= dns =
 == Summary ==
 
 The dns URI protocol is used to query the Domain Name System. 

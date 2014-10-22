@@ -1,3 +1,4 @@
+= Logger =
 == Summary ==
 
 The <tt>Logger</tt> class is used for logging.

@@ -1,3 +1,4 @@
+= Request =
 == Summary ==
 
 The <code>Request</code> class encapsulates an HTTP request.

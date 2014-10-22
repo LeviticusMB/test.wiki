@@ -1,3 +1,4 @@
+= data =
 == Summary ==
 
 The <tt>data</tt> URI protocol implements the URL scheme described in RFC 2397. It's a rather unusual protocol that includes the encoded resource directly in the URI itself.

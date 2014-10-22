@@ -1,3 +1,4 @@
+= application／octet-stream =
 ==Parser==
 
 The ''application/octet-stream'' parser reads a secuence of octets and creates a Java <code>java.nio.ByteBuffer</code> object. This parser is the default if a resource with an unknown MIME type is loaded. 

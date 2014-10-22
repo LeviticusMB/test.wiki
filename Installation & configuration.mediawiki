@@ -1,3 +1,4 @@
+= Installation & configuration =
 ==Installation==
 
 The recommended way to install ESXX is to use one of the available packages on RedHat/Fedora or Ubuntu Linux.

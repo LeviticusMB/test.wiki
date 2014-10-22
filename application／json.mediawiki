@@ -1,3 +1,4 @@
+= application／json =
 ==Parser==
 
 The ''application/json'' parser reads a character string in [http://www.json.org JSON] format and creates a plain JavaScript Object or Array, respecting the ''charset'' parameter if specified.

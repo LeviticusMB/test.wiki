@@ -1,3 +1,4 @@
+= JavaImporter =
 <code>JavaImporter</code> is the preferred way to import Java classes and packages. Here's an example of how it may be used:
 
 <pre>

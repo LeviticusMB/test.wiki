@@ -1,3 +1,4 @@
+= message／rfc822 =
 ==Parser==
 
 The ''message/rfc822'' parser reads an RFC 822 or MIME e-mail message and creates an E4X XML document from the message. Two parameters are recognized, ''x-format'' which may be one of ''esxx'', ''xmtp'' or ''xios'' and specifies the XML format to convert to, and ''x-process-html'' (''true'' or ''false''), which specifies if any HTML parts should be parsed and sanitized (using [http://htmlcleaner.sourceforge.net/ HtmlCleaner]). 

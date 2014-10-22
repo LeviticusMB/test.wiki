@@ -1,3 +1,4 @@
+= Tutorials - The Ajax Blog =
 Welcome to The Ajax Blog lunch-break tutorial!
 
 During the next 30-45 minutes, you will build your own database-driven blog engine, complete with a [http://esxx.org/gfx/ajax-blog/TheAjaxBlog-Front.jpg stylish layout], [http://esxx.org/gfx/ajax-blog/TheAjaxBlog-Post.jpg user feedback forms] and an advanced  [http://esxx.org/gfx/ajax-blog/TheAjaxBlog-AdminUI.jpg AJAX administration user interface]. Everything will be built from scratch, without generated code or any other magic whatsoever.
