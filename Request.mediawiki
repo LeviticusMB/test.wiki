@@ -49,10 +49,10 @@ None.
 : This JavaScript object contains normalized HTTP headers, deduced from the web server-provided CGI variables.
 
 ; log
-: The per-request <code>[[Logger|Logger]]</code> instance.
+: The per-request [[Logger|Logger]] instance.
 
 ; message
-: Contains the parsed request entity. Any content-type supported by the <code>[[URI|URI]]</code> object method <code>load()</code> will also be supported here.
+: Contains the parsed request entity. Any content-type supported by the [[URI|URI]] object method <code>load()</code> will also be supported here.
 
 ; pathInfo
 : Everything after the ''.esxx'' part in the request URI, normalized. Always begins with a forward slash. Example: Given the URI <code>http://www.example.com/apps///main.esxx/documents///33</code>, <code>pathInfo</code> will be <code>/documents/33</code>.
@@ -61,13 +61,13 @@ None.
 : This JavaScript object contains a decoded version of the web server-provided CGI variable <code>QUERY_STRING</code>.
 
 ; requestURI
-: An <code>[[URI|URI]]</code> object that contains the full, absolute and normalized URI used to create this Request object. Example: Given the URI <code>http://www.example.com/apps///main.esxx/documents///33</code>, <code>requestURI</code> will be <code>http://www.example.com/apps/main.esxx/documents/33</code>.
+: An [[URI|URI]] object that contains the full, absolute and normalized URI used to create this Request object. Example: Given the URI <code>http://www.example.com/apps///main.esxx/documents///33</code>, <code>requestURI</code> will be <code>http://www.example.com/apps/main.esxx/documents/33</code>.
 
 ; scriptName
 : A string that contains the relative path to the ''.esxx'' file that handles this request. Always ends with a forward slash. Example: Given the URI <code>http://www.example.com/apps///main.esxx/documents///33</code>, <code>scriptName</code> will be <code>/apps/main.esxx/</code>.
 
 ; scriptURI
-: An <code>[[URI|URI]]</code> object that contains the full, absolute and normalized URI pointing to the ''.esxx'' file that handles this request. Always ends with a forward slash. Should be used to create HTTP redirects and links. Example: Given the URI <code>http://www.example.com/apps///main.esxx/documents///33</code>, <code>scriptURI</code> will be <code>http://www.example.com/apps/main.esxx/</code>.
+: An [[URI|URI]] object that contains the full, absolute and normalized URI pointing to the ''.esxx'' file that handles this request. Always ends with a forward slash. Should be used to create HTTP redirects and links. Example: Given the URI <code>http://www.example.com/apps///main.esxx/documents///33</code>, <code>scriptURI</code> will be <code>http://www.example.com/apps/main.esxx/</code>.
 
 ; soapAction
 : A shortcut to the ''SOAPAction'' HTTP header.

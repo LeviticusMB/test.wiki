@@ -36,25 +36,25 @@ Note that there is exactly one instance of the <code>ESXX</code> class per appli
 : When ESXX is embedded, this may refer to a host object that the embedding code sets. When ESXX is delplyed as a Servlet, ''host'' will refer to that Servlet.
 
 ; location
-: The location of the current source file as a (file) <code>[[URI|URI]]</code> object. This property is only available while an application is initializing and will be <code>null</code> when accessed from code started by a request handler or the main() function.
+: The location of the current source file as a (file) [[URI|URI]] object. This property is only available while an application is initializing and will be <code>null</code> when accessed from code started by a request handler or the main() function.
 
 ; log
-: The per-application <code>[[Logger|ESXX.Logger]]</code> instance.
+: The per-application [[Logger|ESXX.Logger]] instance.
 
 ; paths
-: An array of (file) <code>[[URI|URI]]</code> objects that defines what locations will be searched by the [[ESXX.include|include]]() method. This property may be modified.
+: An array of (file) [[URI|URI]] objects that defines what locations will be searched by the [[ESXX.include|include]]() method. This property may be modified.
 
 ; pls
-: An <code>[[LRUCache|ESXX.LRUCache]]</code> object that can be used as ''process-local storage'' in a thread-safe manner, without having to worry about using <code>esxx.sync()</code>. When the application is terminated or restarted, the <code>LRUCache</code> object will be deleted (automatically invoking all its destructor).
+: An [[LRUCache|ESXX.LRUCache]] object that can be used as ''process-local storage'' in a thread-safe manner, without having to worry about using <code>esxx.sync()</code>. When the application is terminated or restarted, the <code>LRUCache</code> object will be deleted (automatically invoking all its destructor).
 
 ; tls
-: An <code>[[LRUCache|ESXX.LRUCache]]</code> object that can be used as ''thread-local storage''. Each thread will get its own version of the <code>LRUCache</code> object and when a thread (or rather, Rhino Context) is terminated, the <code>LRUCache</code> object will be deleted (automatically invoking all its destructor).
+: An [[LRUCache|ESXX.LRUCache]] object that can be used as ''thread-local storage''. Each thread will get its own version of the <code>LRUCache</code> object and when a thread (or rather, Rhino Context) is terminated, the <code>LRUCache</code> object will be deleted (automatically invoking all its destructor).
 
 ; uri
-: The location of the main XML document as a (file) <code>[[URI|URI]]</code> object.
+: The location of the main XML document as a (file) [[URI|URI]] object.
 
 ; wd
-: The current working directory as a (file) <code>[[URI|URI]]</code> object. This affects how relative URIs are resolved. This property may be modified.
+: The current working directory as a (file) [[URI|URI]] object. This affects how relative URIs are resolved. This property may be modified.
 
 == Methods ==
 

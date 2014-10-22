@@ -233,7 +233,7 @@ The attributes ''method'', ''action'', ''media-type'' and ''uri'' are all interp
 
 Multiple handlers of a given type are matched in the order they appear in the document. When an application is first loaded, all handler rules of a given type are merged and compiled into a single NFA, which is then used for each request to determine what handler to call.
 
-(Normal Java regex recommendations apply: try to use non-greedy multipliers and use expression like <code>[^a]*a</code> instead of <code>.*a</code> wherever possible, in order to limit the amount of backtracking required.)
+(Normal Java regex recommendations apply: try to use non-greedy multipliers and use expression like [^a]*a instead of <code>.*a</code> wherever possible, in order to limit the amount of backtracking required.)
 
 Here are a few examples:
 
@@ -300,11 +300,11 @@ Regular expressions and named groups are very powerful, but can be error prone a
 
 ====HTTP handlers====
 
-HTTP handlers handle plain HTTP requests based on the request method and the URI. The handler specifies a JavaScript function (like ''myHandler'') or object and method (like ''object.myMethod''), which will be called with an initialized <code>[[Request|ESXX.Request]]</code> object as single parameter.
+HTTP handlers handle plain HTTP requests based on the request method and the URI. The handler specifies a JavaScript function (like ''myHandler'') or object and method (like ''object.myMethod''), which will be called with an initialized [[Request|ESXX.Request]] object as single parameter.
 
 As noted above, any groups in the regular expressions that caused the handler to be called are available in the ''args'' property of the <code>ESXX.Request</code> object. The ''contentType'' property will contain the basic content type (without parameters) and ''message'' property will contain the parsed request body.
 
-The handler should either return an <code>[[Response|ESXX.Response]]</code> object, an Array (whose elements will be used as constructor parameters to initialize a new <code>ESXX.Response</code> object), a number (which indicates the HTTP status code and an empty body) or any other supported object, which will be automatically wrapped in an <code>ESXX.Response</code> object with HTTP status 200 and no extra headers (the content-type will be guessed based on the object's type).
+The handler should either return an [[Response|ESXX.Response]] object, an Array (whose elements will be used as constructor parameters to initialize a new <code>ESXX.Response</code> object), a number (which indicates the HTTP status code and an empty body) or any other supported object, which will be automatically wrapped in an <code>ESXX.Response</code> object with HTTP status 200 and no extra headers (the content-type will be guessed based on the object's type).
 
 * If the payload of the <code>ESXX.Response</code> object is an E4X or DOM node, a stylesheet handler will be looked up and if found, the XSLT stylesheet will be used to transform the node. 
 * Otherwise, the <code>ESXX.Response</code> payload will simply be serialized and sent to the client.
@@ -314,7 +314,7 @@ The most common form of return values are XML nodes ("application/xml") or plain
 
 ====SOAP handlers====
 
-SOAP handlers handle SOAP 1.1 requests based on the ''SOAPAction'' HTTP header and the URI. The handler specifies a JavaScript object and the local-name of the first child of the Body element is used to determine what method to call on the object. The method will be called with an initialized <code>[[Request|ESXX.Request]]</code> object as first parameter and the first child of the Body element (as an E4X node) as the second parameter. 
+SOAP handlers handle SOAP 1.1 requests based on the ''SOAPAction'' HTTP header and the URI. The handler specifies a JavaScript object and the local-name of the first child of the Body element is used to determine what method to call on the object. The method will be called with an initialized [[Request|ESXX.Request]] object as first parameter and the first child of the Body element (as an E4X node) as the second parameter. 
 
 As noted above, any groups in the regular expressions that caused the handler to be called are available in the ''args'' property of the <code>ESXX.Request</code> object.
 
@@ -327,7 +327,7 @@ The implementation is ''very'' simple, but should be quite usable for basic SOAP
 
 ====Error handlers====
 
-Whenever an HTTP or SOAP handler throws an exception, the error handler, if defined is invoked. The handler specifies a JavaScript function (like ''myHandler'') or object and method (like ''object.myMethod''), which will be called with the original <code>[[Request|ESXX.Request]]</code> object as first parameter and the exception object as the second parameter.
+Whenever an HTTP or SOAP handler throws an exception, the error handler, if defined is invoked. The handler specifies a JavaScript function (like ''myHandler'') or object and method (like ''object.myMethod''), which will be called with the original [[Request|ESXX.Request]] object as first parameter and the exception object as the second parameter.
 
 The handler may return ''null'' or ''undefined'' to act as if there were no handler installed in the first place, or return a new response in the same way HTTP handlers return responses.
 
