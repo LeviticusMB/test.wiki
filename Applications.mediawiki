@@ -19,7 +19,7 @@ The command line application is loaded and executed like this:
 # First, a new global scope is set up, with all the Core JavaScript, Rhino, ESXX and LiveConnect host objects present.
 # The JavaScript file is loaded, compiled and executed with ''this'' set to the global scope.
 ## During the execution, one or more functions are defined in the global scope.
-## <code>esxx.include()</code> may be called to bring in other JavaScript files into the global scope, either from the current directory or from the <code>''<esxx-root>''/share</code> directory. These files may call <code>esxx.include()</code> in turn; however, a single file will only be loaded and executed once &mdash; attempts to load a file that has already been loaded will be silently ignored.
+## <code>esxx.include()</code> may be called to bring in other JavaScript files into the global scope, either from the current directory or from the <code><esxx-root>''/share</code> directory. These files may call <code>esxx.include()</code> in turn; however, a single file will only be loaded and executed once &mdash; attempts to load a file that has already been loaded will be silently ignored.
 # As a final step, ESXX invokes the <code>main()</code> function, with the main script file name as first argument followed by the command line arguments.
 
 Below is an example of a very simple ESXX command line application that loads data from an URI, using the URI's default parser, and prints the result to the console.

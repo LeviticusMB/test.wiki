@@ -4,7 +4,7 @@ The dns URI protocol is used to query the Domain Name System.
 
 == Syntax ==
 
-<code>new URI(''dns-uri-string''[, ''params''])</code><br/>
+<code>new URI(dns-uri-string''[, ''params''])</code><br/>
 
 == Parameters ==
 
@@ -76,11 +76,11 @@ None.
 
 == Methods ==
 
-; <code>append(''data''[, ''content-type''])</code>
+; <code>append(data''[, ''content-type''])</code>
 : Not supported.
 
-; <code>load([''content-type''])</code>
-: Loads the contents from the resource, that is, queries the DNS according to the URI. The <code>''content-type''</code> argument must be ''text/xml'' or left unspecified.
+; <code>load([content-type''])</code>
+: Loads the contents from the resource, that is, queries the DNS according to the URI. The <code>content-type''</code> argument must be ''text/xml'' or left unspecified.
 
 ; <code>query(...)</code>
 : Not supported.
@@ -88,5 +88,5 @@ None.
 ; <code>remove()</code>
 : Not supported.
 
-; <code>save(''data''[, ''content-type''])</code>
+; <code>save(data''[, ''content-type''])</code>
 : Not supported.
