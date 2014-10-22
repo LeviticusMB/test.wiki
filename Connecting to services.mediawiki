@@ -2,13 +2,13 @@
 
 For anonymous connections, simply <code>load()</code> or <code>query()</code> the URI and that's it.
 
-If you wish to provide credentials, create an object in the <code>URI.prototype.auth</code> array (also accessible as the <var>auth</var> member of the actual URI object) that matches the URI in question and make sure it contains <var>username</var> and <var>password</var>. 
+If you wish to provide credentials, create an object in the <code>URI.prototype.auth</code> array (also accessible as the <tt>auth</tt> member of the actual URI object) that matches the URI in question and make sure it contains <tt>username</tt> and <tt>password</tt>. 
 
 You can also create a private array in the actual URI object (not in the prototype chain), to prevent other URI objects from accessing the credentials. New URI objects, created relative to such objects, will copy all local properties from the base URI object.
 
 ==LDAP directories==
 
-For LDAP, the objects in <var>auth</var> may also contain a <var>mechanism</var> element. In this example, we replace the inherited array and supply our own, with only one element:
+For LDAP, the objects in <tt>auth</tt> may also contain a <tt>mechanism</tt> element. In this example, we replace the inherited array and supply our own, with only one element:
 
 <pre>
 var ldap = new URI("ldap://...");
