@@ -1,0 +1,103 @@
+== Summary ==
+
+The <tt>jdbc</tt> URI protocol is used to communicate with SQL databases.
+
+== Syntax ==
+
+<code>new URI(''jdbc-uri-string''[, ''params''])</code>
+
+== Parameters ==
+
+; <code>jdbc-uri-string</code> : A [http://java.sun.com/javase/6/docs/technotes/guides/jdbc/getstart/connection.html#997649 jdbc URI] string which will be parsed. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
+
+; <code>params</code> : An Object from where named parameters in <code>jdbc-uri-string</code> will be resolved.
+
+== Description ==
+
+This URI protocol provides a high-performance and secure, yet easy-to-use abstraction to SQL databases. Connections to databases are automatically pooled and all queries are handled as prepared statements, which are individually cached and reused when possible.
+
+Parameters to SQL queries should always be specified using the ESXX named parameter syntax (like <code>{name}</code>). There are two reasons for this: first and foremost, it ensures that parameters are correctly encoded in order to avoid SQL injections. Second, since every query is cached, the number of statements kept in memory are drastically reduced compared to if a new query would be created for each new combination of parameter values.
+
+The result set will be returned as an E4X XML variable. By default, each row will be enclosed by a <code>&lt;entry></code> element with an attribute named <code>resultSet</code> used to identify multiple result sets, and the rows will be enclosed in a <code>&lt;result></code>. (These element names may be overridden by setting the the parameters <code>$entry</code> and <code>$result</code>.) Inside each <code>&lt;entry></code> element, elements with the same name as the column label will contain the values produced by the query.
+
+SQL <code>INSERT</code> and <code>UPDATE</code> statements also returns an XML result, which contains the values in any columns that were automatically created, such as identity or auto-increment columns. Additionally, the <code>&lt;entry></code> will contain an attribute named <code>updateCount</code> which is set to the number of rows affected by the query.
+
+=== Example ===
+
+The following example demonstrates how the jdbc URI protocol can be used.
+
+<pre>
+var out = java.lang.System.out;
+
+function main(prg, name) {
+  if (arguments.length != 2) {
+    out.println("Usage: " + prg + " <name>");
+    return 10;
+  }
+
+  let db = new URI("jdbc:h2:mem:test");
+
+  db.query("create table t(id identity, name varchar)");
+
+  db.query("insert into t(name) values('rocket')");
+  db.query("insert into t(name) values('car')");
+  db.query("insert into t(name) values('bicycle')");
+
+  out.println("Inserting 'feet' -> "
+              + db.query("insert into t(name) values('feet')"));
+  out.println("Searching for '" + name + "' -> "
+              + db.query("select id as identifier, name from t where name = {n}", {
+                           n: name
+                         }));
+
+  return 0;
+}
+</pre>
+
+Below is a screen dump of how it might look when executed:
+
+<pre>
+[martin@elsa ~]$ ./test.js car
+Inserting 'feet' -> <result>
+  <entry resultSet="1" updateCount="1">
+    <identity>4</identity>
+  </entry>
+</result>
+Searching for 'car' -> <result>
+  <entry resultSet="1">
+    <identifier>2</identifier>
+    <name>car</name>
+  </entry>
+</result>
+</pre>
+
+== Properties ==
+
+None.
+
+== Methods ==
+
+None.
+
+= jdbc URI instances =
+
+== Properties ==
+
+None.
+
+== Methods ==
+
+; <code>append(''data''[, ''content-type''])</code>
+: Not supported.
+
+; <code>load([''content-type''])</code>
+: Not supported.
+
+; <code>query(''query''[, ''params''])</code>
+: Executes the SQL query ''query'' and returns the result as an E4X node. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
+
+; <code>remove()</code>
+: Not supported.
+
+; <code>save(''data''[, ''content-type''])</code>
+: Not supported.

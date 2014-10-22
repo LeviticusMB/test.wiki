@@ -1,0 +1,53 @@
+== Summary ==
+
+URL protocols not directly supported by ESXX.
+
+== Syntax ==
+
+<code>new URI(''base-uri''[, ''rel-resource''[, ''params'']])</code><br/>
+<code>new URI(''uri-string''[, ''params''])</code>
+
+== Parameters ==
+
+; <code>base-uri</code> : An existing <code>URI</code> object.
+
+; <code>rel-resource</code> : A string which will be relsolved against ''base-uri''. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
+
+; <code>uri-string</code> : An absolute or relative URI string which will be parsed and resolved. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
+
+; <code>params</code> : An Object from where named parameters in <code>rel-resource</code> or <code>uri-string</code> will be resolved.
+
+== Description ==
+
+URI protocols not directly supported by ESXX, such as ''ftp'', are delegated to Java's <code>URLConnection</code> class.
+
+== Properties ==
+
+None.
+
+== Methods ==
+
+None.
+
+= "URL" URI instances =
+
+== Properties ==
+
+None.
+
+== Methods ==
+
+; <code>append(''data''[, ''content-type''])</code>
+: Not suppored.
+
+; <code>load([''content-type''])</code>
+: Loads the contents from the resource and feeds it into a parser specified by the <code>''content-type''</code> argument. If unspecified, the default parser (''text/xml'') will be used.
+
+; <code>query(...)</code>
+: Not suppored.
+
+; <code>remove()</code>
+: Not suppored.
+
+; <code>save(''data''[, ''content-type''])</code>
+: Not suppored.

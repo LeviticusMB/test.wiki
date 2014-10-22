@@ -1,0 +1,48 @@
+== Summary ==
+
+The <tt>data</tt> URI protocol implements the URL scheme described in RFC 2397. It's a rather unusual protocol that includes the encoded resource directly in the URI itself.
+
+== Syntax ==
+
+<code>new URI(''data-uri-string''[, ''params''])</code>
+
+== Parameters ==
+
+; <code>data-uri-string</code> : A data URI string which will be parsed. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
+
+; <code>params</code> : An Object from where named parameters in <code>data-uri-string</code> will be resolved.
+
+== Description ==
+
+This URI protocol, which can be written to and read from, stores the data encoded in the URI itself, as described in RFC 2397.
+
+== Properties ==
+
+None.
+
+== Methods ==
+
+None.
+
+= data URI instances =
+
+== Properties ==
+
+None.
+
+== Methods ==
+
+; <code>append(''data''[, ''content-type''])</code>
+: Not supported.
+
+; <code>load([''content-type''])</code>
+: Loads the contents from the URI itself and feeds it into a parser specified by the <code>''content-type''</code> argument. If unspecified, the default parser (''text/plain;charset=US-ASCII'') will be used.
+
+; <code>query(...)</code>
+: Not supported.
+
+; <code>remove()</code>
+: Not supported.
+
+; <code>save(''data''[, ''content-type''])</code>
+: Serializes and writes <code>''data''</code> to the URI itself. <code>''content-type''</code> is used to override how the data is serialized.

@@ -1,0 +1,3 @@
+It's possible to directly create Java classes by using the <code>new</code> keyword on Java interfaces or abstract classes. Using <code>JavaAdapter</code>, it's possible to implement multiple interfaces or extend non-abstract Java classes.
+
+See [http://www.mozilla.org/rhino/ScriptingJava.html#javaAdapter Scripting Java] at MDC for more information.

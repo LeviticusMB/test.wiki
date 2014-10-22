@@ -1,0 +1,119 @@
+Welcome to the Hello world breakfast tutorial!
+
+This tutorial will guide you through your first ESXX app, a simple dynamic web site that returns "Hello world" in various ways.
+
+==Before you begin==
+
+The code from this tutorial is available in the ESXX distribution, in ''/usr/share/doc/esxx/examples/hello-world.esxx'' (Unix) or ''C:\Program Files\ESXX\examples\hello-world.esxx'' (English Windows). It's also available online, directly from the [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/hello-world.esxx Subversion repository].
+
+==Preparation==
+
+In order to complete this tutorial, you should have downloaded ESXX. You don't have to install it (simply unpacking the ZIP archive is enough), although it's recommended to do so.
+
+===Planning===
+
+The goals of this project are:
+
+* Return the string "Hello world" in various ESXX-supported data formats.
+* Make a dynamic index page with links to the various formats.
+
+==Let's go!==
+
+An ESXX app is defined by an XML file that ends in ''.esxx''. This file defines a set of ''request handlers'' that will be invoked by the server in response to browser requests. 
+
+* The handlers receive an [[ESXX - Request|ESXX.Request]]  object which includes various information about the request, such as cookies, query parameters etc. 
+* The return value of the handler should be an [[ESXX - Response|ESXX.Response]] object, which will be serialized and sent to the client. For convenience, the handler may return objects of different types as well, which will automatically be wrapped in an ''ESXX.Response'' object with an HTTP status code of ''200 OK''. Yet another option is to simply return an array, whose elements will the be used as constructor arguments to ''ESXX.Response''.
+
+So let's define the request handler we need. First, open a console window and start ESXX in HTTP server mode by executing '''esxx -H 7777'''. You may have to specify the full path to ''esxx'' or ''esxx.bat'' if you're just running ESXX from the unpacked ZIP archive.
+
+<pre>
+[martin@elsa Desktop]$ esxx -H 7777
+</pre>
+
+Next, create a file named ''hello-world.esxx'' in the same directory that you started ESXX from (''Desktop'', in the example above) and add the following lines:
+
+<pre>
+<esxx xmlns="http://esxx.org/1.0/">
+  <handlers>
+    <http method="GET" handler="hello" />
+  </handlers>
+</esxx>
+</pre>
+
+The ''method'' attribute specifies the HTTP method that will trigger the handler, and the optional ''uri'' attribute is a regular expression that will be matched on the path of the URI that follows ''&hellip;/hello-world.esxx'' (often called ''PATH_INFO''). The ''handler'' attribute specifies what JavaScript function to execute on a match.
+
+Save the file and visit ''http://localhost:7777/hello-world.esxx''. You should be looking at an error message that says something like "'GET' handler method hello not found" &mdash; which makes sense, since we haven't yet defined any function named ''hello''.
+
+So let's fix that. Add the following lines of code to the ''hello-world.esxx'':
+
+<pre>
+<?esxx
+
+function hello(req) {
+  var base = req.scriptURI.valueOf();
+
+  if (req.query.format) {
+    return world(req.query.format);
+  }
+
+  return [200, {},
+	  <html>
+	    <body>
+	      <h1>Please select a format</h1>
+	      <ul>
+	        <li><a href={ base + "?format=text"  }> Text  </a></li>
+	        <li><a href={ base + "?format=xml"   }> XML   </a></li>
+	        <li><a href={ base + "?format=json"  }> JSON  </a></li>
+	        <li><a href={ base + "?format=image" }> Image </a></li>
+	      </ul>
+            </body>
+	  </html>,
+	  "text/html"];
+}
+
+?>
+</pre>
+
+If you revisit ''http://localhost:7777/hello-world.esxx'', you should have five links to select from, each invoking the script using with a different value for the ''format'' query parameter.
+
+The function we just defined returns (assuming ''req.query.format'' is false or undefined) a JavaScript array with four elements, which will be used as constructor arguments to ''ESXX.Response''. 
+
+* The first argument is the HTTP status code.
+* The second argument is an empty hash of HTTP headers to send.
+* The third argument is the response body to send.
+* The fourth argument specifies the content-type.
+
+Notice how we're using real inline XML for the response body, and that we can include JavaScript calculations inside braces. You can read more about E4X [http://developer.mozilla.org/en/Core_JavaScript_1.5_Guide/Processing_XML_with_E4X here]. By using inline XML instead of plain old strings, the server guarantees that you never output invalid XML or become a victim of [http://en.wikipedia.org/wiki/Cross-site_scripting XSS attacks].
+
+Should you click on a link, you'll get an error message saying that ''world()'' is not defined. This is because in that case, there is a query parameter named ''format'' present, which means that ''req.query.format'' will no longer be undefined.
+
+We can now finish the Hello world tutorial by defining the ''world()'' function. Add the following lines just before the line that says '''?>''':
+
+<pre>
+function world(format) {
+  switch (format) {
+    case "text":
+      return "Hello world";
+
+    case "xml":
+      return <xml><hello/><world/></xml>;
+
+    case "json":
+      return { hello: "world" };
+
+    case "image": {
+      with (JavaImporter(java.awt, java.awt.image)) {
+        var img = new BufferedImage(100, 32, BufferedImage.TYPE_3BYTE_BGR);
+        img.createGraphics().drawString("Hello world", 20, 20);
+        return img;
+      }
+    }
+  }
+}
+</pre>
+
+That's it!
+
+==Closing remark==
+
+In this tutorial, we returned HTML directly from a request handler. There is nothing wrong with that per se, but for larger projects the recommended workflow is to return plain XML from the request handlers and use XSLT templates to render the HTML.

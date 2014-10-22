@@ -1,0 +1,28 @@
+<code>JavaImporter</code> is the preferred way to import Java classes and packages. Here's an example of how it may be used:
+
+<pre>
+with (JavaImporter(javax.swing,
+                   java.awt.BorderLayout,
+                   java.awt.GridLayout)) {
+  function GUI() {
+    var panel = new JPanel(new GridLayout(2, 2));
+
+    ["NW", "NE", "SW", "SE"].forEach(function (n) { panel.add(new JButton(n)); });
+
+    this.frame = new JFrame("GUI");
+    this.frame.add(new JLabel("Select a direction:"), BorderLayout.NORTH);
+    this.frame.add(panel, BorderLayout.CENTER);
+
+    this.frame.locationRelativeTo = null;
+    this.frame.pack();
+    this.frame.visible = true;
+  }
+
+  function GUI.prototype.hide() {
+    this.frame.visible = false;
+  }
+}
+</pre>
+
+
+See [http://www.mozilla.org/rhino/ScriptingJava.html#JavaImporter Scripting Java] at MDC for more information.

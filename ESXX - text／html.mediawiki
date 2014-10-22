@@ -1,0 +1,23 @@
+==Parser==
+
+The ''text/html'' parser reads a character string of possibly invalid HTML, sanitizes it using [http://htmlcleaner.sourceforge.net/ HtmlCleaner] and creates an E4X XML object containing a well-formed HTML document, respecting the ''charset'' parameter if specified.
+
+===Example===
+<pre>
+function main() {
+  // Simulate load() from an external HTML resource
+  var html = "<body><title>Title<p>Paragraph</body>";
+  var uri  = new URI("data:text/html,{body}", { body: html });
+  var obj  = uri.load();
+
+  if (obj.head.title == "Title" && obj.body.p[0] == "Paragraph") {
+    esxx.log.info("OK");
+  }
+
+  return 0;
+}
+</pre>
+
+==Serializer==
+
+There is no ''text/html'' serializer per se. Instead, an E4X XML object or a W3C DOM Node is transformed by a Saxon XSLT stylesheet, which creates an XML, HTML, XHTML or plain text string. See [[ESXX - application/xml|application/xml]].

@@ -1,0 +1,10 @@
+# Update CMakeLists.txt to reflect the new version/release number.
+# Make sure CHANGES.txt is up-to-date.
+# Create a tag: <code>svn cp https://svn.berlios.de/svnroot/repos/esxx/trunk https://svn.berlios.de/svnroot/repos/esxx/tags/0.9.2008xxxx</code>.
+# Export tag.
+# In Win32, open a VC++ command line console.
+# From the tag directory, execute make_package.sh or make_package.bat.
+# Publish files using publish_package.sh or publish_package.bat.
+# At BerliOS, create a [https://developer.berlios.de/project/admin/newrelease.php?package_id=4769&group_id=9645 new release] of the "esxx" package. All files should have "Any" as processor arch, even the Win32 installer.
+# Add a news item at BerliOS and a blog entry at Blogspot.
+# Create a release at [http://freshmeat.net/projects/esxx/releases/new freshmeat.net], [http://upload.cnet.com/3973-21_5-0.html upload.com] and [http://osx.iusethis.com/app/new_version/9546 osx.iusethis.com].

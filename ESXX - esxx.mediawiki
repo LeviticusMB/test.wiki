@@ -1,0 +1,82 @@
+== Summary ==
+
+The <code>ESXX</code> class contains ESXX utility methods.
+
+== Syntax ==
+
+No public constructors.
+
+== Parameters ==
+
+None.
+
+== Description ==
+
+In order to keep the global namespace as pollution free as possible, all ESXX-provided utility functions are provided in one single object, [[ESXX - esxx|esxx]], which is an instance of this class.
+
+== Properties ==
+
+None.
+
+== Methods ==
+
+None.
+
+= <code>ESXX</code> instances =
+
+Note that there is exactly one instance of the <code>ESXX</code> class per application, which is always available as ''esxx'' in the global scope.
+
+== Properties ==
+
+; document
+: The main XML document as an E4X object. This property may be modified.
+
+; host
+: When ESXX is embedded, this may refer to a host object that the embedding code sets. When ESXX is delplyed as a Servlet, ''host'' will refer to that Servlet.
+
+; location
+: The location of the current source file as a (file) <code>[[ESXX - URI|URI]]</code> object. This property is only available while an application is initializing and will be <code>null</code> when accessed from code started by a request handler or the main() function.
+
+; log
+: The per-application <code>[[ESXX - Logger|ESXX.Logger]]</code> instance.
+
+; paths
+: An array of (file) <code>[[ESXX - URI|URI]]</code> objects that defines what locations will be searched by the [[ESXX - ESXX.include|include]]() method. This property may be modified.
+
+; pls
+: An <code>[[ESXX - LRUCache|ESXX.LRUCache]]</code> object that can be used as ''process-local storage'' in a thread-safe manner, without having to worry about using <code>esxx.sync()</code>. When the application is terminated or restarted, the <code>LRUCache</code> object will be deleted (automatically invoking all its destructor).
+
+; tls
+: An <code>[[ESXX - LRUCache|ESXX.LRUCache]]</code> object that can be used as ''thread-local storage''. Each thread will get its own version of the <code>LRUCache</code> object and when a thread (or rather, Rhino Context) is terminated, the <code>LRUCache</code> object will be deleted (automatically invoking all its destructor).
+
+; uri
+: The location of the main XML document as a (file) <code>[[ESXX - URI|URI]]</code> object.
+
+; wd
+: The current working directory as a (file) <code>[[ESXX - URI|URI]]</code> object. This affects how relative URIs are resolved. This property may be modified.
+
+== Methods ==
+
+; [[ESXX - ESXX.checkTimeout|checkTimeout]]()
+: Throws an exception if the global request timeout has been reached.
+
+; [[ESXX - ESXX.include|include]](''location''[, ''scope''])
+: Includes and executes another JavaScript file. Relative URIs are first resolved against the ''wd'' property, then each of the URIs in ''paths'' until the file is found. If ''scope'' is specified, the definitions will be put into that scope instead of the default scope (which is usually the global scope).
+
+; [[ESXX - ESXX.map|map]](''workload'', ''function''[, ''timeout''[, ''limit'']])
+: Executes ''function'' in parallel, once for each member of the ''workload'' array. Will wait until all functions have returned or until ''timeout'' seconds has passed. No more than ''limit'' functions will execute at the same time.
+
+; [[ESXX - ESXX.notify|notify]](''object'')
+: Synchronizes on ''object'' and then wakes up one waiting thread.
+
+; [[ESXX - ESXX.notifyAll|notifyAll]](''object'')
+: Synchronizes on ''object'' and wakes up all waiting threads.
+
+; [[ESXX - ESXX.parallel|parallel]](''functions''[, ''args''[, ''timeout''[, ''limit'']]])
+: Executes all functions in the array ''functions'' in parallel, optionally sending the objects in the ''args'' array as parameters. Will wait until all functions have returned or until ''timeout'' seconds has passed. No more than ''limit'' functions will execute at the same time.
+
+; [[ESXX - ESXX.sync|sync]](''function'')
+: Returns a new function that synchronizes on <code>this</code> and then calls ''function''.
+
+; [[ESXX - ESXX.wait|wait]](''object''[, ''timeout''[, ''function'']])
+: Synchronizes on ''object'' and then waits forever or for ''timeout'' seconds. If ''function'' is also supplied, wait until ''function'' returns true. Returns false if the method exited because of a timeout.

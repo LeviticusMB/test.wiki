@@ -1,0 +1,1128 @@
+Welcome to The Ajax Blog lunch-break tutorial!
+
+During the next 30-45 minutes, you will build your own database-driven blog engine, complete with a [http://esxx.org/gfx/ajax-blog/TheAjaxBlog-Front.jpg stylish layout], [http://esxx.org/gfx/ajax-blog/TheAjaxBlog-Post.jpg user feedback forms] and an advanced  [http://esxx.org/gfx/ajax-blog/TheAjaxBlog-AdminUI.jpg AJAX administration user interface]. Everything will be built from scratch, without generated code or any other magic whatsoever.
+
+Unlike many other web development tools, ESXX does not dictate how you build sites or web applications. It does allow you to quickly build advanced, secure web sites and services, and it does encourage you to use its unparalleled XML processing capabilities and XSLT template engine, but almost every part of ESXX is optional.
+
+You, as a developer, are always in charge, not the framework.
+
+But honestly, starting with nothing but ESXX, a text editor and a web browser, and having a fully working blog within 30 minutes, is that really possible? It is, at least if you cut and paste a bit. So bring some take-away food, and let's get started!
+
+==Before you begin==
+
+All files from this tutorial are available in the ESXX distribution, in ''/usr/share/doc/esxx/examples/ajax-blog/'' (Unix) or ''C:\Program Files\ESXX\examples\ajax-blog\'' (English Windows). They are also available online, directly from the [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/ Subversion repository].
+
+And one more thing: ESXX can execute JavaScript files directly from the command line. When invoked this way, ESXX expects the file to contain a ''main()'' function, which will be executed. You can use this while developing, to test the code you write. The ''Logger'' object in ''esxx.log'' or the ''ESXX.Request'' object can be used for logging, or you can use ''java.lang.System.out()'' to write directly to the console.
+
+The [[ESXX - The runtime|Runtime reference]] and [[ESXX - Applications|Creating ESXX applications]] wiki sections might be useful as a reference during this tutorial.
+
+Tip: The ''--db-console'' command line option starts H2's database console, which can be used to execute test queries and inspect the blog database. Type '''esxx --db-console -- -?''' to get some help on the database console.
+
+==Preparation==
+
+In order to complete this tutorial, you should have downloaded ESXX. You don't have to install it (simply unpacking the ZIP archive is enough), although it's recommended to do so. The tutorial was created on a Windows computer, but generally speaking, ESXX runs best on Linux, OSX or OpenSolaris. On the other hand, not testing your code using Internet Explorer is hardly an option, so in any case, access to a Windows computer or virtual machine is a must when you write your own programs. For this tutorial, though, any OS will do.
+
+===Planning===
+
+Before we start, we need to know what we are going to create, so let's make a wish list:
+
+* The front page should display a list of blog posts.
+* Each post should have a title, a body, a creation date and zero or more comments.
+* Each comment should have a body and a creation date.
+* The comments should not be visible on the front page, although we do want to display how many comments each post has.
+* Anybody should be able to add a comment to a blog post.
+* The owner should be able to
+** Add new posts.
+** Edit posts.
+** Delete posts. Deleting a post should delete all its comments as well.
+** Edit/censor comments.
+** Delete comments.
+* Blog posts and comments must allow (X)HTML formatting and should be stored in an SQL database. We must never store invalid XML in the database.
+
+===Directory structure setup===
+
+We also need to decide our filesystem structure. First, create a directory named ''ajax-blog'' and inside, create the directories ''public'', ''src'' and ''test''. Finally, inside the ''public'' directory, create ''css'', ''img'' and ''js'', so that you end up with this hierarchy:
+
+* ajax-blog
+** public
+*** css
+*** img
+*** js
+** src
+** test
+
+When the code is eventually deployed live, we'll map the ''public'' directory to a public URL and serve its content to the world. No secrets should ever be placed here, since anyone with a browser may access it.
+
+The ''src'' directory will contain the server-side JavaScript and XSLT files for this project.
+
+The ''test'' directory will contain test cases, used during development. JavaScript, being a dynamic language, implies that testing is just as important as it is in PHP, Perl or Ruby projects.
+
+==SQL Database Access==
+
+Top-down or bottom-up? It all depends. In this tutorial, we'll write the database code first, but we could just as well have started with the web service API instead.
+
+ESXX is not PHP, so we definitely want to keep the database code, main logic and presentation/layout separated from each other. For this reason, we'll create a JavaScript class, ''BlogDB'', that deals with all the SQL and database parts. 
+
+The data format of choice in ESXX is XML. This may sound strange a first, but as you'll see, it fits really well with ESXX's [http://developer.mozilla.org/en/Core_JavaScript_1.5_Guide/Processing_XML_with_E4X E4X] support and its layout engine of choice, [http://en.wikipedia.org/wiki/XSLT XSLT 2.0]. Anyway, this means that many methods in ''BlogDB'' will return XML nodes, which happens to be the same format that is returned by the SQL query method ESXX provides.
+
+Communication with external resources is done via the built-in ''URI'' class. Several URI protocols are supported, such as ''file:'', ''http:'' and ''ldap:''. For SQL databases, the URI protocol is ''jdbc:''. ESXX also comes with an embedded SQL database called [http://www.h2database.com/ H2], which we'll use in this tutorial.
+
+===src/BlogDB.js===
+
+Time to finally write some code. Open a text editor and create a new file called ''src/BlogDB.js'' with the following content:
+
+<pre>
+function BlogDB(dburi) {
+  this.dbURI = new URI(dburi);
+}
+
+function BlogDB.prototype.checkDB() {
+  return this.dbURI.query("SELECT count(*) AS cnt " +
+			  "FROM information_schema.tables " +
+			  "WHERE table_name = 'POSTS' OR table_name = 'COMMENTS'").entry.cnt == 2;
+}
+
+function BlogDB.prototype.createDB() {
+  this.dbURI.query("create table posts ("
+		   + "id identity not null, "
+		   + "title varchar not null, "
+		   + "body varchar not null, "
+		   + "created timestamp not null, "
+		   + "updated timestamp not null, "
+		   + "primary key (id) "
+		   + ")");
+
+  this.dbURI.query("create table comments ("
+		   + "id identity not null, "
+		   + "post_id int not null, "
+		   + "body varchar not null, "
+		   + "created timestamp not null, "
+		   + "updated timestamp not null, "
+		   + "primary key (id), "
+		   + "foreign key (post_id) references posts (id) on delete cascade"
+		   + ")");
+}
+
+function BlogDB.prototype.destroyDB() {
+  this.dbURI.query("drop table posts if exists ");
+  this.dbURI.query("drop table comments if exists");
+}
+
+function BlogDB.prototype.recreateDB() {
+  this.destroyDB();
+  this.createDB();
+}
+</pre>
+
+Now what's all this? 
+
+; function BlogDB(dburi)
+: Let's start with the class constructor. It expects a string as single argument and uses that string to create an ''URI'' object, which is stored as an instance variable, ''dbURI''. This means that if the URI string begins with ''jdbc:'', we now have a connection pool to the specified SQL database.
+
+; function BlogDB.prototype.checkDB()
+: This instance function is used to check if the database tables already exist, by calling the ''query()'' method on the ''URI'' object. The SQL query inspects the special ''information_schema.tables'' table and counts all rows where ''table_name'' is either ''POSTS'' or ''COMMENTS''. If the count is 2 (that is, both tables exist), ''checkDB()'' returns true.
+
+; function BlogDB.prototype.createDB()
+: Using two SQL queries, the database tables are created according to our wish list from the planning section, with the addition of the ''updated'' column, which might be nice to have too. The ''comments'' table is linked to the ''posts'' table using a foreign key constraint, and we also tell the database to automatically delete all comments for a blog post if the post is deleted.
+
+; function BlogDB.prototype.destroyDB()
+: This function simply deletes the two tables ''posts'' and ''comments''.
+
+; function BlogDB.prototype.recreateDB()
+: ''recreateDB'' recreates the database from scratch.
+
+One thing is worth explaining more in detail here: In ''checkDB()'', the result of the ''URI.prototype.query()'' method might look something like this: 
+
+<pre>
+<result>
+  <entry resultSet="1">
+    <cnt>2</cnt>
+  </entry>
+</result>
+</pre>
+
+This is how SQL result sets are normally returned: as an XML element named ''result'' containing ''entry'' elements which in turn contains elements named from the column names in the SQL query. (Entries from multiple result sets can be separated using the ''resultSet'' attribute.)
+
+Next up: code to add a blog post to the database.
+
+<pre>
+function BlogDB.prototype.addPost(title, body) {
+  let res = this.dbURI.query("insert into posts (title, body, created, updated) "
+			     + "values ({t}, {b}, NOW(), NOW())", {
+			       t: title,
+			       b: body
+			     });
+  return parseInt(res.entry.identity);
+}
+</pre>
+
+''addPost()'' demonstrates three things:
+
+# The ''URI.prototype.query()'' method can take a second argument containing property values, which can be referred to from the SQL query using the ''{propname}'' syntax.
+# The result of SQL ''INSERT'' (and ''UPDATE'') statements is a result set containing the number of affected rows and the value of automatically generated keys (''identity'' in this case, which is the value of the ''id'' column).
+# The result when working with XML nodes using E4X in JavaScript is either an XML or an XMLList object. If you want to return ''res.entry.identity'' as a number and not an XML node, it must be converted using ''parseInt()''. E4X does have a few pitfalls, just like JavaScript itself, but once you understand what's going on, E4X is extremely powerful and very easy to use.
+
+At this point, it's definitely time to test the functions you've just written, if you haven't already. Add a ''main()'' function to the file with the following content:
+
+<pre>
+function main() {
+  let db = new BlogDB("jdbc:h2:mem:BlogDB-test");
+  
+  if (!db.checkDB()) {
+    esxx.log.info("Creating Blog Database.");
+    db.createDB();
+  }
+
+  let id = db.addPost("First post", "This is the first blog post.");
+
+  esxx.log.info("Added blog post #" + id);
+
+  esxx.log.info(db.dbURI.query("select * from posts"));
+
+  esxx.log.info("Destroying Blog Database.");
+  db.destroyDB();
+  
+  return 0;
+}
+</pre>
+
+This demonstrates a nifty feature of the H2 database: an in-memory, volatile database named ''BlogDB-test'' can be created by simply using a ''jdbc:h2:mem:BlogDB-test'' URI string. Now execute the ''BlogDB.js'' file using ''esxx-js'':
+
+<pre>
+J:\ajax-blog>esxx-js src\BlogDB.js
+[INFO] BlogDB: Creating Blog Database.
+[INFO] BlogDB: Added blog post #1
+[INFO] BlogDB: <result>
+  <entry resultSet="1">
+    <id>1</id>
+    <title>First post</title>
+    <body>This is the first blog post.</body>
+    <created>2009-03-22 13:23:07.277</created>
+    <updated>2009-03-22 13:23:07.279</updated>
+  </entry>
+</result>
+[INFO] BlogDB: Destroying Blog Database.
+J:\ajax-blog>
+</pre>
+
+Phew, it looks like it's working. Notice how the ''<entry>'' element is populated with sub-elements named after the ''posts'' table's column names.
+
+A few more methods are needed to complete the blog post API:
+
+<pre>
+function BlogDB.prototype.getPost(id) {
+  return this.dbURI.query(
+    "select *, (select count(*) from comments where post_id = {i}) as comments "
+      + "from posts where id = {i}  ", {
+	i: id,
+	$entry:  "post"
+      }).post[0];
+}
+
+function BlogDB.prototype.updatePost(id, title, body) {
+  return this.dbURI.query("update posts "
+			  + "set title = {t}, body = {b}, updated = NOW() "
+			  + "where id = {i}", {
+			    i: id,
+			    t: title,
+			    b: body
+			  }).entry.@updateCount == 1;
+}
+
+function BlogDB.prototype.deletePost(id) {
+  return this.dbURI.query("delete from posts where id = {i}", {
+			    i: id
+			  }).entry.@updateCount == 1;
+}
+
+function BlogDB.prototype.listPosts(limit) {
+  return this.dbURI.query(
+    "select *, (select count(*) from comments where post_id = p.id) as comments "
+      + "from posts p "
+      + "order by id desc "
+      + "limit " + parseInt(limit), {
+	$result: "posts",
+	$entry:  "post"
+      });
+}
+</pre>
+
+The only thing worth noting here is that the name of the ''result'' and ''entry'' elements can be changed by setting ''$result'' and ''$entry'' on the property object. Thus, ''BlogDB.prototype.getPost()'' returns an XML node that looks something like this:
+
+<pre>
+<post resultSet="1">
+  <id>1</id>
+  <title>Blog title</title>
+  <body>Blah blah blah</body>
+  <created>2009-03-08 21:53:37.91</created>
+  <updated>2009-03-21 20:50:46.498</updated>
+  <comments>3</comments>
+</post>
+</pre>
+
+while ''BlogDB.prototype.listPosts()'' returns a list of ''post'' elements, like this:
+
+<pre>
+<posts>
+  <post resultSet="1">
+    <id>1</id>
+    &hellip;
+  </post>
+  <post resultSet="1">
+    <id>2</id>
+    &hellip;
+  </post>
+  &hellip;
+</posts>
+</pre>
+
+''BlogDB.prototype.updatePost()'' and ''BlogDB.prototype.deletePost()'' return a boolean value, indicating if the number of updated rows in the database matched the expected count.
+
+Let's complete the ''BlogDB'' class by adding the methods that deal with user comments:
+
+<pre>
+function BlogDB.prototype.addComment(post_id, body) {
+  let res = this.dbURI.query("insert into comments (post_id, body, created, updated) "
+			     + "values ({p}, {b}, NOW(), NOW())", {
+			       p: post_id,
+			       b: body
+			     });
+  return parseInt(res.entry.identity);
+}
+
+function BlogDB.prototype.getComment(post_id, id) {
+  return this.dbURI.query("select * from comments "
+			  + "where id = {i} and post_id = {p} ", {
+			    p: post_id,
+			    i: id,
+			    $entry:  "comment"
+			  }).comment[0];
+}
+
+function BlogDB.prototype.updateComment(post_id, id, body) {
+  return this.dbURI.query("update comments "
+			  + "set body = {b}, updated = NOW() "
+			  + "where id = {i} and post_id = {p}", {
+			    p: post_id,
+			    i: id,
+			    b: body
+			  }).entry.@updateCount == 1;
+}
+
+function BlogDB.prototype.deleteComment(post_id, id) {
+  return this.dbURI.query("delete from comments where id = {i} and post_id = {p}", {
+			    p: post_id,
+			    i: id
+			  }).entry.@updateCount == 1;
+}
+
+function BlogDB.prototype.listComments(post_id, limit) {
+  return this.dbURI.query("select * from comments "
+			  + "where post_id = {p} "
+			  + "order by id "
+			  + "limit " + parseInt(limit), {
+			    p: post_id,
+			    $result: "comments",
+			    $entry:  "comment"
+			  });
+}
+</pre>
+
+That's it! Now get rid of the ''main()'' function, if it's still there. The SQL database access layer is now complete.
+
+==Testing==
+
+When writing code like this, you will probably use a ''main()'' function to test each method from the command line as you write your program. But there is an even better way to verify that the code you write does what you expect it to, and that is to write real, automated tests. Not only will this lead to better code (since a test case tend to check more aspects of a class than ad-hoc code), it will also make it easier for you in the future, when you add new functionality or otherwise improve your code.
+
+===test/BlogDB-test.js===
+
+This is why during the development of the ''BlogDB'' class, I also wrote ''test/BlogDB-test.js'', which is available [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/test/BlogDB-test.js here]. Download it and save it as ''test/BlogDB-test.js'', then execute it from the command line using ''esxx-js'' to make sure your ''BlogDB'' implementation is error free.
+
+<pre>
+J:\ajax-blog>esxx-js test\BlogDB-test.js
+Running testComments() ... OK
+Running testPosts() ... OK
+Running testDB() ... OK
+J:\ajax-blog>
+</pre>
+
+The testing framework of ESXX is not yet finished or even finalized, which is why I won't spend more time describing it here. It's a target for another tutorial.
+
+==Blog web services==
+
+With the database layer now completed and tested, it's time to move on. We'd like to create a web service API that can be used to manipulate blog posts and comments, an API which we will then use from the AJAX administration UI.
+
+First, open a terminal window/command prompt, ''cd'' into the ''ajax-blog/public'' directory and start ESXX in HTTP server mode on port 7777 using '''esxx -H 7777'''. ESXX will now serve files from ''public'' on HTTP port 7777.
+
+===public/index.esxx===
+
+Then create a file named ''public/index.esxx''. This XML file defines the ESXX web application:
+
+<pre>
+<!DOCTYPE esxx [
+  <!ENTITY post_id    "(?{post_id}\d+)">
+  <!ENTITY comment_id "(?{comment_id}\d+)">
+]>
+
+<?esxx-include href="../blog.js"?>
+
+<esxx xmlns="http://esxx.org/1.0/">
+  <handlers>
+    <http method="GET"    uri="/posts/"          handler="blog.listPosts"/>
+    <http method="POST"   uri="/posts/"          handler="blog.addPost"/>
+    <http method="GET"    uri="/posts/&post_id;" handler="blog.getPost"/>
+    <http method="PUT"    uri="/posts/&post_id;" handler="blog.updatePost"/>
+    <http method="DELETE" uri="/posts/&post_id;" handler="blog.deletePost"/>
+
+    <http method="GET"    uri="/posts/&post_id;/"             handler="blog.listComments"/>
+    <http method="POST"   uri="/posts/&post_id;/"             handler="blog.addComment"/>
+    <http method="GET"    uri="/posts/&post_id;/&comment_id;" handler="blog.getComment"/>
+    <http method="PUT"    uri="/posts/&post_id;/&comment_id;" handler="blog.updateComment"/>
+    <http method="DELETE" uri="/posts/&post_id;/&comment_id;" handler="blog.deleteComment"/>
+  </handlers>
+</esxx>
+</pre>
+
+The ''.esxx'' file instructs ESXX how to set up the application and how HTTP requests should map to JavaScript functions. Let's start from the beginning:
+
+# The '''DOCTYPE''' part is just there so we can define two shortcuts, ''post_id'' and ''comment_id'', which can later be expanded with &post_id; and &comment_id;. In this case, both expand to a named regular expression that matches one or more decimal digits. We'll talk more about this below.
+# The '''<?esxx-include ?>''' PI loads the file ''blog.js'' from the ''ajax-blog'' directory into memory. We'll get back to this file later.
+# Finally, a number of HTTP request '''handlers''' are defined, each having different HTTP verbs or URIs. For each request, ESXX matches these handlers in order (but very quickly, using a state machine), until it finds one that matches. It then invokes the JavaScript function or method specified by the ''handler'' attribute. If the matched URI contained a named regular expression, that part of the URI will be also made available to the handler. 
+
+Using the ''index.esxx'' file as an example, assume the browser issues a GET request to the URI ''http://localhost:7777/index.esxx/posts/1/2''. ESXX will then invoke ''blog.getComment(req)'' with an ''ESXX.Request'' object as the ''req'' argument. Because of the named regular expressions in the URI, ''req.args.post_id'' will be set to ''1'' and ''req.args.comment_id'' will be set to ''2''.
+
+Named regular expressions are very useful, but they can also be a bitch to type, which is why we use XML entities to define shortcuts, so we only have to write the regex once.
+
+In summary, the following HTTP services are defined by ''index.esxx'':
+
+* Posts
+** To list posts, issue a GET request to ''http://localhost:7777/index.esxx/posts/''.
+** To add a post, issue a POST request to ''http://localhost:7777/index.esxx/posts/''.
+** To fetch post #1, issue a GET request to ''http://localhost:7777/index.esxx/posts/1''.
+** To modify post #1, issue a PUT request to ''http://localhost:7777/index.esxx/posts/1''.
+** To delete post #1, issue a DELETE request to ''http://localhost:7777/index.esxx/posts/1''.
+* Comments
+** To list comments to post #1, issue a GET request to ''http://localhost:7777/index.esxx/posts/1/''.
+** To add a comment to post #1, issue a POST request to ''http://localhost:7777/index.esxx/posts/1/''.
+** To fetch comment #2 to post #1, issue a GET request to ''http://localhost:7777/index.esxx/posts/1/2''.
+** To modify comment #2 to post #1, issue a PUT request to ''http://localhost:7777/index.esxx/posts/1/2''.
+** To delete comment #2 to post #1, issue a DELETE request to ''http://localhost:7777/index.esxx/posts/1/2''.
+
+===blog.js===
+
+The ''public/index.esxx'' references a file called ''blog.js''. This JavaScript file is used to set up or bootstrap the application environment. Create it directly inside the ''ajax-blog'' directory, with the following content:
+
+<pre>
+esxx.include("src/Blog.js");
+
+XML.ignoreWhitespace = false;
+XML.prettyPrinting   = false;
+
+var blog = new Blog("jdbc:h2:Blog", "admin", "admin");
+</pre>
+
+As you can see, it doesn't do much: it imports the class ''Blog'' from ''src/Blog.js'' (which we'll create in a moment), turns off E4X' magic XML formatting (which is important, since we'll be working with XHTML data where whitespace has meaning) and creates a global object called ''blog''. The arguments, if you're curious, are the JDBC URI that specifies what SQL database to use, an admin username and the admin password.
+
+We ''could'' have included these lines directly inside ''public/index.esxx'' if we wanted, but as they contain the administrator username and password, we want to keep it away from the ''public'' directory.
+
+===src/Blog.js===
+
+Let's move on the to web service API implementation, the ''Blog'' class defined in ''src/Blog.js'':
+
+<pre>
+esxx.include("BlogDB.js");
+
+function Blog(dburi, username, password) {
+  this.db = new BlogDB(dburi);
+  this.username = username;
+  this.password = password;
+
+  // Create the database, if missing, and add first post
+  if (!this.db.checkDB()) {
+    esxx.log.info("Creating Blog database " + dburi);
+    this.db.createDB();
+
+    let one = this.db.addPost("First post", 
+			      <>
+			      Oh my, this ESXX thing 
+			      is <em>really</em> something!
+			      </>.toXMLString());
+    this.db.addComment(one, "Sure is.");
+    this.db.addComment(one, "Yep, it really rocks!");
+  }
+}
+
+function Blog.prototype.listPosts(req) {
+  let posts = this.db.listPosts(req.query.limit || 100);
+
+  return Blog.fixResponse(req, posts, false);
+}
+</pre>
+
+The constructor is nothing special: it just creates a ''BlogDB'' object and, if the database is empty, creates initializes it with a dummy post and two fake comments.
+
+''Blog.prototype.listPosts()'' is also rather trivial. This method is the request handler for URIs that look something like ''http://localhost:7777/index.esxx/posts/''. It simply calls ''BlogDB.prototype.listPosts()'', runs the result through ''Blog.fixResponse()'' and returns it. ''Blog.fixResponse()'' is a helper function that makes the response from the database query a bit more "RESTful". Just add it to ''src/Blog.js'':
+
+<pre>
+function Blog.fixResponse(req, xml, html) {
+  delete xml.@resultSet; // We don't want this
+
+  switch (xml.localName()) {
+    case "posts":
+      // Add URIs to all posts
+      for each (let post in xml.post) {
+	Blog.fixResponse(req, post, html);
+      }
+      break;
+
+    case "post": {
+      xml.@href = Blog.getPostLocation(req, xml.id, html);
+      xml.title.* = new XMLList(xml.title.toString());
+      xml.body.* = new XMLList(xml.body.toString());
+      break;
+    }
+
+    case "comments":
+      for each (let comment in xml.comment) {
+	Blog.fixResponse(req, comment, html);
+      }
+      break;
+
+    case "comment":
+      xml.@href = Blog.getCommentLocation(req, xml.post_id, xml.id, html);
+      xml.body.* = new XMLList(xml.body.toString());
+      break;
+  }
+
+  return xml;
+}
+
+function Blog.getPostLocation(req, post_id, html) {
+  return new URI(req.scriptURI, "posts/{p}" + (html ? ".html" : ""), {
+		   p: post_id
+		 }).valueOf();
+}
+
+function Blog.getCommentLocation(req, post_id, comment_id, html) {
+  return new URI(req.scriptURI, "posts/{p}/{c}" + (html ? ".html" : ""), {
+		   p: post_id,
+		   c: comment_id
+		 }).valueOf();
+}
+</pre>
+
+Don't worry to much about these helper methods. Instead, open up a web browser, visit ''http://localhost:7777/index.esxx/posts/'' and verify that your web service is working. You should see something like this in the browser window:
+
+<pre>
+<posts>
+  <post href="http://localhost:7777/index.esxx/posts/1">
+    <id>1</id> 
+    <title>First post</title> 
+    <body>
+      Oh my, this ESXX thing is 
+      <em>really</em> 
+      something! 
+    </body>
+    <created>2009-03-22 17:29:26.701</created> 
+    <updated>2009-03-22 17:29:26.702</updated> 
+    <comments>2</comments> 
+  </post>
+</posts>
+<!--Start ESXX Request Log
+End ESXX Request Log--> 
+</pre>
+
+In the console window, where you started ESXX in HTTP server mode, you should be looking at something like this:
+
+<pre>
+J:\ajax-blog\public>esxx -H 7777
+[INFO] index: Creating Blog database jdbc:h2:Blog
+</pre>
+
+Isn't that sweet? Next, we need to be able to add new blog entries:
+
+<pre>
+function Blog.prototype.addPost(req) {
+  if (req.contentType != "application/xml") {
+    return [ESXX.Response.UNSUPPORTED_MEDIA_TYPE, {},
+	    <error>Posts must be submitted as 'application/xml'.</error>];
+  }
+  
+  let title = req.message.title.*.toXMLString();
+  let body  = req.message.body.*.toXMLString();
+  
+  if (!title || !body) {
+    return [ESXX.Response.UNPROCESSABLE_ENTITY, {},
+	    <error>Posts must have a non-empty title and body.</error>];
+  }
+
+  let post_id = this.db.addPost(title, body);
+
+  return [ESXX.Response.CREATED, { Location: Blog.getPostLocation(req, post_id, false) }];
+}
+</pre>
+
+''req.message'' contains the request entity; in this case, we expect it to be an XML document with with (at least) two elements, ''title'' and ''body''. If ''req.contentType'' is ''application/xml'', we '''know''' that req.message is an XML object and well-formed, so we simply XML-encode the body and title (using ''toXMLString()'' on the child nodes), add it to the database and return an appropriate HTTP response.
+
+When creating web services like this, it can be handy to use ESXX in command line mode, acting as a web client. For instance, the following tiny program adds a new post to the database using the web service API we just wrote:
+
+<pre>
+XML.ignoreWhitespace = false;
+
+function main(prog, url) {
+  let ws = new URI(url || "http://localhost:7777/index.esxx/posts/")
+
+  ws.append(<post>
+              <title>A scripted title</title>
+              <body>A <em>scripted</em> <b>XHTML</b> body.</body>
+            </post>);
+
+  return 0;
+}
+</pre>
+
+Alright, let's complete the rest of the handlers:
+
+<pre>
+function Blog.prototype.getPost(req) {
+  let post = this.db.getPost(req.args.post_id);
+
+  if (!post || post.length() == 0) {
+    return [ESXX.Response.NOT_FOUND, {},
+	    <error>Post {req.args.post_id} not found.</error>];
+  }
+
+  return Blog.fixResponse(req, post, false);
+}
+
+function Blog.prototype.updatePost(req) {
+  if (req.contentType != "application/xml") {
+    return [ESXX.Response.UNSUPPORTED_MEDIA_TYPE, {},
+	    <error>Posts must be submitted as 'application/xml'.</error>];
+  }
+
+  let title = req.message.title.*.toXMLString();
+  let body  = req.message.body.*.toXMLString();
+
+  if (!title || !body) {
+    return [ESXX.Response.UNPROCESSABLE_ENTITY, {},
+	    <error>Posts must have a non-empty title and body.</error>];
+  }
+
+  if (!this.db.updatePost(req.args.post_id, title, body)) {
+    return [ESXX.Response.NOT_FOUND, {},
+	    <error>Post {req.args.post_id} not found.</error>];
+  }
+
+  return ESXX.Response.NO_CONTENT;
+}
+
+function Blog.prototype.deletePost(req) {
+  if (!this.db.deletePost(req.args.post_id)) {
+    return [ESXX.Response.NOT_FOUND, {},
+	    <error>Post {req.args.post_id} not found.</error>];
+  }
+
+  return ESXX.Response.NO_CONTENT;
+}
+
+
+function Blog.prototype.listComments(req) {
+  let comments = this.db.listComments(req.args.post_id, req.query.limit || 100);
+
+  return Blog.fixResponse(req, comments, false);
+}
+
+function Blog.prototype.addComment(req) {
+  if (req.contentType != "application/xml") {
+    return [ESXX.Response.UNSUPPORTED_MEDIA_TYPE, {},
+	    <error>Comments must be submitted as 'application/xml'.</error>];
+  }
+
+  let body = req.message.body.*.toXMLString();
+
+  if (!body) {
+    return [ESXX.Response.UNPROCESSABLE_ENTITY, {},
+	    <error>Comments must have a non-empty body.</error>];
+  }
+
+  let comment_id = this.db.addComment(req.args.post_id, body);
+
+  return [ESXX.Response.CREATED, {
+    Location: Blog.getCommentLocation(req, req.args.post_id, comment_id, false)
+  }];
+}
+
+function Blog.prototype.getComment(req) {
+  let comment = this.db.getComment(req.args.post_id, req.args.comment_id);
+
+  if (!comment || comment.length() == 0) {
+    return [ESXX.Response.NOT_FOUND, {},
+	    <error>Comment {req.args.comment_id} to post {req.args.post_id} not found.</error>];
+  }
+
+  return Blog.fixResponse(req, comment, false);
+}
+
+function Blog.prototype.updateComment(req) {
+  if (req.contentType != "application/xml") {
+    return [ESXX.Response.UNSUPPORTED_MEDIA_TYPE, {},
+	    <error>Comments must be submitted as 'application/xml'.</error>];
+  }
+
+  let body = req.message.body.*.toXMLString();
+
+  if (!body) {
+    return [ESXX.Response.UNPROCESSABLE_ENTITY, {},
+	    <error>Comments must have a non-empty body.</error>];
+  }
+
+  if (!this.db.updateComment(req.args.post_id, req.args.comment_id, body)) {
+    return [ESXX.Response.NOT_FOUND, {},
+	    <error>Comment {req.args.comment_id} to post {req.args.post_id} not found.</error>];
+  }
+
+  return ESXX.Response.NO_CONTENT;
+}
+
+function Blog.prototype.deleteComment(req) {
+  if (!this.db.deleteComment(req.args.post_id, req.args.comment_id)) {
+    return [ESXX.Response.NOT_FOUND, {},
+	    <error>Comment {req.args.comment_id} to post {req.args.post_id} not found.</error>];
+  }
+
+  return ESXX.Response.NO_CONTENT;
+}
+</pre>
+
+And that's all there is to the blog and comment web service APIs.
+
+==The administration UI==
+
+Once we have the web services in place, we can now create an administration user interface. When dealing with web browser clients, the preferred method is to generate the HTML in an XSLT style sheet (a.k.a. "view"). Here's what we need to do:
+
+# Install a request handler for GET requests to ''http://localhost:7777/index.esxx/admin.html''.
+# Specify an XSLT stylesheet that can be triggered by the ''/admin.html'' request handler.
+# Define the admin UI view.
+
+Add the following lines to ''public/index.esxx'', inside the ''<handlers>'' element:
+
+<pre>
+    <http method="GET" uri="/admin.html"  handler="blog.renderAdminGUI" />
+    <stylesheet media-type="application/xml" uri="/admin.html" href="../src/blog.xslt" />
+    <filter handler="blog.setXSLTParams" />
+</pre>
+
+The first line simply adds the ''admin.html'' request handler. 
+
+The second line specifies that XML responses from ''http://localhost:7777/index.esxx/admin.html'' should be processed using the ''src/blog.xslt'' stylesheet.
+
+The third line adds a request filter handler. For convenience, we'll be using a few XSLT stylesheet parameters, which will be set by this handler.
+
+Now add the following to ''src/Blog.js'':
+
+<pre>
+function Blog.prototype.setXSLTParams(req, next) {
+  let res = next();
+
+  res.params.scriptURI   = req.scriptURI;
+  res.params.adminURI    = new URI(req.scriptURI, "admin.html");
+  res.params.postsURI    = new URI(req.scriptURI, "posts/");
+  res.params.resourceURI = new URI(req.scriptURI, "..");
+
+  return res;
+}
+
+function Blog.prototype.renderAdminGUI(req) {
+  return <admin/>;
+}
+</pre>
+
+''Blog.prototype.setXSLTParams()'' adds the parameters to the ''ESXX.Response'' object and ''Blog.prototype.renderAdminGUI()'' simply returns just enough XML to trigger the correct view in the XSLT stylesheet.
+
+===src/blog.xslt===
+
+So let's define a the admin view. Create the ''src/blog.xslt'' file as follows:
+
+<pre>
+<xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
+		xmlns:xs="http://www.w3.org/2001/XMLSchema"
+		xmlns:my="urn:x-my"
+                xmlns="http://www.w3.org/1999/xhtml">
+  <xsl:output
+    doctype-public="-//W3C//DTD XHTML 1.1//EN"
+    doctype-system="http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd"
+    method="xhtml" version="1.0" media-type="text/html" indent="no" />
+
+  <!-- These parameters will be overridden by setXSLTParams() -->
+  <xsl:param name="scriptURI" >/index.esxx/</xsl:param>
+  <xsl:param name="resourceURI" >/</xsl:param>
+  <xsl:param name="adminURI" >/admin.html</xsl:param>
+  <xsl:param name="postsURI" >/posts/</xsl:param>
+
+  <!-- The Admin GUI -->
+  <xsl:template match="/admin">
+    <html>
+      <head>
+	<title>The Ajax Blog: Administration</title>
+	<link rel="stylesheet" type="text/css" 
+	      href="http://extjs.cachefly.net/ext-2.2.1/resources/css/ext-all.css" />
+
+	<script type="text/javascript" 
+		src="http://extjs.cachefly.net/builds/ext-cdn-771.js"></script>
+
+	<!-- Set some global variables for admin-gui.js -->
+	<script type="text/javascript">
+	  var scriptURI    = "<xsl:value-of select='$scriptURI'  />";
+	  var resourceURI  = "<xsl:value-of select='$resourceURI'/>";
+	  var adminURI     = "<xsl:value-of select='$adminURI'   />";
+	  var postsURI     = "<xsl:value-of select='$postsURI'   />";
+	</script>
+	<script type="text/javascript" src="{$resourceURI}js/xml-utils.js"></script>
+	<script type="text/javascript" src="{$resourceURI}js/admin-gui.js"></script>
+      </head>
+
+      <body/>
+    </html>
+  </xsl:template>
+</xsl:stylesheet>
+</pre>
+
+This view will be triggered by the return value from ''Blog.prototype.renderAdminGUI()'' and output a small HTML page. The HTML page loads the EXT-JS framework from a content delivery network, copies the XSLT parameters into a few global JavaScript variables and includes our two client-side JavaScript files, ''public/js/xml-utils.js'' and ''public/js/admin-gui.js''.
+
+===public/js/admin-gui.js and public/js/xml-utils.js===
+
+Please download [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/public/js/admin-gui.js admin-gui.js] and [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/public/js/xml-utils.js xml-utils.js] and save them as ''public/js/admin-gui.js'' and ''public/js/xml-utils.js''.
+
+Now, since this is a server-side tutorial and not a client-side one, I won't go into much detail here. ''public/js/xml-utils.js'' contains a few utility functions used by ''public/js/admin-gui.js'', which is the actual AJAX admin client. Feel free to dig into the code yourself, if you're interested &mdash; it's just a few pages of plain client-side JavaScript code. (EXT-JS is fantastic, by the way.)
+
+Instead, let's boot the admin client by visiting ''http://localhost:7777/index.esxx/admin.html''. If all went well, you're looking at a nice web UI, which allows you to create, edit and delete posts and comments.
+
+==Presentation==
+
+We're getting close to our final goal now. So far, we have finished the database layer and the web services API, and we have a really nice AJAX administration client that we can use to add new blog posts. Now, all we need is to present the blog to the world and allow other people to comment.
+
+If you remember our original wish list, the front page should display a list of blog posts. It should also be possible to view a single blog post with all its comments. And it should be possible to add comments.
+
+To accomplish this, we add the following handlers to ''public/index.esxx'', inside the ''<handlers>'' element:
+
+<pre>
+    <http method="GET"    uri="/"                     handler="blog.renderBlog" />
+    <http method="GET"    uri="/posts/&post_id;.html" handler="blog.renderPost"/>
+    <http method="POST"   uri="/posts/&post_id;.html" handler="blog.postComment"/>
+</pre>
+
+We then add the implementation to ''src/Blog.js'':
+
+<pre>
+function Blog.prototype.renderBlog(req) {
+  // Gimme 10 posts
+  let posts = Blog.fixResponse(req, this.db.listPosts(10), true);
+
+  return <blog>
+           {posts}
+         </blog>;
+}
+
+function Blog.prototype.renderPost(req) {
+  let post = this.db.getPost(req.args.post_id);
+
+  if (!post || post.length() == 0) {
+    return [ESXX.Response.NOT_FOUND, {},
+	    <failure title="Not Found">Post {req.args.post_id} not found.</failure>];
+  }
+
+  let comments = this.db.listComments(req.args.post_id, req.query.limit || 100);
+
+  return <blog-entry>
+           {Blog.fixResponse(req, post, true)}
+           {Blog.fixResponse(req, comments, true)}
+         </blog-entry>;
+}
+
+function Blog.prototype.postComment(req) {
+  if (req.contentType != "application/x-www-form-urlencoded") {
+    return [ESXX.Response.UNSUPPORTED_MEDIA_TYPE, {},
+	    <blog-entry>
+              {Blog.fixResponse(req, this.db.getPost(req.args.post_id), true)}
+	      <error>Comments must be submitted as media-type 'application/x-www-form-urlencoded'.</error>
+	    </blog-entry>
+	   ];
+  }
+
+  if (!req.message.comment) {
+    return [ESXX.Response.UNPROCESSABLE_ENTITY , {},
+	    <blog-entry>
+              {Blog.fixResponse(req, this.db.getPost(req.args.post_id), true)}
+	      <error>Can't add empty comment.</error>
+	    </blog-entry>
+	   ];
+  }
+
+  // XML-encode comment and replace line-breaks with <br/> tags
+  comment = <>{req.message.comment}</>.toXMLString().replace(/\r?\n/g, "<br/>");
+
+  this.db.addComment(req.args.post_id, comment);
+
+  // Ask client to reload page using GET
+  return [ESXX.Response.SEE_OTHER, { Location: req.requestURI.valueOf() }];
+}
+</pre>
+
+That's not a lot of code, but the responses include everything that is to be presented to the user. Go ahead, visit ''http://localhost:7777/index.esxx/'' and ''http://localhost:7777/index.esxx/posts/1.html'' and look for yourself.
+
+''Blog.prototype.postComment()'' accepts data from a normal HTML ''<form>'' element and inserts it as a comment to the specified post.
+
+Now we "only" need to define three views (''<blog>'', ''<blog-entry>'' and ''<failure>''), in order to convert the XML into something that is a little more pleasant for normal human beings to look at. 
+
+I put the word "only" in quotes, because for me, this is the ''really'' hard part! I'm a software developer, not a magician. If you're lucky, you may be able to simply give examples of the XML responses to your graphic design team and they'll create the XSLT and CSS files for you. If you're almost as lucky, you just convert their HTML templates into XSLT yourself. If not &mdash; steal.
+
+But first, you need to make the XSLT stylesheet trigger not only for the admin UI but also when viewing the blog in a browser. This is easily accomplished by editing the ''<stylesheet>'' element in ''public/index.esxx'' so it looks like this:
+
+<pre>
+    <stylesheet media-type="application/xml" uri="/|/.*\.html$" href="../src/blog.xslt" />
+</pre>
+
+The modified ''uri'' attribute will make ESXX invoke the stylesheet for all URI's that ends with ''.html'', plus the root URI.
+
+Now, about those views ... 
+
+Alright, we don't care much for the ''<failure>'' view, so even I can handle that one (add the following to ''src/blog.xslt''):
+
+<pre>
+  <!-- The failure view -->
+  <xsl:template match="/failure">
+    <html>
+      <head>
+        <title><xsl:value-of select="@title" /></title>
+      </head>
+      <body>
+        <h1><xsl:value-of select="@title" /></h1>
+        <p><xsl:value-of select="."/></p>
+      </body>
+    </html>
+  </xsl:template>
+</pre>
+
+As for the rest, I've basically ripped off a case study by Cameron Moll from the Andy Budd's excellent book [http://www.cssmastery.com/ CSS Mastery]. Here it goes (add to ''src/blog.xslt''):
+
+<pre>
+  <!-- The Blog view -->
+  <xsl:template match="/blog">
+    <html>
+      <head>
+	<title>The Ajax Blog</title>
+	<link rel="stylesheet" type="text/css" href="{$resourceURI}css/main.css" />
+      </head>
+
+      <body>
+        <div id="masthead">
+          <div id="mast-content" class="clearfix">
+            <div id="meta" class="clearfix">
+	      <h1><a href="{$scriptURI}">The Ajax Blog</a></h1>
+	      <p><a href="{$adminURI}">Administration</a></p>
+	    </div>
+	  
+	    <div id="navcontainer">
+	      <ul id="nav">
+		<xsl:for-each select="posts/post[7 >= position()]">
+		  <li>
+		    <span><xsl:number format="I"/></span>
+		    <a href="#p-{id}"><xsl:value-of select="my:truncate(title//text(), 50)" /></a>
+		    <br/>
+		  </li>
+		</xsl:for-each>
+	      </ul>
+	    </div>
+
+	    <div id="ajax-image">
+	      <img src="{$resourceURI}img/ajax.jpg"/>
+	    </div>
+	  </div>
+
+	  <div id="side-image"/>
+	</div>
+
+	<div id="content">
+	  <xsl:apply-templates select="posts/post" />
+	</div>
+	<xsl:call-template name="footer" />
+      </body>
+    </html>
+  </xsl:template>
+
+
+  <!-- The Blog post/comments view -->
+  <xsl:template match="/blog-entry">
+    <html>
+      <head>
+	<title>The Ajax Blog: <xsl:value-of select="post/title"/></title>
+	<link rel="stylesheet" type="text/css" href="{$resourceURI}css/main.css" />
+      </head>
+
+      <body>
+        <div id="masthead">
+          <div id="mast-content" class="clearfix">
+            <div id="meta" class="clearfix">
+	      <h1><a href="{$scriptURI}">The Ajax Blog</a>: <xsl:value-of select="post/title"/></h1>
+	      <p><a href="{$adminURI}">Administration</a></p>
+	    </div>
+	  
+	    <div id="navcontainer">
+	      <ul id="nav">
+		<xsl:for-each select="comments/comment[position() > last() - 7]">
+		  <li>
+		    <span><xsl:number format="I"/></span>
+		    <a href="#c-{id}"><xsl:value-of select="my:truncate(body//text(), 50)"  /></a>
+		    <br/>
+		  </li>
+		</xsl:for-each>
+	      </ul>
+	    </div>
+
+	    <div id="ajax-image">
+	      <img src="{$resourceURI}img/ajax.jpg"/>
+	    </div>
+	  </div>
+
+	  <div id="side-image"/>
+	</div>
+
+	<div id="content">
+	  <xsl:apply-templates select="post" />
+
+	  <xsl:if test="comments/comment">
+	    <h3>Comments</h3>
+	    <xsl:apply-templates select="comments/comment" />
+	  </xsl:if>
+
+	  <xsl:apply-templates select="error" />
+
+	  <h3>Add a new comment</h3>
+	  <form method="POST">
+	    <textarea name="comment" cols="80" rows="7"/>
+	    <br/>
+	    <input type="submit" value="Add comment"/>
+	  </form>
+	</div>
+	<xsl:call-template name="footer" />
+      </body>
+    </html>
+  </xsl:template>
+
+  <!-- The list-of-posts sub-view -->
+  <xsl:template match="post">
+    <div class="post">
+      <h2><a name="p-{id}"><a href="{@href}"><xsl:value-of select="title" /></a></a></h2>
+      <span class="date"><xsl:value-of select="my:date(created)" /> 
+	&amp;#8212; <xsl:value-of select="comments"/> comment<xsl:if test="comments != 1">s</xsl:if>
+      </span>
+      <p><xsl:apply-templates select="body/node()" mode="html-to-xhtml" /></p>
+    </div>
+  </xsl:template>
+
+  <!-- The list-of-comments sub-view -->
+  <xsl:template match="comment">
+    <div class="comment">
+      <p>
+	<a name="c-{id}" class="date"><xsl:value-of select="my:date(created)" /></a><br/>
+	<xsl:apply-templates select="body/node()" mode="html-to-xhtml" />
+      </p>
+    </div>
+  </xsl:template>
+
+  <!-- The error message sub-view -->
+  <xsl:template match="error">
+    <p class="error">Error submitting comment: <xsl:value-of select="text()" /></p>
+  </xsl:template>
+
+  <xsl:template name="footer">
+    <p id="footer" class="clearfix">
+      The layout of this blog is a rip-off of <a href="http://www.cameronmoll.com/">Cameron Moll's</a> 
+      case study <q>Tuscany Luxury Resorts</q> from Andy Budd's excellent book
+      <a href="http://www.cssmastery.com/">CSS Mastery</a>.
+    </p>
+  </xsl:template>
+
+  <!-- Rules to change the namespace of all elements to XHTML and make them lowercase -->
+  <xsl:template match="@*|comment()|processing-instruction()|text()" mode="html-to-xhtml">
+    <xsl:copy>
+      <xsl:apply-templates select="@*|node()" mode="html-to-xhtml"/>
+    </xsl:copy>
+  </xsl:template>
+
+  <xsl:template match="element()" mode="html-to-xhtml">
+    <xsl:element name="{lower-case(local-name())}" namespace="http://www.w3.org/1999/xhtml">
+      <xsl:apply-templates select="@*|node()" mode="html-to-xhtml"/>
+    </xsl:element>
+  </xsl:template>
+
+  <!-- my:truncate truncates a string with horizontal ellipsis, if too long -->
+  <xsl:function name="my:truncate">
+    <xsl:param name="text" />
+    <xsl:param name="max-len" />
+    <xsl:variable name="str" select="normalize-space(string-join($text, ''))" />
+    <xsl:choose>
+      <xsl:when test="string-length($str) >= $max-len">
+	<xsl:value-of select="substring($str, 1, $max-len - 1)" />
+	<xsl:text> &amp;#8230;</xsl:text>
+      </xsl:when>
+      <xsl:otherwise>
+	<xsl:value-of select="$str" />
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:function>
+
+  <!-- my:date formats a date as "Day, Month NNth, year, hour.minute am/pm" -->
+  <xsl:function name="my:date">
+    <xsl:param name="date" />
+    <xsl:variable name="dt" select="xs:dateTime(translate($date, ' ', 'T'))" />
+    <xsl:value-of select="format-dateTime($dt, '[FNn], [MNn] [D1o], [Y], [h].[m01] [Pn]', 'en', (), ())" />
+  </xsl:function>
+</pre>
+
+Finally, download the [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/public/css/main.css CSS stylesheet] and the [http://svn.berlios.de/svnroot/repos/esxx/trunk/examples/ajax-blog/public/img/ajax.jpg AJAX image] and save them as ''public/css/main.css'' and ''public/image/ajax.jpg''.
+
+Revist ''http://localhost:7777/index.esxx/'' and marvel at your l33t dez1gn ski11z.
+
+==Authentication==
+
+Before we wrap up this tutorial, there is one tiny thing left: you need to password-protect the admin UI and all web service methods that modifies data. This is easiest done using another HTTP request filter. Add the following lines to ''public/index.esxx'', right next to the existing ''<filter>'' element:
+
+<pre>
+    <!-- Require authentication for /admin.html and anything except GET or HEAD
+         requests to *.html resources -->
+    <filter uri="/admin.html" handler="blog.authenticate" />
+    <filter method="POST|PUT|DELETE" uri="/(?!.*\.html)" handler="blog.authenticate" />
+</pre>
+
+Finally, add the following authentication code to ''src/Blog.js'':
+
+<pre>
+function Blog.prototype.authenticate(req, next) {
+  with (JavaImporter(javax.mail.internet.MimeUtility, java.io)) {
+    function b64decode(str) {
+      let is = MimeUtility.decode(StringBufferInputStream(str), "base64");
+      return new BufferedReader(new InputStreamReader(is, "UTF-8")).readLine();
+    }
+  }
+
+  let auth = req.headers.Authorization;
+
+  if (!auth || auth.indexOf("Basic ") != 0) {
+    return [ESXX.Response.UNAUTHORIZED, { "WWW-Authenticate": 'Basic realm="The Ajax Blog"' },
+	    <failure title="Login Failed">Please provide a valid username and password to log in.</failure>];
+  }
+
+  auth = b64decode(auth.replace(/Basic +/, ""));
+
+  if (auth != this.username + ":" + this.password) {
+    return [ESXX.Response.FORBIDDEN, {}, 
+	    <failure title="Login Failed">Invalid username or password.</failure>];
+  }
+
+  return next(req);
+}
+</pre>
+
+That's it! Enjoy your wonderfully new, good-looking and advanced AJAX blog, and I also hope you enjoyed your lunch!
