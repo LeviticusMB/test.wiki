@@ -4,8 +4,8 @@ The <tt>URI</tt> class is used for communicating with external data sources.
 
 == Syntax ==
 
-<code>new URI(base-uri''[, ''rel-resource''[, ''params'']])</code><br/>
-<code>new URI(uri-string''[, ''params''])</code>
+<code>new URI(base-uri[, rel-resource[, params]])</code><br/>
+<code>new URI(uri-string[, params])</code>
 
 == Parameters ==
 
@@ -58,11 +58,11 @@ Individual instances may also override the class-prototype ''auth'', ''headers''
 
 == Methods ==
 
-; <code>[[URI.append|append]](data''[, ''content-type''])</code>
-: Serializes and appends <code>data''</code> to the resource. <code>content-type''</code> is used to override how the data is serialized.
+; <code>[[URI.append|append]](data[, content-type])</code>
+: Serializes and appends <code>data</code> to the resource. <code>content-type</code> is used to override how the data is serialized.
 
-; <code>[[URI.load|load]]([content-type''])</code>
-: Loads the contents of the resource and feeds it into a parser specified by the <code>content-type''</code> argument. If unspecified, the default parser will be used, which varies depending on the resource.
+; <code>[[URI.load|load]]([content-type])</code>
+: Loads the contents of the resource and feeds it into a parser specified by the <code>content-type</code> argument. If unspecified, the default parser will be used, which varies depending on the resource.
 
 ; <code>[[URI.query|query]](...)</code>
 : A resource-specific method used to query the resource.
@@ -70,8 +70,8 @@ Individual instances may also override the class-prototype ''auth'', ''headers''
 ; <code>[[URI.remove|remove]]()</code>
 : Removes the resource.
 
-; <code>[[URI.save|save]](data''[, ''content-type''])</code>
-: Serializes and writes <code>data''</code> to the resource. <code>content-type''</code> is used to override how the data is serialized.
+; <code>[[URI.save|save]](data[, content-type])</code>
+: Serializes and writes <code>data</code> to the resource. <code>content-type</code> is used to override how the data is serialized.
 
 ; <code>valueOf()</code>
 : Returns the URI as a plain string.

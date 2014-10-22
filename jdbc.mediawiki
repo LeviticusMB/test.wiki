@@ -4,7 +4,7 @@ The <tt>jdbc</tt> URI protocol is used to communicate with SQL databases.
 
 == Syntax ==
 
-<code>new URI(jdbc-uri-string''[, ''params''])</code>
+<code>new URI(jdbc-uri-string[, params])</code>
 
 == Parameters ==
 
@@ -87,17 +87,17 @@ None.
 
 == Methods ==
 
-; <code>append(data''[, ''content-type''])</code>
+; <code>append(data[, content-type])</code>
 : Not supported.
 
-; <code>load([content-type''])</code>
+; <code>load([content-type])</code>
 : Not supported.
 
-; <code>query(query''[, ''params''])</code>
+; <code>query(query[, params])</code>
 : Executes the SQL query ''query'' and returns the result as an E4X node. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
 
 ; <code>remove()</code>
 : Not supported.
 
-; <code>save(data''[, ''content-type''])</code>
+; <code>save(data[, content-type])</code>
 : Not supported.

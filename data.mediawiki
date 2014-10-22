@@ -4,7 +4,7 @@ The <tt>data</tt> URI protocol implements the URL scheme described in RFC 2397. 
 
 == Syntax ==
 
-<code>new URI(data-uri-string''[, ''params''])</code>
+<code>new URI(data-uri-string[, params])</code>
 
 == Parameters ==
 
@@ -32,11 +32,11 @@ None.
 
 == Methods ==
 
-; <code>append(data''[, ''content-type''])</code>
+; <code>append(data[, content-type])</code>
 : Not supported.
 
-; <code>load([content-type''])</code>
-: Loads the contents from the URI itself and feeds it into a parser specified by the <code>content-type''</code> argument. If unspecified, the default parser (''text/plain;charset=US-ASCII'') will be used.
+; <code>load([content-type])</code>
+: Loads the contents from the URI itself and feeds it into a parser specified by the <code>content-type</code> argument. If unspecified, the default parser (''text/plain;charset=US-ASCII'') will be used.
 
 ; <code>query(...)</code>
 : Not supported.
@@ -44,5 +44,5 @@ None.
 ; <code>remove()</code>
 : Not supported.
 
-; <code>save(data''[, ''content-type''])</code>
-: Serializes and writes <code>data''</code> to the URI itself. <code>content-type''</code> is used to override how the data is serialized.
+; <code>save(data[, content-type])</code>
+: Serializes and writes <code>data</code> to the URI itself. <code>content-type</code> is used to override how the data is serialized.

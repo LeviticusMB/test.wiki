@@ -4,7 +4,7 @@ The <tt>Logger</tt> class is used for logging.
 
 == Syntax ==
 
-<code>new ESXX.Logger(old_logger'')</code>
+<code>new ESXX.Logger(old_logger)</code>
 
 
 == Parameters ==
@@ -40,14 +40,14 @@ None.
 
 == Methods ==
 
-; <code>debug(message''))</code>
+; <code>debug(message))</code>
 : Logs ''message'' at level "debug" (mapped to <code>java.util.logging.Level.FINE</code>).
 
-; <code>info(message''))</code>
+; <code>info(message))</code>
 : Logs ''message'' at level "info" (mapped to <code>java.util.logging.Level.INFO</code>).
 
-; <code>warn(message''))</code>
+; <code>warn(message))</code>
 : Logs ''message'' at level "warn" (mapped to <code>java.util.logging.Level.WARNING</code>).
 
-; <code>error(message''))</code>
+; <code>error(message))</code>
 : Logs ''message'' at level "error" (mapped to <code>java.util.logging.Level.SEVERE</code>).
