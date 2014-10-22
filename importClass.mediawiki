@@ -1,4 +1,0 @@
-= importClass =
-From Rhino: Will "import" a class by making its unqualified name available as a property of the top-level scope.
-
-Usage of this function is strongly discouraged, since it pollutes the global namespace. Use [[JavaImporter|JavaImporter]] instead.

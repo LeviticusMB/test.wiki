@@ -1,3 +1,0 @@
-= Tutorials =
-* [[Tutorials - Hello world|Hello world]]
-* [[Tutorials - The Ajax Blog|The Ajax Blog]]
