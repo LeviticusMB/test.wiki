@@ -8,9 +8,11 @@ The <tt>jdbc</tt> URI protocol is used to communicate with SQL databases.
 
 == Parameters ==
 
-; <code>jdbc-uri-string</code> : A [http://java.sun.com/javase/6/docs/technotes/guides/jdbc/getstart/connection.html#997649 jdbc URI] string which will be parsed. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
+; <code>jdbc-uri-string</code>
+: A [http://java.sun.com/javase/6/docs/technotes/guides/jdbc/getstart/connection.html#997649 jdbc URI] string which will be parsed. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
 
-; <code>params</code> : An Object from where named parameters in <code>jdbc-uri-string</code> will be resolved.
+; <code>params</code>
+: An Object from where named parameters in <code>jdbc-uri-string</code> will be resolved.
 
 == Description ==
 

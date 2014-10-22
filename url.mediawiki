@@ -9,13 +9,17 @@ URL protocols not directly supported by ESXX.
 
 == Parameters ==
 
-; <code>base-uri</code> : An existing <code>URI</code> object.
+; <code>base-uri</code>
+: An existing <code>URI</code> object.
 
-; <code>rel-resource</code> : A string which will be relsolved against ''base-uri''. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
+; <code>rel-resource</code>
+: A string which will be relsolved against ''base-uri''. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
 
-; <code>uri-string</code> : An absolute or relative URI string which will be parsed and resolved. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
+; <code>uri-string</code>
+: An absolute or relative URI string which will be parsed and resolved. Named parameters, using <code>{name}</code> syntax, will be accepted, and automatically encoded, if a <code>params</code> object is also supplied.
 
-; <code>params</code> : An Object from where named parameters in <code>rel-resource</code> or <code>uri-string</code> will be resolved.
+; <code>params</code>
+: An Object from where named parameters in <code>rel-resource</code> or <code>uri-string</code> will be resolved.
 
 == Description ==
 

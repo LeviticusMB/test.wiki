@@ -9,7 +9,8 @@ The <tt>Logger</tt> class is used for logging.
 
 == Parameters ==
 
-; <code>old_logger</code> : An existing <code>Logger</code> to clone.
+; <code>old_logger</code>
+: An existing <code>Logger</code> to clone.
 
 
 == Description ==
@@ -23,7 +24,7 @@ By default, the per-application log is sent to syslog and standard error, while 
 
 == Properties ==
 
-; <code>prototype.level</code> 
+; <code>prototype.level</code>
 : The default log level, which is inherited to all new <code>Logger</code> instances. May be set to ''debug'', ''info'' (which is the default), ''warn'' or ''error''. Nothing below the current debug level will be logged.
 
 == Methods ==
@@ -35,7 +36,7 @@ None.
 
 == Properties ==
 
-; <code>level</code> 
+; <code>level</code>
 : If set, overrides <code>prototype.level</code> for this specific <code>Logger</code> instance.
 
 == Methods ==
