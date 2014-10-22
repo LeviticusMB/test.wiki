@@ -2,16 +2,16 @@
 
 This is the ESXX wiki pages, the place for ESXX tips and tricks and other things that are not yet in the main documentation. Since there currently is no main documentation, well ... this is where ESXX is documented.
 
-* [[ESXX - Installation & configuration|Installation & configuration]]
-* [[ESXX - Applications|Creating ESXX applications]]
-* [[ESXX - The runtime|Runtime reference]]
-* [[ESXX - Connecting to services|Connecting to services]]
-* [[ESXX - Security advantages|ESXX security advantages]]
-* [[ESXX - Tutorials|Tutorials]]
+* [[Installation & configuration|Installation & configuration]]
+* [[Applications|Creating ESXX applications]]
+* [[The runtime|Runtime reference]]
+* [[Connecting to services|Connecting to services]]
+* [[Security advantages|ESXX security advantages]]
+* [[Tutorials|Tutorials]]
 
 ==Notes to self==
 
 Developers checklists etc.
 
-* [[ESXX - Release checklist|Release checklist]]
+* [[Release checklist|Release checklist]]
 * [[Special:Export|Wiki export form]] (Add pages from category ESXX to make a backup)

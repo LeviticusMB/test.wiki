@@ -1,4 +1,4 @@
-ESXX programs run in a multithreaded Core JavaScript 1.7 environment (with E4X), with a few additions. Each request is handled by a separate worker thread, and new threads can be created by using utility methods in the <tt>[[ESXX - ESXX|ESXX]]</tt> class or (not recommended) Java's <tt>java.lang.Thread</tt> class. Periodic background jobs are best scheduled using a ''timer handler''.
+ESXX programs run in a multithreaded Core JavaScript 1.7 environment (with E4X), with a few additions. Each request is handled by a separate worker thread, and new threads can be created by using utility methods in the <tt>[[ESXX|ESXX]]</tt> class or (not recommended) Java's <tt>java.lang.Thread</tt> class. Periodic background jobs are best scheduled using a ''timer handler''.
 
 
 ==Core JavaScript==
@@ -10,53 +10,53 @@ ESXX programs run in a multithreaded Core JavaScript 1.7 environment (with E4X),
 
 ==ESXX Global Properties==
 
-* [[ESXX - esxx|esxx]]
-* [[ESXX - java, javax, org, com, edu, net|java, javax, org, com, edu, net]]
-* [[ESXX - Packages|Packages]]
+* [[esxx|esxx]]
+* [[java, javax, org, com, edu, net|java, javax, org, com, edu, net]]
+* [[Packages|Packages]]
 
 ==ESXX Global Functions==
 
-* [[ESXX - ESXX|ESXX]]
-* [[ESXX - Logger|ESXX.Logger]]
-* [[ESXX - LRUCache|ESXX.LRUCache]]
-* [[ESXX - Response|ESXX.Response]]
-* [[ESXX - Request|ESXX.Request]]
-* [[ESXX - importClass|importClass]]
-* [[ESXX - importPackage|importPackage]]
-* [[ESXX - JavaAdapter|JavaAdapter]]
-* [[ESXX - JavaImporter|JavaImporter]]
-* [[ESXX - URI|URI]]
+* [[ESXX|ESXX]]
+* [[Logger|ESXX.Logger]]
+* [[LRUCache|ESXX.LRUCache]]
+* [[Response|ESXX.Response]]
+* [[Request|ESXX.Request]]
+* [[importClass|importClass]]
+* [[importPackage|importPackage]]
+* [[JavaAdapter|JavaAdapter]]
+* [[JavaImporter|JavaImporter]]
+* [[URI|URI]]
 
 ==URI protocols==
 
-* [[ESXX - data|data]]
-* [[ESXX - dns|dns]]
-* [[ESXX - file|file]]
-* [[ESXX - url|ftp]]
-* [[ESXX - http|http]]
-* [[ESXX - http|https]]
-* [[ESXX - url|jar]]
-* [[ESXX - jdbc|jdbc]]
-* [[ESXX - ldap|ldap]]
-* [[ESXX - mailto|mailto]]
+* [[data|data]]
+* [[dns|dns]]
+* [[file|file]]
+* [[url|ftp]]
+* [[http|http]]
+* [[http|https]]
+* [[url|jar]]
+* [[jdbc|jdbc]]
+* [[ldap|ldap]]
+* [[mailto|mailto]]
 
 ==Parsers and Serializers==
 
-* [[ESXX - application/json|application/json]]
-* [[ESXX - application/octet-stream|application/octet-stream]]
-* [[ESXX - application/x-www-form-urlencoded|application/x-www-form-urlencoded]]
-* [[ESXX - application/xml|application/xml]]
-* [[ESXX - application/xml|application/*+xml]]
-* [[ESXX - message/rfc822|message/rfc822]]
-* [[ESXX - image/*|image/*]]
-* [[ESXX - multipart/form-data|multipart/form-data]]
-* [[ESXX - text/html|text/html]]
-* [[ESXX - text/plain|text/plain]]
-* [[ESXX - application/xml|text/xml]]
+* [[application/json|application/json]]
+* [[application/octet-stream|application/octet-stream]]
+* [[application/x-www-form-urlencoded|application/x-www-form-urlencoded]]
+* [[application/xml|application/xml]]
+* [[application/xml|application/*+xml]]
+* [[message/rfc822|message/rfc822]]
+* [[image/*|image/*]]
+* [[multipart/form-data|multipart/form-data]]
+* [[text/html|text/html]]
+* [[text/plain|text/plain]]
+* [[application/xml|text/xml]]
 
 ==Optional Extensions==
 
-* [[ESXX - esxx/Assert.js|esxx/Assert.js]]
-* [[ESXX - esxx/harmony.js|esxx/harmony.js]]
-* [[ESXX - esxx/Object.js|esxx/Object.js]]
-* [[ESXX - esxx/Test.js|esxx/Test.js]]
+* [[esxx/Assert.js|esxx/Assert.js]]
+* [[esxx/harmony.js|esxx/harmony.js]]
+* [[esxx/Object.js|esxx/Object.js]]
+* [[esxx/Test.js|esxx/Test.js]]

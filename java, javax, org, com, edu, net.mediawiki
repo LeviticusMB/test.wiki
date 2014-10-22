@@ -1,1 +1,1 @@
-Rhino-created aliases for a few common Java package hierarchies. For other packages, use the [[ESXX - Packages|Packages]] object.
+Rhino-created aliases for a few common Java package hierarchies. For other packages, use the [[Packages|Packages]] object.

@@ -14,7 +14,7 @@ All files from this tutorial are available in the ESXX distribution, in ''/usr/s
 
 And one more thing: ESXX can execute JavaScript files directly from the command line. When invoked this way, ESXX expects the file to contain a ''main()'' function, which will be executed. You can use this while developing, to test the code you write. The ''Logger'' object in ''esxx.log'' or the ''ESXX.Request'' object can be used for logging, or you can use ''java.lang.System.out()'' to write directly to the console.
 
-The [[ESXX - The runtime|Runtime reference]] and [[ESXX - Applications|Creating ESXX applications]] wiki sections might be useful as a reference during this tutorial.
+The [[The runtime|Runtime reference]] and [[Applications|Creating ESXX applications]] wiki sections might be useful as a reference during this tutorial.
 
 Tip: The ''--db-console'' command line option starts H2's database console, which can be used to execute test queries and inspect the blog database. Type '''esxx --db-console -- -?''' to get some help on the database console.
 

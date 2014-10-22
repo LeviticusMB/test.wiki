@@ -16,7 +16,7 @@ The <tt>Logger</tt> class is used for logging.
 
 The <code>Logger</code> object is used to log messages from the application.
 
-Normally, there are two active loggers: one application-specific logger, available in the <tt>[[ESXX - ESXX|ESXX]]</tt> class, and one pre-request logger, available in the <tt>[[ESXX - Request|Request]]</tt> class, but it's also possible to create new Logger instances.
+Normally, there are two active loggers: one application-specific logger, available in the <tt>[[ESXX|ESXX]]</tt> class, and one pre-request logger, available in the <tt>[[Request|Request]]</tt> class, but it's also possible to create new Logger instances.
 
 By default, the per-application log is sent to syslog and standard error, while the per-request log is sent to the web servers error log. The per-application log can be configured like all Java loggers.
 

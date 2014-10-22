@@ -1,3 +1,3 @@
 From Rhino: Will "import" all the classes of the package by searching for unqualified names as classes qualified by the given package.
 
-Usage of this function is strongly discouraged, since it pollutes the global namespace. Use [[ESXX - JavaImporter|JavaImporter]] instead.
+Usage of this function is strongly discouraged, since it pollutes the global namespace. Use [[JavaImporter|JavaImporter]] instead.

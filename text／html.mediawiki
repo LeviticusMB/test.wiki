@@ -20,4 +20,4 @@ function main() {
 
 ==Serializer==
 
-There is no ''text/html'' serializer per se. Instead, an E4X XML object or a W3C DOM Node is transformed by a Saxon XSLT stylesheet, which creates an XML, HTML, XHTML or plain text string. See [[ESXX - application/xml|application/xml]].
+There is no ''text/html'' serializer per se. Instead, an E4X XML object or a W3C DOM Node is transformed by a Saxon XSLT stylesheet, which creates an XML, HTML, XHTML or plain text string. See [[application/xml|application/xml]].

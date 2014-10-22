@@ -31,16 +31,16 @@ Common operations may be performed on the resource, such as read, write, append 
 
 == Properties ==
 
-; <code>[[ESXX - URI.auth|prototype.auth]]</code> 
+; <code>[[URI.auth|prototype.auth]]</code> 
 : Holds credentials for resources.
 
-; <code>[[ESXX - URI.headers|prototype.headers]]</code> 
+; <code>[[URI.headers|prototype.headers]]</code> 
 : Resource-specific parameters used when using a resource.
 
-; <code>[[ESXX - URI.jars|prototype.jars]]</code> 
+; <code>[[URI.jars|prototype.jars]]</code> 
 : "Cookie jars", which holds state between (HTTP) requests.
 
-; <code>[[ESXX - URI.params|prototype.params]]</code> 
+; <code>[[URI.params|prototype.params]]</code> 
 : Resource-specific parameters used when connecting to a resource.
 
 == Methods ==
@@ -58,19 +58,19 @@ Individual instances may also override the class-prototype ''auth'', ''headers''
 
 == Methods ==
 
-; <code>[[ESXX - URI.append|append]](''data''[, ''content-type''])</code>
+; <code>[[URI.append|append]](''data''[, ''content-type''])</code>
 : Serializes and appends <code>''data''</code> to the resource. <code>''content-type''</code> is used to override how the data is serialized.
 
-; <code>[[ESXX - URI.load|load]]([''content-type''])</code>
+; <code>[[URI.load|load]]([''content-type''])</code>
 : Loads the contents of the resource and feeds it into a parser specified by the <code>''content-type''</code> argument. If unspecified, the default parser will be used, which varies depending on the resource.
 
-; <code>[[ESXX - URI.query|query]](...)</code>
+; <code>[[URI.query|query]](...)</code>
 : A resource-specific method used to query the resource.
 
-; <code>[[ESXX - URI.remove|remove]]()</code>
+; <code>[[URI.remove|remove]]()</code>
 : Removes the resource.
 
-; <code>[[ESXX - URI.save|save]](''data''[, ''content-type''])</code>
+; <code>[[URI.save|save]](''data''[, ''content-type''])</code>
 : Serializes and writes <code>''data''</code> to the resource. <code>''content-type''</code> is used to override how the data is serialized.
 
 ; <code>valueOf()</code>
